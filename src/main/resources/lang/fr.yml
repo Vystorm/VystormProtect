@@ -1,0 +1,1047 @@
+entry-sent: "<gray>Vous avez été conduit au point d'entrée de <white>{area}</white>."
+access-left: "<gray>Votre accès à <white>{area}</white> se termine dans {time}."
+protected: "<red>Cette zone est protégée."
+entering: "<gray>Vous entrez dans <white>{area}"
+entering-member: "<gray>Vous entrez dans <white>{area}</white>, vous pouvez construire ici"
+leaving: "<gray>Vous quittez <white>{area}"
+bypass-on: "<gold>Contournement activé : vous pouvez construire et tout utiliser dans les zones protégées. <gray>/protect bypass le désactive."
+bypass-off: "<green>Contournement désactivé : les zones protégées s'appliquent de nouveau à vous."
+bypass-reminder: "<gold>Le contournement de la protection est activé <gray>(/protect bypass)"
+bypass-lost: "<red>Le contournement a été désactivé après le retrait de votre permission."
+no-permission: "<red>Vous n'avez pas le droit de faire cela."
+players-only: "<red>Seul un joueur peut faire cela."
+feature-off: "<red>Cette fonction est désactivée sur ce serveur."
+unknown-area: "<red>Il n'existe pas de zone nommée <white>{area}</white>."
+bad-name: "<red>Les noms de zone utilisent a à z, 0 à 9, _ et -, 32 caractères au maximum."
+exists: "<red>La zone <white>{area}</white> existe déjà."
+created: "<green>Zone <white>{area}</white> créée autour de vous, rayon {radius}, avec les règles de zone sûre."
+spawn-done: "<green>Le spawn est protégé : zone <white>{area}</white>, rayon {radius} autour de {x} {z} dans {world}."
+spawn-moved: "<green>La zone <white>{area}</white> a maintenant un rayon de {radius} autour de {x} {z} dans {world} ; ses flags sont conservés."
+renamed: "<green>La zone <white>{area}</white> s'appelle maintenant <white>{name}</white>."
+menu-hint: "<gray>Tout se trouve dans le menu : <white>/protect</white>"
+console-help: "<gray>Commandes console disponibles. Les chevrons indiquent les arguments obligatoires et les crochets les arguments facultatifs."
+number-range: "<red>Utilisez un nombre entier de {min} à {max}."
+config-broken: "<red>config.yml contient une erreur YAML à {where} ; corrigez-la d'abord, rien n'a été écrit."
+switch-on: "<green>{switch} est activé."
+switch-off: "<yellow>{switch} est désactivé."
+player-unknown: "<red>Aucun joueur nommé <white>{player}</white> n'est venu sur ce serveur."
+members-full: "<red>Une zone peut avoir au plus {max} personnes."
+member-added: "<green><white>{player}</white> est maintenant {role} dans <white>{area}</white>."
+member-added-for: "<green><white>{player}</white> est maintenant {role} dans <white>{area}</white> {time}."
+members-added: "<green>{count} joueurs sont maintenant {role} dans <white>{area}</white>."
+member-removed: "<yellow><white>{player}</white> a été retiré de <white>{area}</white>."
+member-not: "<red><white>{player}</white> n'est pas dans <white>{area}</white>."
+member-list: "<gold>Personnes de {area} ({count}) :"
+member-list-empty: "<gray>Personne n'a encore été ajouté à {area}."
+member-line: "<white>{player}</white> <gray>{role}, {id}"
+member-usage: "<red>Utilisez protect member AREA add PLAYER [builder|manager], protect member AREA remove PLAYER ou protect member AREA list"
+bad-role: "<red>Le rôle est builder ou manager."
+entry-denied: "<red>Vous ne pouvez pas entrer dans <white>{area}</white>."
+exit-denied: "<red>Vous ne pouvez pas quitter <white>{area}</white>."
+protected-move: "<red>Interdit dans cette zone."
+command-blocked: "<red>La commande <white>{command}</white> ne fonctionne pas ici."
+chat-denied: "<red>Vous ne pouvez pas écrire dans le chat ici."
+flag-set-for: "<green>{area} : {flag} est {state} pour {subject}."
+bad-subject: "<red>Utilisez -s members, -s non-members, -g GROUP ou -p PLAYER."
+unknown-group: "<red>Il n'y a pas de groupe <white>{group}</white>."
+group-exists: "<red>Le groupe <white>{group}</white> existe déjà."
+group-created: "<green>Groupe <white>{group}</white> créé. Les joueurs ayant la permission {node} en font partie."
+group-deleted: "<yellow>Groupe <white>{group}</white> supprimé."
+group-changed: "<green>Groupe <white>{group}</white> modifié."
+group-attached: "<green>{area} utilise maintenant le groupe <white>{group}</white>."
+group-detached: "<yellow>{area} n'utilise plus le groupe <white>{group}</white>."
+group-info: "<gold>{group}</gold> <gray>priorité {priority}, permission {node}, droit du menu {manage}, joueurs : {players} ; droits : {rights}"
+group-usage: "<red>Utilisez protect group NAME create|delete|priority|permission|add|remove|right|preset|manage|attach|detach|info (AREA:NAME pour le groupe propre d'une zone)"
+bad-group-preset: "<red>Les modèles de groupe sont builder, visitor et manager."
+bad-node: "<red>Une permission se compose de lettres, de chiffres, de points, de - et de _."
+unknown-rule: "<red>Flag de valeur inconnu : {rule}"
+rule-long: "<red>{rule} : {allowed} caractères au maximum."
+rule-range: "<red>{rule} : utilisez {allowed}."
+rule-set: "<green>{area} : {rule} est {value}."
+rule-cleared: "<green>{area} : {rule} n'est pas défini."
+unknown-list: "<red>Liste inconnue : {list}"
+list-bad-item: "<red>{item} ne peut pas aller dans la liste {list}."
+list-full: "<red>Une liste contient {max} entrées au maximum."
+list-changed: "<green>{area} : {list} est maintenant {items}."
+list-mode-set: "<green>{area} : {list} est une liste {mode}."
+list-mode-usage: "<red>Utilisez mode allow ou mode deny (seuls block-place et block-break ont un mode)."
+list-usage: "<red>Utilisez protect lists AREA LIST add|remove ITEM, mode allow|deny ou clear."
+deleted: "<yellow>Zone <white>{area}</white> supprimée."
+delete-confirm: "<yellow>Pour supprimer <white>{area}</white>, tapez : /protect delete {area} confirm"
+delete:
+  title: "Supprimer la zone"
+  question: "Supprimer la zone {area} ? Ses règles s'arrêtent immédiatement."
+list-empty: "<gray>Aucune zone protégée pour l'instant. <white>/protect spawn</white> protège le spawn."
+list-header: "<gold>Zones protégées ({count}), la première l'emporte en cas de chevauchement :"
+list-line: "<white>{area}</white> <gray>{shape} r{radius} en {x} {z} dans {world}, type {kind}, priorité {priority}"
+info: "<gold>{area}</gold> <gray>{shape}, rayon {radius}, centre {x} {z} dans {world}, hauteur {height}, type {kind}, priorité {priority}"
+info-flags: "<red>Interdit : <gray>{denied}<newline><green>Autorisé : <gray>{allowed}"
+info-more: "<gray>Laissé aux autres plugins à l'intérieur : {yield} · difficulté : {difficulty} · région Core : {id}"
+info-none: "<gray>Vous n'êtes dans aucune zone protégée."
+height-none: "aucune limite"
+radius-set: "<green>{area} : rayon {radius}."
+radius-range: "<red>Le rayon doit être compris entre 0 et {max}."
+height-set: "<green>{area} : protégée de y {min} à y {max}."
+height-off: "<green>{area} : aucune limite de hauteur."
+height-usage: "<red>Utilisez /protect height ZONE MIN MAX ou /protect height ZONE off"
+center-set: "<green>{area} : centre déplacé en {x} {z}."
+bad-shape: "<red>La forme est circle ou square."
+shape-set: "<green>{area} : forme {shape}."
+unknown-flag: "<red>Flag inconnu : {flag}"
+bad-state: "<red>Utilisez deny, allow ou inherit."
+flag-set: "<green>{area} : {flag} est {state}."
+unknown-preset: "<red>Modèles : {presets}"
+preset-set: "<green>{area} : les règles {preset} sont appliquées."
+bad-kind: "<red>Le type est spawn ou safe."
+kind-set: "<green>{area} : type {kind}, priorité {priority}."
+priority-set: "<green>{area} : priorité {priority}."
+difficulty-set: "<green>{area} : difficulté {value}."
+difficulty-off: "<green>{area} : aucune difficulté définie."
+difficulty-long: "<red>48 caractères au maximum."
+tp-done: "<gray>Téléporté au centre de {area}."
+no-world: "<red>Le monde {world} n'est pas chargé."
+show-started: "<gray>Affichage de la bordure de {area} pendant {seconds} secondes."
+show-world: "<red>{area} se trouve dans le monde {world}."
+reloaded: "<green>Rechargé : {count} zones."
+reload-problems: "<red>areas.yml contient {count} erreurs, la première : {first}. Rien ne sera écrit tant que ce n'est pas corrigé."
+fixflight-done: "<green>Vol retiré à {count} joueurs : {players}. Les joueurs en l'air tombent."
+fixflight-recorded: "<yellow>{count} joueurs se trouvent dans une zone qui leur autorise le vol : {players}. Ils continuent d'y voler ; ce vol compte désormais comme celui de la zone et s'arrête quand ils la quittent."
+fixflight-none: "<gray>Rien à corriger : tous ceux qui peuvent voler sont en mode créatif ou spectateur, ou l'ont reçu de Vystorm Protect."
+fixflight-offline: "<red>{player} n'est pas en ligne."
+save-refused: "<red>Non enregistré : {reason}"
+save-failed: "<red>Échec de l'enregistrement ; consultez le journal du serveur."
+not-a-number: "<red>Ce n'est pas un nombre entier."
+hint:
+  title: "Rien n'est encore protégé"
+  text: "<gold>Vystorm Protect :</gold> <gray>rien n'est encore protégé."
+  spawn: "[Protéger le spawn, rayon {radius}]"
+  spawn-hover: "Crée la zone spawn autour du spawn du monde : pas de construction, pas de PvP, pas de monstres, pas d'explosions"
+  choose: "[Choisir le rayon]"
+  choose-hover: "Saisissez d'abord le rayon"
+  later: "[Pas maintenant]"
+  later-hover: "Masquer jusqu'au prochain démarrage du serveur"
+  open: "[Ouvrir /protect]"
+  open-hover: "Ouvre le menu où chaque zone est créée et gérée"
+prompt:
+  spawn-title: "Protéger le spawn"
+  radius: "Rayon en blocs"
+  group: "Nom du groupe (a-z, 0-9, _ et -)"
+  new-name: "Nom de la nouvelle zone (a-z, 0-9, _ et -) (r={radius})"
+  player: "Nom du joueur ou UUID"
+admin:
+  title: "Zones protégées"
+  list: "Lister les zones"
+  info: "Afficher une zone"
+  spawn: "Protéger le spawn"
+  bypass: "Contournement activé ou désactivé"
+  reload: "Recharger areas.yml"
+menu:
+  public:
+    row: "Zone publique"
+    deny-only: "Liste d'interdiction : les entrées sont refusées hors des zones."
+    badge-off: "désactivée"
+    badge-ready: "désactivée, {count} réglés"
+    badge-on: "active, {count} réglés"
+    title: "Zone publique : {world}"
+    title-short: "Zone publique"
+    line: "S'applique hors de toutes les zones de ce monde ; les zones au-dessus l'emportent. Rien n'agit tant qu'elle est désactivée."
+    world: "Monde"
+    switch: "Interrupteur"
+    state-off: "Désactivée : rien n'est réglé, le monde hors des zones reste vanilla."
+    state-ready: "Désactivée : {count} réglages préparés, aucun n'agit encore."
+    state-on: "Active : {count} réglages agissent hors de toutes les zones de {world}."
+    switch-on: "Activer"
+    on-desc: "Les réglages ci-dessous agissent dès maintenant hors de toutes les zones de ce monde."
+    switch-off: "Désactiver"
+    off-desc: "De nouveau vanilla hors des zones ; les réglages restent pour plus tard."
+    confirm-title: "Activer la zone publique ?"
+    confirm: "Hors de toutes les zones de {world}, les joueurs ne pourront plus : {flags}. Les admins le lèvent avec /protect bypass. Activer ?"
+    blocks: "Bloque pour les joueurs : {flags}"
+    changed: "Les réglages ont changé entre-temps ; regardez à nouveau puis activez encore."
+    copy: "Copier partout"
+    copy-desc: "Copie flags, groupes et listes dans chaque autre monde dont la zone publique est désactivée ; les mondes actifs ne changent pas."
+    copy-question: "Copier les réglages de {world} dans tous les autres mondes dont la zone publique est désactivée ? Les mondes actifs ne changent pas."
+    reset: "Réinitialiser"
+    reset-question: "Réinitialiser la zone publique de {world} ? Elle est désactivée et chaque réglage est supprimé."
+    about: "Explication"
+    lists: "Listes"
+    groups: "Groupes"
+    subject-desc: "Tout le monde, ou un groupe (les joueurs qui ont sa permission)."
+    unset: "non réglé"
+    hidden: "Non proposé ici"
+    hidden-desc: "Ces flags ont besoin d'une limite et ne sont pas proposés pour la zone publique : {flags}."
+    groups-desc: "Les groupes agissent par permission : les joueurs qui ont le nœud reçoivent ici les flags du groupe. Pas de personnes, pas de gérants."
+    group: "Groupe {group}"
+    group-permission-desc: "Les joueurs qui ont ce nœud sont dans le groupe (par défaut vystormprotect.public.NOM)."
+    group-flags: "Ses flags"
+    chest-group: "Permission : {node}, {count} flags réglés"
+    click-group: "Clic : ses flags. Clic droit : permission. Maj + clic droit : supprimer."
+    falls-through: "Passe à la zone publique de {world} : {flags}"
+  radius-cap: "Rayon maximal pour toi : {max} ({source})"
+  overlaps: "Chevauchements"
+  overlaps-none: "Cette zone ne chevauche aucune autre zone."
+  overlap-wins: "{area} : cette zone l'emporte là ({reason})"
+  overlap-loses: "{area} l'emporte là ({reason})"
+  overlaps-rule: "Là où des zones se chevauchent, la priorité la plus haute l'emporte, puis la zone la plus ancienne. La taille ne compte pas."
+  overlaps-admin: "Là où des zones se chevauchent, la priorité la plus haute l'emporte, puis la zone la plus ancienne. Change la priorité ci-dessus pour changer cela."
+  title: "Zones protégées"
+  entry: "Protection du spawn et des zones"
+  subtitle: "{count} zones"
+  areas: "Zones"
+  none: "Aucune zone pour l'instant."
+  area-line: "{shape}, rayon {radius}, en {x} {z} dans {world}, type {kind}"
+  area-title: "Zone {area}"
+  area-short: "{shape} r{radius}, {world}, {kind}"
+  here: "vous êtes ici"
+  tools: "Nouveau"
+  new: "Nouvelle zone ici"
+  new-desc: "Autour de votre position, rayon {radius}, règles de zone sûre ; vous choisissez le nom"
+  spawn: "Protéger le spawn"
+  pick: "Choisissez une zone à gauche."
+  pick-new: "Choisissez une zone à gauche, ou créez-en une avec Nouvelle zone ici."
+  plugin: "Plugin"
+  tab:
+    settings: "Réglages"
+    flags: "Flags"
+    people: "Personnes ({count})"
+    more: "Plus"
+    rules: "Valeurs et listes"
+  rename: "Nom"
+  people: "Personnes ({count})"
+  people-none: "Personne n'a encore été ajouté. Les constructeurs peuvent construire ici, les gestionnaires peuvent aussi modifier cette zone."
+  remove: "Retirer {player}"
+  remove-title: "Retirer une personne"
+  remove-question: "Retirer {player} de {area} ?"
+  add: "Ajouter un joueur"
+  add-builder: "Clic : ajouter comme constructeur"
+  add-name: "Saisir un nom"
+  add-name-desc: "Aussi les joueurs hors ligne, s'ils sont déjà venus sur ce serveur"
+  add-pick: "Ajouter joueur"
+  add-pick-desc: "Choisir parmi les joueurs en ligne, proches ou vus récemment, ou chercher un nom (aussi les joueurs hors ligne, s'ils sont déjà venus sur ce serveur)"
+  add-pick-title: "Ajouter des personnes"
+  add-pick-sub: "Ils deviennent constructeurs de cette zone"
+  add-pick-confirm: "Ajouter"
+  click-member: "Clic gauche : constructeur ou gestionnaire ; clic droit : retirer"
+  name-here: "{area} (vous êtes ici)"
+  add-quick: "Ajouter un joueur à cette zone"
+  add-quick-label: "+"
+  flags-for: "Flags pour"
+  subject: "Pour qui"
+  subject-desc: "Tout le monde, les membres de la zone, tous les autres, un groupe ou un joueur"
+  filter: "Chercher un flag"
+  filter-hint: "une partie du nom"
+  global-note: "Un groupe global a les mêmes droits dans chaque zone qui l'utilise."
+  plugins-section: "Plugin : {plugin}"
+  plugins-locked: "Vous ne pouvez pas modifier ici les drapeaux des autres plugins."
+  plugins-tile: "Autres plugins"
+  plugins-tile-none: "Drapeaux de Protect"
+  click-cycle-plugin: "Clic : plugin suivant, clic droit : retour"
+  values: "Valeurs"
+  not-set: "non défini"
+  list-mode: "Type de liste"
+  list-allow: "autorisé même là où construire est interdit"
+  list-deny: "refusé même là où construire est autorisé"
+  list-remove: "Retirer {item}"
+  list-add: "Ajouter une entrée"
+  list-remove-prompt: "Entrée à retirer"
+  list-add-hint:
+    material: "un bloc ou un objet, p. ex. stone"
+    effect: "un effet, p. ex. speed ou speed:2"
+    command: "une commande sans le slash, p. ex. home"
+    entity: "un type de mob, p. ex. zombie"
+    reason: "une raison d'apparition, p. ex. natural"
+  groups-area: "Groupes"
+  groups-global: "Groupes pour toutes les zones"
+  groups-global-desc: "Les zones les utilisent dans leur partie Personnes. Toute personne ayant la permission d'un groupe en fait partie."
+  group: "Groupe {group} ({count} joueurs)"
+  group-builtin: "{group} ({count} joueurs)"
+  group-one: "Groupe {group} (1 joueur)"
+  group-builtin-one: "{group} (1 joueur)"
+  group-custom: "personnalisés"
+  group-new: "Nouveau groupe"
+  group-new-desc: "Un groupe avec ses propres joueurs, sa permission et ses droits"
+  group-priority: "Priorité"
+  group-priority-desc: "Si un joueur est dans plusieurs groupes, la priorité la plus haute décide ; à priorité égale, deny l'emporte"
+  group-permission: "Permission"
+  group-permission-none: "aucune : seulement les joueurs ajoutés ici"
+  group-permission-desc: "Toute personne ayant cette permission est dans le groupe (grades d'un plugin de permissions)"
+  group-preset: "Définir les droits sur"
+  group-add: "Ajouter un joueur"
+  group-delete: "Supprimer le groupe"
+  group-delete-question: "Supprimer le groupe {group} ? Ses joueurs perdent ses droits."
+  attach: "Utiliser le groupe {group}"
+  attach-desc: "Les droits du groupe global s'appliquent dans cette zone"
+  global-priority: "{group} : priorité"
+  global-permission: "{group} : permission"
+  global-preset: "{group} : définir les droits sur"
+  global-add: "{group} : ajouter un joueur ({count})"
+  global-remove: "{group} : retirer {player}"
+  global-delete: "Supprimer le groupe {group}"
+  chest-group: "{count} joueurs, permission {node}, priorité {priority}"
+  chest-global: "Global : {count} joueurs, permission {node}, priorité {priority}"
+  chest-group-one: "1 joueur, permission {node}, priorité {priority}"
+  chest-global-one: "Global : 1 joueur, permission {node}, priorité {priority}"
+  click-group: "Gauche : ses flags ; droit : ajouter un joueur ; Maj + droit : supprimer"
+  click-group-fixed: "Gauche : ses flags ; droit : ajouter un joueur"
+  click-cycle-subject: "Clic gauche : suivant ; clic droit : retour"
+  click-rule: "Clic gauche : saisir la valeur ; clic droit : effacer"
+  click-list: "Clic gauche : ajouter ; clic droit : retirer"
+  click-list-moded: "Clic gauche : ajouter ; clic droit : retirer ; Maj + clic : liste d'autorisation ou d'interdiction"
+  new-name-hint: "a-z, 0-9, _ et -"
+  bypass: "Contournement pour moi"
+  bypass-desc: "Construire et tout utiliser dans les zones protégées"
+  not-saved: "Non enregistré, voir le chat."
+  close: "Fermer"
+  is-on: "Activé"
+  is-off: "Désactivé"
+  size: "Forme et taille"
+  shape: "Forme"
+  radius: "Rayon"
+  radius-exact: "Rayon exact"
+  centre: "Placer le centre sur ma position"
+  centre-now: "Actuellement {x} {z} dans {world}"
+  height: "Limite de hauteur"
+  height-desc: "Protéger seulement entre deux hauteurs"
+  min-y: "y le plus bas"
+  max-y: "y le plus haut"
+  others: "Pour les autres plugins"
+  kind: "Type de région"
+  kind-desc: "Les autres plugins Vystorm traitent les zones spawn et safe comme protégées"
+  priority: "Priorité"
+  priority-desc: "En cas de chevauchement, la priorité la plus haute l'emporte, puis la plus petite zone"
+  yield: "Les parcelles Estates décident à l'intérieur"
+  yield-desc: "Dans une parcelle de Vystorm Estates, les règles de la parcelle s'appliquent aux joueurs"
+  difficulty: "Profil de difficulté"
+  difficulty-hint: "Pour Vystorm Difficulty, p. ex. peaceful-zone"
+  actions: "Actions"
+  preset: "Modèle"
+  preset-apply: "Appliquer le modèle {preset}"
+  preset-confirm-title: "Appliquer le modèle"
+  preset-confirm: "Remplacer tous les flags de {area} par le modèle {preset} ?"
+  tp: "Se téléporter au centre"
+  show: "Afficher la bordure (particules)"
+  delete: "Supprimer la zone"
+  click-open: "Clic : ouvrir"
+  click-switch: "Clic : basculer"
+  click-step: "Clic gauche +8, clic droit -8"
+  click-type: "Clic : saisir la valeur"
+  click-cycle: "Clic gauche : deny, allow, inherit ; clic droit : retour"
+  follows: "Non défini : suit {parent}."
+  desc-follows: "{desc}. {follows}"
+  place-now: "{rule} : {place}"
+  place-here: "{rule} : définir sur ma position"
+  place-clear: "{rule} : effacer"
+  click-place: "Clic gauche : définir sur votre position ; clic droit : effacer"
+  access: "Accès de {player}"
+  access-left: "se termine dans {time}"
+  access-desc: "Combien de temps la personne reste dans la zone ; un accès terminé n'est plus compté"
+  click-access: "Maj et clic gauche : jusqu'au retrait, 1 heure, 1 jour, 7 jours"
+role:
+  builder: "constructeur"
+  manager: "gestionnaire"
+role-desc:
+  builder: "Par défaut, le constructeur peut bâtir, interagir et voler dans la zone. Les règles du monde restent en vigueur."
+  manager: "Constructeur, et peut modifier cette zone et ses personnes"
+shape:
+  circle: "cercle"
+  square: "carré"
+kind:
+  spawn: "spawn (priorité 1000)"
+  safe: "safe (priorité 950)"
+preset:
+  safe-growth: "Zone sûre avec croissance naturelle"
+  spawn: "spawn"
+  safe: "zone sûre"
+  market: "marché"
+  arena: "arène"
+state:
+  deny: "INTERDIT"
+  allow: "AUTORISÉ"
+  inherit: "HÉRITÉ"
+group:
+  building: "Construction"
+  interaction: "Interaction"
+  combat: "Combat"
+  mobs: "Mobs"
+  environment: "Environnement"
+  movement: "Déplacement"
+  messages: "Messages"
+  player: "Joueur"
+  items: "Objets"
+  creatures: "Animaux et villageois"
+  world: "Monde et nature"
+flag:
+  build: "Construire et casser"
+  crop-trample: "Piétiner les cultures"
+  vehicles-break: "Casser bateaux et wagonnets"
+  interact-containers: "Ouvrir les conteneurs"
+  interact-doors: "Utiliser portes et portillons"
+  interact-buttons: "Utiliser boutons et plaques de pression"
+  interact-redstone: "Utiliser leviers et redstone"
+  use-items: "Utiliser feu, poudre d'os, œufs, supports, cristaux"
+  frames-stands: "Cadres et supports d'armure"
+  item-drop: "Jeter des objets"
+  item-pickup: "Ramasser des objets"
+  pvp: "PvP"
+  damage: "Dégâts aux joueurs"
+  animals-hurt: "Blesser les animaux"
+  hunger: "Faim"
+  monster-spawn: "Apparition des monstres"
+  entity-grief: "Les mobs modifient les blocs"
+  explosions-blocks: "Les explosions détruisent les blocs"
+  fire: "Le feu se propage et brûle"
+  fluid-inflow: "L'eau et la lave s'écoulent à l'intérieur"
+  pistons-cross: "Les pistons poussent à travers la bordure"
+  dispense-in: "Les distributeurs tirent vers l'intérieur"
+  hopper-out: "Les entonnoirs prennent des objets à l'intérieur"
+  portals-create: "Les portails se forment"
+  leaf-decay: "Les feuilles disparaissent"
+  winter: "Neige d'hiver (Vystorm Winter)"
+  elytra: "Voler avec des élytres"
+  pearls: "Perles de l'Ender"
+  entry-messages: "Message d'entrée et de sortie"
+  entry: "Entrer dans la zone"
+  exit: "Quitter la zone"
+  entry-vehicle: "Entrer en véhicule"
+  exit-vehicle: "Sortir en véhicule"
+  entry-teleport: "Se téléporter dedans"
+  exit-teleport: "Se téléporter dehors"
+  chorus-fruit: "Le fruit de chorus téléporte"
+  flight: "Voler"
+  riptide: "Trident avec Impulsion"
+  vehicle-place: "Poser des bateaux et des wagonnets"
+  mount: "Monter sur des véhicules et des animaux"
+  fall-damage: "Dégâts de chute"
+  invincible: "Invincible"
+  keep-inventory: "Garder l'inventaire à la mort"
+  keep-xp: "Garder les niveaux à la mort"
+  chat-send: "Écrire dans le chat"
+  chat-receive: "Lire le chat"
+  bucket-fill: "Remplir les seaux"
+  bucket-empty: "Vider les seaux"
+  workstations: "Blocs de travail"
+  anvil: "Enclumes"
+  enchanting-table: "Tables d'enchantement"
+  crafting-table: "Établis"
+  brewing-stand: "Alambics"
+  furnaces: "Fourneaux"
+  lectern-take: "Prendre les livres des lutrins"
+  respawn-anchor: "Ancres de réapparition"
+  ender-chest: "Coffres de l'Ender"
+  bed: "Lits"
+  spawn-eggs: "Œufs d'apparition"
+  bone-meal: "Poudre d'os"
+  flint-and-steel: "Briquet"
+  fire-charge: "Boules de feu"
+  frame-rotate: "Tourner les objets dans les cadres"
+  armor-stand-use: "Habiller les supports d'armure"
+  fireworks: "Feux d'artifice"
+  throw-items: "Lancer des objets"
+  fishing: "Pêche"
+  villager-trading: "Commercer avec les villageois"
+  shearing: "Tonte"
+  milking: "Traite"
+  leash: "Laisses"
+  name-tag: "Étiquettes de nom"
+  hurt-villagers: "Blesser les villageois"
+  hurt-monsters: "Blesser les monstres"
+  hurt-golems: "Blesser les golems"
+  phantom-spawn: "Apparition des Phantoms"
+  patrol-spawn: "Apparition des patrouilles"
+  animal-spawn: "Apparition des animaux"
+  trader-spawn: "Arrivée des marchands ambulants"
+  raids: "Raids"
+  creeper-blocks: "Les creepers détruisent les blocs"
+  enderman-pickup: "Les Endermen déplacent les blocs"
+  wither-blocks: "Les Withers détruisent les blocs"
+  ghast-blocks: "Les boules de feu de Ghast détruisent les blocs"
+  dragon-blocks: "Le dragon détruit les blocs"
+  ravager-blocks: "Les ravageurs détruisent les plantes"
+  zombie-doors: "Les zombies cassent les portes"
+  silverfish-blocks: "Poissons d'argent dans les blocs"
+  snow-golem-trail: "Traînées des golems de neige"
+  mob-pickup: "Les mobs ramassent des objets"
+  villager-farming: "Les villageois cultivent"
+  sheep-eat-grass: "Les moutons mangent l'herbe"
+  tnt: "TNT"
+  lava-fire: "La lave allume des feux"
+  lightning-fire: "La foudre allume des feux"
+  lightning: "Coups de foudre"
+  portal-use: "Voyager par portail"
+  falling-blocks-in: "Des blocs tombent à l'intérieur"
+  growth-in: "Les arbres poussent à l'intérieur"
+  sponges-in: "Les éponges absorbent de l'extérieur"
+  dragon-egg: "L'œuf de dragon saute"
+  ice-form: "La glace se forme"
+  ice-melt: "La glace fond"
+  snow-form: "La neige se dépose"
+  snow-melt: "La neige fond"
+  frost-walker: "Semelles de givre"
+  grass-spread: "L'herbe se propage"
+  mycelium-spread: "Le mycélium se propage"
+  vine-spread: "Les lianes poussent"
+  sculk-spread: "Le sculk se propage"
+  mushroom-spread: "Les champignons se propagent"
+  crop-growth: "Les plantes poussent"
+  coral-death: "Les coraux meurent"
+  block-fade: "Les autres blocs disparaissent"
+flag-desc:
+  build: "Poser, casser, seaux, panneaux, tableaux et cadres"
+  crop-trample: "Joueurs et mobs qui piétinent les terres agricoles et les œufs"
+  vehicles-break: "Joueurs qui cassent bateaux et wagonnets"
+  interact-containers: "Coffres, tonneaux, fourneaux, entonnoirs, pots, lutrins et plus"
+  interact-doors: "Portes, trappes et portillons"
+  interact-buttons: "Boutons et plaques de pression"
+  interact-redstone: "Leviers, répéteurs, comparateurs, blocs musicaux"
+  use-items: "Briquet, boules de feu, poudre d'os, œufs d'apparition, supports d'armure, cristaux de l'End"
+  frames-stands: "Tourner ou prendre les objets des cadres, modifier les supports d'armure"
+  item-drop: "Joueurs qui jettent des objets"
+  item-pickup: "Joueurs qui ramassent des objets"
+  pvp: "Joueurs qui blessent des joueurs (les potions de soin fonctionnent toujours)"
+  damage: "Dégâts de chute, de mobs et autres aux joueurs (hors PvP)"
+  animals-hurt: "Joueurs qui blessent animaux et villageois"
+  hunger: "La barre de faim qui descend"
+  monster-spawn: "Apparition de mobs hostiles (hors commande)"
+  entity-grief: "Endermen, withers, zombies sur les portes et autres mobs qui modifient les blocs"
+  explosions-blocks: "Les blocs à l'intérieur sont conservés ; à l'extérieur, une explosion détruit toujours les blocs"
+  fire: "Propagation du feu, blocs brûlés et allumage"
+  fluid-inflow: "Eau et lave venant de l'extérieur et s'écoulant à l'intérieur"
+  pistons-cross: "Pistons à l'extérieur qui déplacent des blocs à l'intérieur, ou l'inverse"
+  dispense-in: "Distributeurs à l'extérieur orientés vers l'intérieur"
+  hopper-out: "Entonnoirs à l'extérieur qui aspirent des objets de l'intérieur"
+  portals-create: "Portails du Nether qui se forment à l'intérieur"
+  leaf-decay: "Disparition des feuilles"
+  winter: "Allow permet à Vystorm Winter de poser de la neige ici"
+  elytra: "Début du vol plané"
+  pearls: "Perles de l'Ender qui atterrissent ici ou en sont lancées"
+  entry-messages: "Texte dans la barre d'action à l'entrée et à la sortie"
+  entry: "Deny repousse les joueurs derrière la limite, aussi par téléportation"
+  exit: "Deny repousse les joueurs à l'intérieur, aussi par téléportation"
+  entry-vehicle: "Deny sort les joueurs du véhicule à la limite"
+  exit-vehicle: "Deny sort les joueurs du véhicule à la limite"
+  entry-teleport: "Deny refuse toute téléportation vers la zone"
+  exit-teleport: "Deny refuse toute téléportation hors de la zone"
+  chorus-fruit: "Deny refuse les téléportations par fruit de chorus depuis ou vers la zone"
+  flight: "Allow laisse les joueurs voler ici (deny : désactivé, comme en vanilla)"
+  riptide: "Deny empêche l'élan de l'Impulsion"
+  vehicle-place: "Poser des bateaux et des wagonnets"
+  mount: "Monter sur des bateaux, des wagonnets, des chevaux et d'autres montures"
+  fall-damage: "Deny : pas de dégâts de chute ici"
+  invincible: "Allow : les joueurs ne subissent aucun dégât ici (deny : désactivé)"
+  keep-inventory: "Allow : les joueurs qui meurent ici gardent leurs objets (deny : désactivé)"
+  keep-xp: "Allow : les joueurs qui meurent ici gardent leurs niveaux (deny : désactivé)"
+  chat-send: "Deny : les joueurs ici ne peuvent pas écrire dans le chat"
+  chat-receive: "Deny : les joueurs ici ne voient pas le chat des autres"
+  bucket-fill: "Récupérer de l'eau, de la lave ou de la neige poudreuse avec un seau"
+  bucket-empty: "Verser de l'eau ou de la lave d'un seau"
+  workstations: "Enclumes, tables d'enchantement et établis, alambics, fourneaux, meules, scieries, métiers à tisser, tables de cartographie et de forge"
+  anvil: "Utiliser les enclumes"
+  enchanting-table: "Utiliser les tables d'enchantement"
+  crafting-table: "Utiliser les établis"
+  brewing-stand: "Utiliser les alambics"
+  furnaces: "Utiliser les fourneaux, hauts fourneaux et fumoirs"
+  lectern-take: "Prendre le livre d'un lutrin ; le lire compte comme ouvrir un conteneur"
+  respawn-anchor: "Recharger et utiliser les ancres de réapparition"
+  ender-chest: "Ouvrir les coffres de l'Ender (autorisé dans le préréglage spawn)"
+  bed: "Dormir et définir le point d'apparition dans un lit (autorisé)"
+  spawn-eggs: "Utiliser les œufs d'apparition"
+  bone-meal: "Utiliser de la poudre d'os sur les blocs"
+  flint-and-steel: "Allumer des feux avec un briquet"
+  fire-charge: "Utiliser les boules de feu"
+  frame-rotate: "Tourner l'objet d'un cadre rempli"
+  armor-stand-use: "Poser des objets sur les supports d'armure ou les en retirer"
+  fireworks: "Tirer des fusées, y compris pour accélérer avec des élytres (autorisé)"
+  throw-items: "Lancer des boules de neige, œufs, potions, tridents, fioles d'expérience et charges de vent (autorisé)"
+  fishing: "Lancer une canne à pêche et tirer des mobs avec (autorisé)"
+  villager-trading: "Ouvrir les offres des villageois et des marchands ambulants (autorisé)"
+  shearing: "Tondre les moutons, champimeuglants et autres mobs"
+  milking: "Traire les vaches et les chèvres avec un seau"
+  leash: "Mettre des mobs en laisse et les détacher"
+  name-tag: "Nommer des mobs avec une étiquette de nom"
+  hurt-villagers: "Joueurs qui blessent les villageois et les marchands ambulants"
+  hurt-monsters: "Joueurs qui blessent les mobs hostiles (autorisé)"
+  hurt-golems: "Joueurs qui blessent les golems de fer, de neige et de cuivre"
+  phantom-spawn: "Des Phantoms apparaissent au-dessus des joueurs qui n'ont pas dormi"
+  patrol-spawn: "Des patrouilles de pillards apparaissent"
+  animal-spawn: "Des animaux apparaissent d'eux-mêmes (autorisé)"
+  trader-spawn: "Le marchand ambulant et ses lamas apparaissent"
+  raids: "Raids qui commencent ici"
+  creeper-blocks: "Les explosions de creepers détruisent des blocs ; explosions-blocks les arrête aussi"
+  enderman-pickup: "Les Endermen prennent et posent des blocs"
+  wither-blocks: "Le Wither et ses crânes détruisent des blocs"
+  ghast-blocks: "Les boules de feu de Ghast détruisent des blocs"
+  dragon-blocks: "L'Ender Dragon traverse les blocs en volant"
+  ravager-blocks: "Les ravageurs piétinent les feuilles et les cultures"
+  zombie-doors: "Les zombies et les vindicateurs cassent les portes"
+  silverfish-blocks: "Les poissons d'argent se cachent dans les blocs et en jaillissent"
+  snow-golem-trail: "Les golems de neige laissent de la neige derrière eux"
+  mob-pickup: "Renards, villageois, zombies, piglins et allays ramassent des objets"
+  villager-farming: "Les villageois fermiers récoltent et plantent"
+  sheep-eat-grass: "Les moutons transforment l'herbe en terre"
+  tnt: "Le TNT et les wagonnets TNT détruisent des blocs ; le TNT ne peut pas être allumé à l'intérieur"
+  lava-fire: "La lave met le feu aux blocs voisins"
+  lightning-fire: "Du feu là où la foudre frappe"
+  lightning: "La foudre des orages et des tridents avec Canalisation ; les commandes frappent toujours"
+  portal-use: "Passer par les portails du Nether et de l'End ici, y compris arriver ici (autorisé)"
+  falling-blocks-in: "Sable, gravier, enclumes et autres qui atterrissent à l'intérieur après avoir commencé à tomber à l'extérieur"
+  growth-in: "Les arbres et les champignons géants qui poussent à l'extérieur placent des blocs à l'intérieur"
+  sponges-in: "Les éponges à l'extérieur absorbent l'eau à l'intérieur"
+  dragon-egg: "L'œuf de dragon saute quand on clique dessus"
+  ice-form: "L'eau gèle par temps froid"
+  ice-melt: "La glace fond près d'une source de lumière"
+  snow-form: "La neige se dépose pendant qu'il neige ; Vystorm Winter a son propre flag winter"
+  snow-melt: "Les couches de neige fondent près d'une source de lumière"
+  frost-walker: "Les bottes avec Semelles de givre font geler l'eau"
+  grass-spread: "L'herbe pousse sur la terre"
+  mycelium-spread: "Le mycélium pousse sur la terre"
+  vine-spread: "Lianes, lianes des cavernes, lianes pleureuses et tortueuses et lichen luisant qui se propagent"
+  sculk-spread: "Les catalyseurs de sculk propagent le sculk"
+  mushroom-spread: "Les petits champignons se propagent"
+  crop-growth: "Cultures, tiges, canne à sucre, cactus, baies, algues et bambou qui poussent"
+  coral-death: "Les coraux se dessèchent et meurent"
+  block-fade: "Les terres agricoles se dessèchent, l'herbe et le mycélium deviennent de la terre sous les blocs"
+rule:
+  display-name: "Nom affiché"
+  greeting: "Message d'accueil"
+  farewell: "Message d'adieu"
+  message-where: "Où s'affichent l'accueil et l'adieu"
+  game-mode: "Mode de jeu à l'intérieur"
+  heal-amount: "Soin : quantité"
+  heal-every: "Soin : toutes les tant de secondes"
+  heal-min: "Soin : jamais en dessous de"
+  heal-max: "Soin : jusqu'à"
+  feed-amount: "Nourriture : quantité"
+  feed-every: "Nourriture : toutes les tant de secondes"
+  feed-min: "Nourriture : jamais en dessous de"
+  feed-max: "Nourriture : jusqu'à"
+  time-lock: "Heure du jour pour les joueurs à l'intérieur"
+  weather-lock: "Météo pour les joueurs à l'intérieur"
+  walk-speed: "Vitesse de marche"
+  respawn-location: "Point de réapparition"
+  entry-target: "Point d'entrée"
+rule-desc:
+  display-name: "Nom affiché au passage de la frontière"
+  greeting: "Texte affiché quand un joueur entre"
+  farewell: "Texte affiché quand un joueur part"
+  message-where: "Chat, barre d'action ou titre"
+  game-mode: "Les joueurs reçoivent ce mode de jeu à l'intérieur et retrouvent le leur à l'extérieur"
+  heal-amount: "Points de vie par pas, négatif blesse (2 = un cœur)"
+  heal-every: "Secondes entre deux pas (1 à 3600)"
+  heal-min: "Les blessures s'arrêtent ici (0 à 20)"
+  heal-max: "Les soins s'arrêtent ici (1 à 20)"
+  feed-amount: "Points de faim par pas, négatif donne faim"
+  feed-every: "Secondes entre deux pas (1 à 3600)"
+  feed-min: "La faim s'arrête ici (0 à 20)"
+  feed-max: "La nourriture s'arrête ici (1 à 20)"
+  time-lock: "0 à 24000 (6000 midi, 18000 minuit), seulement ce que le joueur voit"
+  weather-lock: "Seulement ce que le joueur voit"
+  walk-speed: "0 à 1, vanilla est 0.2"
+  respawn-location: "Les joueurs qui meurent à l'intérieur reviennent à la vie ici, sauf s'ils ont un lit ou une ancre de réapparition"
+  entry-target: "Les joueurs qui entrent sont conduits à cet endroit"
+choice:
+  chat: "chat"
+  actionbar: "barre d'action"
+  title: "titre"
+  survival: "survie"
+  creative: "créatif"
+  adventure: "aventure"
+  spectator: "spectateur"
+  clear: "dégagé"
+  rain: "pluie"
+list:
+  block-place: "Blocs à poser"
+  block-break: "Blocs à casser"
+  item-use: "Objets inutilisables"
+  effects: "Effets à l'intérieur"
+  commands-blocked: "Commandes bloquées"
+  commands-allowed: "Seulement ces commandes"
+  spawn-types: "Types de mobs"
+  spawn-reasons: "Raisons d'apparition"
+list-desc:
+  block-place: "Une liste d'autorisation permet de les poser là où construire est interdit ; une liste d'interdiction les refuse"
+  block-break: "Une liste d'autorisation permet de les casser là où construire est interdit ; une liste d'interdiction les refuse"
+  item-use: "Le clic droit avec ces objets ne fait rien ici"
+  effects: "Les joueurs reçoivent ces effets tant qu'ils sont à l'intérieur"
+  commands-blocked: "Ces commandes ne fonctionnent pas ici"
+  commands-allowed: "Si elle n'est pas vide, seules ces commandes fonctionnent ici (et /protect)"
+  spawn-types: "Une liste d'interdiction : ces mobs n'apparaissent jamais ici. Une liste d'autorisation : ils apparaissent même là où les flags d'apparition l'interdisent"
+  spawn-reasons: "Pareil par raison, p. ex. natural, breeding, spawner ; les commandes, plugins et œufs d'apparition ne sont jamais bloqués"
+subject:
+  everyone: "tout le monde"
+  members: "les membres de la zone"
+  non-members: "tous les autres"
+  group: "groupe {group}"
+  global: "groupe global {group}"
+  player: "joueur {player}"
+group-preset:
+  build-only: "Construire et interagir"
+  builder: "builder (tous les flags des joueurs autorisés)"
+  visitor: "visitor (portes et boutons)"
+  manager: "manager (builder, et peut modifier la zone)"
+switches:
+  protection: "Tout le plugin : les zones interdisent ce que disent leurs flags"
+  messages: "Messages d'entrée et de sortie dans la barre d'action"
+  border: "Aperçu de la bordure avec des particules"
+  first-run-hint: "Indice pour les admins à la connexion tant qu'aucune zone n'existe"
+  deny-message: "Message dans la barre d'action quand une action est refusée"
+switch-names:
+  protection: "Protection des zones"
+  messages: "Messages d'entrée"
+  border: "Aperçu de la bordure"
+  first-run-hint: "Indice de démarrage"
+  deny-message: "Message de refus"
+placeholder:
+  area: "Nom de la zone protégée dans laquelle se trouve le joueur"
+  area_id: "ID de région Core de cette zone"
+  pvp: "true ou false : PvP à l'endroit où se trouve le joueur"
+  count: "Nombre de zones protégées"
+commands:
+  protect:
+    description: "Zones protégées : protection du spawn et plus"
+    aliases: []
+    sub:
+      public:
+        name: public
+        aliases: []
+        description: "La zone publique d'un monde (hors de toutes les zones)"
+        args:
+          world: MONDE
+        sub:
+          "flag":
+            name: "flag"
+            aliases: []
+            description: "Régler un flag de la zone publique"
+            args:
+              flag: FLAG
+              state: STATE
+              world: MONDE
+          "on":
+            name: "on"
+            aliases: []
+            description: "Activer la zone publique"
+            args:
+              world: MONDE
+              confirm: confirm
+          "off":
+            name: "off"
+            aliases: []
+            description: "Désactiver la zone publique"
+            args:
+              world: MONDE
+          "reset":
+            name: "reset"
+            aliases: []
+            description: "La désactiver et supprimer chaque réglage"
+            args:
+              world: MONDE
+              confirm: confirm
+          "copy":
+            name: "copy"
+            aliases: []
+            description: "Copier les réglages dans tous les autres mondes"
+            args:
+              world: MONDE
+              confirm: confirm
+          "lists":
+            name: "lists"
+            aliases: []
+            description: "Modifier une liste de la zone publique"
+            args:
+              list: LIST
+              action: ACTION
+              first: VALUE
+              second: VALUE
+          "group":
+            name: "group"
+            aliases: []
+            description: "Groupes de la zone publique (par permission)"
+            args:
+              group: GROUP
+              action: ACTION
+              first: VALUE
+              second: VALUE
+              third: VALUE
+      spawn:
+        name: spawn
+        aliases: []
+        description: "Protéger le spawn du monde"
+        args:
+          radius: RAYON
+      create:
+        name: create
+        aliases: []
+        description: "Créer une zone autour de vous"
+        args:
+          name: NAME
+          radius: RAYON
+      list:
+        name: list
+        aliases: []
+        description: "Lister les zones"
+      info:
+        name: info
+        aliases: []
+        description: "Afficher une zone (ou celle où vous êtes)"
+        args:
+          area: ZONE
+      radius:
+        name: radius
+        aliases: []
+        description: "Définir le rayon"
+        args:
+          area: ZONE
+          radius: RAYON
+      height:
+        name: height
+        aliases: []
+        description: "Définir une limite de hauteur (ou off)"
+        args:
+          area: ZONE
+          min: MIN
+          max: MAX
+      center:
+        name: center
+        aliases: []
+        description: "Déplacer le centre sur votre position"
+        args:
+          area: ZONE
+      shape:
+        name: shape
+        aliases: []
+        description: "Cercle ou carré"
+        args:
+          area: ZONE
+          shape: FORME
+      flag:
+        name: flag
+        aliases: []
+        description: "Régler un flag sur deny, allow ou inherit"
+        args:
+          area: ZONE
+          flag: FLAG
+          state: ÉTAT
+          for: POUR
+          who: QUI
+      preset:
+        name: preset
+        aliases: []
+        description: "Définir tous les flags à partir d'un modèle"
+        args:
+          area: ZONE
+          preset: MODÈLE
+      kind:
+        name: kind
+        aliases: []
+        description: "Type de région pour les autres plugins : spawn ou safe"
+        args:
+          area: ZONE
+          kind: TYPE
+      priority:
+        name: priority
+        aliases: []
+        description: "Priorité en cas de chevauchement"
+        args:
+          area: ZONE
+          priority: PRIORITÉ
+      difficulty:
+        name: difficulty
+        aliases: []
+        description: "Profil de difficulté pour Vystorm Difficulty (ou off)"
+        args:
+          area: ZONE
+          value: VALEUR
+      tp:
+        name: tp
+        aliases: []
+        description: "Se téléporter au centre"
+        args:
+          area: ZONE
+      delete:
+        name: delete
+        aliases: []
+        description: "Supprimer une zone"
+        args:
+          area: ZONE
+          confirm: confirm
+      show:
+        name: show
+        aliases: []
+        description: "Afficher la bordure avec des particules"
+        args:
+          area: ZONE
+      rename:
+        name: rename
+        aliases: []
+        description: "Donner un autre nom à une zone"
+        args:
+          area: ZONE
+          new: NOUVEAU
+      member:
+        name: member
+        aliases: []
+        description: "Ajouter, retirer ou lister les personnes d'une zone"
+        args:
+          area: ZONE
+          action: ACTION
+          player: JOUEUR
+          role: RÔLE
+          time: "DURÉE"
+      group:
+        name: group
+        aliases: []
+        description: "Groupes : créer, joueurs, permission, droits, lier à des zones"
+        args:
+          group: GROUPE
+          action: ACTION
+          first: VALEUR
+          second: VALEUR
+      value:
+        name: value
+        aliases: []
+        description: "Définir un flag de valeur d'une zone (accueil, soin, mode de jeu ...)"
+        args:
+          area: ZONE
+          rule: RÈGLE
+          value: VALEUR
+      lists:
+        name: lists
+        aliases: []
+        description: "Modifier un flag de liste d'une zone (blocs, objets, effets, commandes)"
+        args:
+          area: ZONE
+          list: LISTE
+          action: ACTION
+          item: ENTRÉE
+      bypass:
+        name: bypass
+        aliases: []
+        description: "Construire dans les zones protégées (activé ou désactivé)"
+      reload:
+        name: reload
+        aliases: []
+        description: "Recharger config.yml et areas.yml"
+      fixflight:
+        name: fixflight
+        aliases: []
+        description: "Retirer le vol qu'aucune zone n'accorde (reste d'anciennes versions)"
+        args:
+          player: JOUEUR
+          confirm: confirm
+access:
+  forever: "jusqu'au retrait"
+  hour: "pour 1 heure"
+  day: "pour 1 jour"
+  week: "pour 7 jours"
+duration:
+  days: "{n} jours"
+  hours: "{n} heures"
+  minutes: "{n} minutes"
+rights:
+  flag: "Tu ne peux pas modifier le flag {flag} ici."
+  flag-child: "{flag} ne peut pas être modifié ici : {child} le suit, et tu ne peux pas modifier {child}."
+  value: "Tu ne peux pas modifier la valeur {rule} ici."
+  list: "Tu ne peux pas modifier la liste {list} ici."
+  edit: "Tu ne peux pas modifier {what} ici."
+  radius-cap: "Les gérants peuvent agrandir une zone jusqu'à un rayon de {max} blocs au plus."
+  node: "Permission : {node}"
+  refused: "<red>{reason}"
+  refused-node: "<gray>Permission : <white>{node}"
+  what:
+    public: "la zone publique"
+    shape: "la forme"
+    radius: "le rayon"
+    radius-over-cap: "le rayon au-delà de la limite des gérants"
+    height: "la plage de hauteur"
+    centre: "le centre"
+    world: "le monde"
+    yield: "le réglage des parcelles"
+    difficulty: "l'indication de difficulté"
+    people: "les personnes"
+    groups: "les groupes"
+overlap-info: "<gray>Chevauche <white>{area}</white> : <white>{winner}</white> l'emporte là ({reason})."
+overlap-older: "<yellow>{area} chevauche maintenant {other} : là où elles se rencontrent, {other} l'emporte ({reason})."
+overlap:
+  older: "plus ancienne"
+  priority: "priorité {priority}"
+limits-help: "<gray>Limites par permission : vystormprotect.limit.radius.N (rayon maximal qu'un gérant peut donner à une zone ; sans nœud : limits.manager-max-radius, les ops sans limite), vystormprotect.limit.areas.N (nombre de zones qu'un joueur peut gérer ; sans nœud : sans limite). .unlimited signifie sans limite."
+limit:
+  from-node: "permission {node}"
+  from-config: "config limits.manager-max-radius"
+  from-free: "sans limite pour toi"
+  areas-full: "<red>{player} peut gérer au plus {max} zones ({node}) ; rien n'a été modifié."
+public:
+  falls-through: "<gray>Passe à la zone publique de {world} : <white>{flags}"
+  info-off: "<gray>Zone publique de {world} : désactivée, rien n'est réglé (vanilla hors des zones)."
+  info-off-set: "<gray>Zone publique de {world} : désactivée, {count} réglages préparés ; rien n'agit avant son activation."
+  info-on-empty: "<gray>Zone publique de {world} : active, mais rien n'est réglé (vanilla hors des zones)."
+  info-on: "<yellow>Zone publique de {world} : active, hors de toutes les zones : <white>{flags}"
+  info-set: "<gray>Flags pour tout le monde : <white>{flags}"
+  info-group: "<gray>Groupe <white>{group}</white> (permission {node}) : {rights}"
+  info-list: "<gray>Liste {list} ({mode}) : {items}"
+  info-hidden: "<gray>Besoin d'une limite, non proposés ici : {flags}"
+  hidden-flag: "<red>{flag} a besoin d'une limite ; la zone publique ne le propose pas."
+  hidden-list: "<red>La liste {list} n'est pas proposée pour la zone publique."
+  flag-set: "<green>Zone publique de {world} : {flag} est {state}."
+  still-off: "<yellow>La zone publique de {world} est désactivée : rien n'agit avant /protect public on {world}."
+  already-on: "<gray>La zone publique de {world} est déjà active."
+  already-off: "<gray>La zone publique de {world} est déjà désactivée."
+  confirm-on: "<yellow>L'activer bloque pour les joueurs partout hors des zones de {world} : <white>{flags}</white>. Pour continuer : /protect public on {world} confirm"
+  switch-on: "<green>La zone publique de {world} est active ({count} réglages)."
+  switch-off: "<yellow>La zone publique de {world} est désactivée : vanilla hors des zones."
+  reset: "<yellow>Zone publique de {world} réinitialisée : désactivée et rien de réglé."
+  copied: "<green>Les réglages de {world} ont été copiés dans {count} autres mondes ; chacun garde son interrupteur."
+  usage: "<red>Utilisez protect public [MONDE], flag FLAG allow|deny|unset [MONDE], off [MONDE], on|reset|copy [MONDE] [confirm], lists LISTE add|remove|mode|clear ... [MONDE], group NOM create|delete|permission|priority|right ... [MONDE]"
+  group-changed: "<green>Zone publique de {world} : groupe {group} modifié."
+  label: "zone publique de {world}"
+  copy-skipped: "<yellow>Non modifiés car leur zone publique est active : {worlds}. Désactivez-les d'abord pour y copier."
+  deny-lists-only: "<red>La zone publique n'a que des listes d'interdiction."
+
+qol:
+  flight: "Réparer le vol"
+  all-online: "Tous les joueurs en ligne"
+  flight-preview: "Retirer le vol à {taken}. Enregistrer le vol de zone pour {recorded}. Risque de chute : {risk}."
+  flight-confirm: "Pour tous les joueurs en ligne, lancez /protect fixflight all-online confirm."
+  public-confirm: "Mondes concernés : {worlds}. Pour appliquer, lancez {command}."
+  disable: "Désactiver la protection dans toutes les zones et régions publiques du serveur ?"
+  requires-protection: "Réglage enregistré. Activez la protection pour l’appliquer."
+  hub: "Accueil (/vmenu)"
+  previous: "Page précédente"
+  next: "Page suivante"
+  search: "Rechercher dans {list}"
+  back: "Retour"
+  members: "Membres"
+  list-moded: "Cliquez pour voir les entrées. Maj-clic change le mode de liste."
+
+access-expired: "Expiré"
+access-summary: "Accès temporaire : {grants}"
+grant-ended: "{area} : votre accès via {group} a expiré."
+chat-muted: "La réception du chat est désactivée ici."
+chat-resumed: "Vous recevez à nouveau le chat."
+target-unavailable: "Téléportation impossible dans {area}."
+vanilla-spawn: "La protection vanilla couvre aussi {radius} blocs. Pour gérer la construction avec Protect, réglez spawn-protection=0 dans server.properties et redémarrez."
+rule-denial: "Action bloquée dans {area} : {action}."
+border-position: "Bord le plus proche : X {x}, Y {y}, Z {z} ({distance} blocs). Hauteur : {height}."
+legacy-flags: "Core {version} : les règles inter-plugins nécessitent Core 0.74.0."
+list-edit: "{area} / {list} : {change} {item} ({count} entrées)."
+
+bypass-reminder-setting: "Intervalle du rappel de contournement"
+bypass-reminder-description: "Secondes entre les rappels (0 les désactive)."
+flight-log-setting: "Journaliser le vol inexpliqué"
+flight-log-description: "Journaliser à la connexion les vols sans autorisation de zone."
+flight-edge: "Le vol de zone prend fin à cette limite."
+choose-building: "Ajoutez +build après le nom pour réserver la construction aux joueurs autorisés. Le nom seul conserve les règles locales."
+location-example: "here, ou monde x y z"
+location-invalid: "Impossible d’enregistrer cet emplacement."
+
+limit-verified: "Dernière vérification de la limite hors ligne : {time}"
+
+group-grant-input: "Joueur et durée facultative, p. ex. Alex 2d ou Alex forever"
+batch-grant-input: "Rôle et durée pour toute la sélection, p. ex. builder 2d ou manager forever"
+
+reload-accepted: "{file} chargé."
+reload-rejected: "{file} rejeté."
+frozen-landscape: "Changements du monde bloqués : {flags}."
+rename-permissions: "Le renommage modifie ces permissions : {nodes}."
+
+restore-priority: "Priorité par défaut du type ({priority})"
+priority-right: "Clic droit pour rétablir {priority}."

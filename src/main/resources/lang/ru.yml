@@ -1,0 +1,1047 @@
+entry-sent: "<gray>Вас перенесло в точку входа области <white>{area}</white>."
+access-left: "<gray>Ваш доступ к области <white>{area}</white> закончится через {time}."
+protected: "<red>Эта территория защищена."
+entering: "<gray>Вы входите в <white>{area}"
+entering-member: "<gray>Вы входите в <white>{area}</white>, здесь можно строить"
+leaving: "<gray>Вы покидаете <white>{area}"
+bypass-on: "<gold>Обход включён: вы можете строить и всё использовать в защищённых областях. <gray>/protect bypass выключает его."
+bypass-off: "<green>Обход выключен: защищённые области снова действуют на вас."
+bypass-reminder: "<gold>Обход защиты включён <gray>(/protect bypass)"
+bypass-lost: "<red>Обход отключён после отзыва разрешения."
+no-permission: "<red>Вам это нельзя."
+players-only: "<red>Это может сделать только игрок."
+feature-off: "<red>Эта функция отключена на этом сервере."
+unknown-area: "<red>Области <white>{area}</white> нет."
+bad-name: "<red>В названиях областей можно использовать a-z, 0-9, _ и -, не более 32 символов."
+exists: "<red>Область <white>{area}</white> уже существует."
+created: "<green>Область <white>{area}</white> создана вокруг вас, радиус {radius}, с правилами безопасной зоны."
+spawn-done: "<green>Спавн защищён: область <white>{area}</white>, радиус {radius} вокруг {x} {z} в мире {world}."
+spawn-moved: "<green>Область <white>{area}</white> теперь имеет радиус {radius} вокруг {x} {z} в мире {world}; её флаги сохранены."
+renamed: "<green>Область <white>{area}</white> теперь называется <white>{name}</white>."
+menu-hint: "<gray>Всё есть в меню: <white>/protect</white>"
+console-help: "<gray>Доступные команды консоли. В угловых скобках указаны обязательные аргументы, в квадратных — необязательные."
+number-range: "<red>Введите целое число от {min} до {max}."
+config-broken: "<red>В config.yml ошибка YAML в {where}; сначала исправьте её, ничего не записано."
+switch-on: "<green>{switch} включено."
+switch-off: "<yellow>{switch} выключено."
+player-unknown: "<red>Игрока с именем <white>{player}</white> на этом сервере не было."
+members-full: "<red>В области может быть не больше {max} человек."
+member-added: "<green><white>{player}</white> теперь {role} в <white>{area}</white>."
+member-added-for: "<green><white>{player}</white> теперь {role} в <white>{area}</white> {time}."
+members-added: "<green>Добавлено игроков: {count}, роль {role}, область <white>{area}</white>."
+member-removed: "<yellow><white>{player}</white> удалён из <white>{area}</white>."
+member-not: "<red><white>{player}</white> не входит в <white>{area}</white>."
+member-list: "<gold>Люди в {area} ({count}):"
+member-list-empty: "<gray>В {area} пока никого не добавили."
+member-line: "<white>{player}</white> <gray>{role}, {id}"
+member-usage: "<red>Введите protect member AREA add PLAYER [builder|manager], protect member AREA remove PLAYER или protect member AREA list"
+bad-role: "<red>Роль: builder или manager."
+entry-denied: "<red>Вам нельзя входить в <white>{area}</white>."
+exit-denied: "<red>Вам нельзя покидать <white>{area}</white>."
+protected-move: "<red>В этой области это запрещено."
+command-blocked: "<red>Команда <white>{command}</white> здесь не работает."
+chat-denied: "<red>Здесь нельзя писать в чат."
+flag-set-for: "<green>{area}: {flag} - {state} для {subject}."
+bad-subject: "<red>Введите -s members, -s non-members, -g GROUP или -p PLAYER."
+unknown-group: "<red>Группы <white>{group}</white> нет."
+group-exists: "<red>Группа <white>{group}</white> уже существует."
+group-created: "<green>Группа <white>{group}</white> создана. В неё входят игроки с правом {node}."
+group-deleted: "<yellow>Группа <white>{group}</white> удалена."
+group-changed: "<green>Группа <white>{group}</white> изменена."
+group-attached: "<green>{area} теперь использует группу <white>{group}</white>."
+group-detached: "<yellow>{area} больше не использует группу <white>{group}</white>."
+group-info: "<gold>{group}</gold> <gray>приоритет {priority}, право {node}, право меню {manage}, игроки: {players}; права: {rights}"
+group-usage: "<red>Введите protect group NAME create|delete|priority|permission|add|remove|right|preset|manage|attach|detach|info (AREA:NAME для собственной группы области)"
+bad-group-preset: "<red>Шаблоны групп: builder, visitor и manager."
+bad-node: "<red>Право состоит из букв, цифр, точек, - и _."
+unknown-rule: "<red>Неизвестный флаг со значением: {rule}"
+rule-long: "<red>{rule}: не более {allowed} символов."
+rule-range: "<red>{rule}: используйте {allowed}."
+rule-set: "<green>{area}: {rule} - {value}."
+rule-cleared: "<green>{area}: {rule} не задано."
+unknown-list: "<red>Неизвестный список: {list}"
+list-bad-item: "<red>{item} нельзя добавить в список {list}."
+list-full: "<red>В списке не более {max} записей."
+list-changed: "<green>{area}: {list} теперь {items}."
+list-mode-set: "<green>{area}: {list} - список {mode}."
+list-mode-usage: "<red>Введите mode allow или mode deny (режим есть только у block-place и block-break)."
+list-usage: "<red>Введите protect lists AREA LIST add|remove ITEM, mode allow|deny или clear."
+deleted: "<yellow>Область <white>{area}</white> удалена."
+delete-confirm: "<yellow>Чтобы удалить <white>{area}</white>, введите: /protect delete {area} confirm"
+delete:
+  title: "Удалить область"
+  question: "Удалить область {area}? Её правила перестанут действовать сразу."
+list-empty: "<gray>Защищённых областей пока нет. <white>/protect spawn</white> защищает спавн."
+list-header: "<gold>Защищённые области ({count}), при пересечении действует первая:"
+list-line: "<white>{area}</white> <gray>{shape} r{radius} в {x} {z} в мире {world}, тип {kind}, приоритет {priority}"
+info: "<gold>{area}</gold> <gray>{shape}, радиус {radius}, центр {x} {z} в мире {world}, высота {height}, тип {kind}, приоритет {priority}"
+info-flags: "<red>Запрещено: <gray>{denied}<newline><green>Разрешено: <gray>{allowed}"
+info-more: "<gray>Внутри решают другие плагины: {yield} · сложность: {difficulty} · регион Core: {id}"
+info-none: "<gray>Вы не находитесь в защищённой области."
+height-none: "без ограничения"
+radius-set: "<green>{area}: радиус {radius}."
+radius-range: "<red>Радиус должен быть от 0 до {max}."
+height-set: "<green>{area}: защита от y {min} до y {max}."
+height-off: "<green>{area}: ограничения по высоте нет."
+height-usage: "<red>Используйте /protect height ОБЛАСТЬ MIN MAX или /protect height ОБЛАСТЬ off"
+center-set: "<green>{area}: центр перемещён в {x} {z}."
+bad-shape: "<red>Форма: circle или square."
+shape-set: "<green>{area}: форма {shape}."
+unknown-flag: "<red>Неизвестный флаг: {flag}"
+bad-state: "<red>Используйте deny, allow или inherit."
+flag-set: "<green>{area}: {flag} - {state}."
+unknown-preset: "<red>Шаблоны: {presets}"
+preset-set: "<green>{area}: правила шаблона {preset} установлены."
+bad-kind: "<red>Тип: spawn или safe."
+kind-set: "<green>{area}: тип {kind}, приоритет {priority}."
+priority-set: "<green>{area}: приоритет {priority}."
+difficulty-set: "<green>{area}: сложность {value}."
+difficulty-off: "<green>{area}: сложность не задана."
+difficulty-long: "<red>Не более 48 символов."
+tp-done: "<gray>Вы телепортированы в центр области {area}."
+no-world: "<red>Мир {world} не загружен."
+show-started: "<gray>Граница области {area} показывается {seconds} секунд."
+show-world: "<red>Область {area} находится в мире {world}."
+reloaded: "<green>Перезагружено: областей {count}."
+reload-problems: "<red>В areas.yml найдено ошибок: {count}, первая: {first}. Пока это не исправлено, ничего не будет записано."
+fixflight-done: "<green>Полёт отключён у игроков ({count}): {players}. Кто был в воздухе, упадёт."
+fixflight-recorded: "<yellow>Игроки ({count}) стоят в зоне, где им разрешён полёт: {players}. Там они летают дальше; теперь полёт считается полётом зоны и отключится, когда они её покинут."
+fixflight-none: "<gray>Исправлять нечего: все, кто может летать, в творческом режиме или режиме наблюдателя, или получили полёт от Vystorm Protect."
+fixflight-offline: "<red>{player} не в сети."
+save-refused: "<red>Не сохранено: {reason}"
+save-failed: "<red>Не удалось сохранить; смотрите лог сервера."
+not-a-number: "<red>Это не целое число."
+hint:
+  title: "Пока ничего не защищено"
+  text: "<gold>Vystorm Protect:</gold> <gray>пока ничего не защищено."
+  spawn: "[Защитить спавн, радиус {radius}]"
+  spawn-hover: "Создаёт область spawn вокруг спавна мира: без строительства, без PvP, без монстров, без взрывов"
+  choose: "[Выбрать радиус]"
+  choose-hover: "Сначала введите радиус"
+  later: "[Не сейчас]"
+  later-hover: "Скрыть до следующего запуска сервера"
+  open: "[Открыть /protect]"
+  open-hover: "Открывает меню, где создаётся и настраивается каждая область"
+prompt:
+  spawn-title: "Защитить спавн"
+  radius: "Радиус в блоках"
+  group: "Название группы (a-z, 0-9, _ и -)"
+  new-name: "Название новой области (a-z, 0-9, _ и -) (r={radius})"
+  player: "Имя игрока или UUID"
+admin:
+  title: "Защищённые области"
+  list: "Список областей"
+  info: "Показать область"
+  spawn: "Защитить спавн"
+  bypass: "Обход вкл. или выкл."
+  reload: "Перезагрузить areas.yml"
+menu:
+  public:
+    row: "Общая зона"
+    deny-only: "Список запретов: записи запрещены вне областей."
+    badge-off: "выкл."
+    badge-ready: "выкл., задано {count}"
+    badge-on: "вкл., задано {count}"
+    title: "Общая зона: {world}"
+    title-short: "Общая зона"
+    line: "Действует вне всех областей этого мира; области поверх неё побеждают. Пока она выключена, ничего не действует."
+    world: "Мир"
+    switch: "Переключатель"
+    state-off: "Выключена: ничего не задано, вне областей мир ванильный."
+    state-ready: "Выключена: подготовлено настроек: {count}, ни одна ещё не действует."
+    state-on: "Включена: настроек действует вне всех областей {world}: {count}."
+    switch-on: "Включить"
+    on-desc: "Настройки ниже начинают действовать вне всех областей этого мира."
+    switch-off: "Выключить"
+    off-desc: "Вне областей снова ваниль; настройки остаются на потом."
+    confirm-title: "Включить общую зону?"
+    confirm: "Вне всех областей {world} игрокам будет запрещено: {flags}. Админы снимают это через /protect bypass. Включить?"
+    blocks: "Запрещает игрокам: {flags}"
+    changed: "Настройки за это время изменились; посмотрите ещё раз и включите снова."
+    copy: "Во все миры"
+    copy-desc: "Копирует флаги, группы и списки во все другие миры с выключенной общей зоной; включённые миры не меняются."
+    copy-question: "Скопировать настройки {world} во все другие миры с выключенной общей зоной? Включённые миры не меняются."
+    reset: "Сбросить"
+    reset-question: "Сбросить общую зону {world}? Она выключается, и все настройки удаляются."
+    about: "Как работает"
+    lists: "Списки"
+    groups: "Группы"
+    subject-desc: "Все или одна группа (игроки с её правом)."
+    unset: "не задано"
+    hidden: "Здесь нет"
+    hidden-desc: "Этим флагам нужна граница, для общей зоны их нет: {flags}."
+    groups-desc: "Группы работают через права: игроки с этим узлом получают здесь флаги группы. Без людей, без менеджеров."
+    group: "Группа {group}"
+    group-permission-desc: "Игроки с этим узлом входят в группу (по умолчанию vystormprotect.public.ИМЯ)."
+    group-flags: "Её флаги"
+    chest-group: "Право: {node}, задано флагов: {count}"
+    click-group: "Клик: её флаги. ПКМ: право. Shift + ПКМ: удалить."
+    falls-through: "Переходит к общей зоне {world}: {flags}"
+  radius-cap: "Наибольший радиус для тебя: {max} ({source})"
+  overlaps: "Пересечения"
+  overlaps-none: "Эта область не пересекается с другими."
+  overlap-wins: "{area}: там действует эта область ({reason})"
+  overlap-loses: "Там действует {area} ({reason})"
+  overlaps-rule: "Где области пересекаются, действует более высокий приоритет, затем более старая область. Размер не важен."
+  overlaps-admin: "Где области пересекаются, действует более высокий приоритет, затем более старая область. Чтобы это изменить, поменяй приоритет выше."
+  title: "Защищённые области"
+  entry: "Защита спавна и областей"
+  subtitle: "Областей: {count}"
+  areas: "Области"
+  none: "Областей пока нет."
+  area-line: "{shape}, радиус {radius}, в {x} {z} в мире {world}, тип {kind}"
+  area-title: "Область {area}"
+  area-short: "{shape} r{radius}, {world}, {kind}"
+  here: "вы здесь"
+  tools: "Новая"
+  new: "Новая область здесь"
+  new-desc: "Вокруг вашей позиции, радиус {radius}, правила безопасной зоны; название выбираете вы"
+  spawn: "Защитить спавн"
+  pick: "Выберите область слева."
+  pick-new: "Выберите область слева или создайте новую кнопкой «Новая область здесь»."
+  plugin: "Плагин"
+  tab:
+    settings: "Настройки"
+    flags: "Флаги"
+    people: "Люди ({count})"
+    more: "Ещё"
+    rules: "Значения и списки"
+  rename: "Название"
+  people: "Люди ({count})"
+  people-none: "Пока никого не добавили. Строители могут строить здесь, управляющие могут ещё и менять эту область."
+  remove: "Удалить {player}"
+  remove-title: "Удалить человека"
+  remove-question: "Удалить {player} из {area}?"
+  add: "Добавить игрока"
+  add-builder: "Клик: добавить как строителя"
+  add-name: "Введите имя"
+  add-name-desc: "Также игроков не в сети, если они уже были на этом сервере"
+  add-pick: "Добавить"
+  add-pick-desc: "Выберите из игроков в сети, рядом или недавно заходивших, или найдите имя (также игроков не в сети, если они уже были на этом сервере)"
+  add-pick-title: "Добавить людей"
+  add-pick-sub: "Они станут строителями в этой области"
+  add-pick-confirm: "Добавить"
+  click-member: "Левый клик: строитель или управляющий; правый клик: удалить"
+  name-here: "{area} (вы здесь)"
+  add-quick: "Добавить игрока в эту область"
+  add-quick-label: "+"
+  flags-for: "Флаги для"
+  subject: "Для кого"
+  subject-desc: "Для всех, участников области, всех остальных, одной группы или одного игрока"
+  filter: "Найти флаг"
+  filter-hint: "часть названия"
+  global-note: "Глобальная группа имеет одни и те же права в каждой области, которая её использует."
+  plugins-section: "Плагин: {plugin}"
+  plugins-locked: "Здесь вы не можете менять флаги других плагинов."
+  plugins-tile: "Другие плагины"
+  plugins-tile-none: "Флаги Protect"
+  click-cycle-plugin: "Клик: следующий плагин, правый клик: назад"
+  values: "Значения"
+  not-set: "не задано"
+  list-mode: "Вид списка"
+  list-allow: "разрешено, даже где строить запрещено"
+  list-deny: "запрещено, даже где строить разрешено"
+  list-remove: "Удалить {item}"
+  list-add: "Добавить запись"
+  list-remove-prompt: "Запись для удаления"
+  list-add-hint:
+    material: "блок или предмет, например stone"
+    effect: "эффект, например speed или speed:2"
+    command: "команда без слеша, например home"
+    entity: "тип моба, например zombie"
+    reason: "причина появления, например natural"
+  groups-area: "Группы"
+  groups-global: "Группы для всех областей"
+  groups-global-desc: "Области используют их в разделе Люди. В группе состоит каждый, у кого есть её право."
+  group: "Группа {group} (игроков: {count})"
+  group-builtin: "{group} (игроков: {count})"
+  group-one: "Группа {group} (игроков: 1)"
+  group-builtin-one: "{group} (игроков: 1)"
+  group-custom: "свои"
+  group-new: "Новая группа"
+  group-new-desc: "Группа со своими игроками, правом и правами доступа"
+  group-priority: "Приоритет"
+  group-priority-desc: "Если игрок состоит в нескольких группах, решает более высокий приоритет; при равном приоритете побеждает deny"
+  group-permission: "Право"
+  group-permission-none: "нет: только добавленные здесь игроки"
+  group-permission-desc: "В группе состоит каждый, у кого есть это право (ранги плагина прав)"
+  group-preset: "Задать права как"
+  group-add: "Добавить игрока"
+  group-delete: "Удалить группу"
+  group-delete-question: "Удалить группу {group}? Её игроки потеряют её права."
+  attach: "Использовать группу {group}"
+  attach-desc: "Права глобальной группы действуют в этой области"
+  global-priority: "{group}: приоритет"
+  global-permission: "{group}: право"
+  global-preset: "{group}: задать права как"
+  global-add: "{group}: добавить игрока ({count})"
+  global-remove: "{group}: удалить {player}"
+  global-delete: "Удалить группу {group}"
+  chest-group: "Игроков: {count}, право {node}, приоритет {priority}"
+  chest-global: "Глобальная: игроков {count}, право {node}, приоритет {priority}"
+  chest-group-one: "Игроков: 1, право {node}, приоритет {priority}"
+  chest-global-one: "Глобальная: игроков 1, право {node}, приоритет {priority}"
+  click-group: "Левый: её флаги; правый: добавить игрока; Shift + правый: удалить"
+  click-group-fixed: "Левый: её флаги; правый: добавить игрока"
+  click-cycle-subject: "Левый клик: дальше; правый клик: назад"
+  click-rule: "Левый клик: ввести значение; правый клик: очистить"
+  click-list: "Левый клик: добавить; правый клик: удалить"
+  click-list-moded: "Левый клик: добавить; правый клик: удалить; Shift + клик: список разрешений или запретов"
+  new-name-hint: "a-z, 0-9, _ и -"
+  bypass: "Обход для меня"
+  bypass-desc: "Строить и всё использовать в защищённых областях"
+  not-saved: "Не сохранено, см. чат."
+  close: "Закрыть"
+  is-on: "Вкл."
+  is-off: "Выкл."
+  size: "Форма и размер"
+  shape: "Форма"
+  radius: "Радиус"
+  radius-exact: "Точный радиус"
+  centre: "Центр в мою позицию"
+  centre-now: "Сейчас {x} {z} в мире {world}"
+  height: "Ограничение по высоте"
+  height-desc: "Защищать только между двумя высотами"
+  min-y: "Наименьшая y"
+  max-y: "Наибольшая y"
+  others: "Для других плагинов"
+  kind: "Тип региона"
+  kind-desc: "Другие плагины Vystorm считают области spawn и safe защищёнными"
+  priority: "Приоритет"
+  priority-desc: "При пересечении областей побеждает больший приоритет, затем меньшая область"
+  yield: "Внутри решают участки Estates"
+  yield-desc: "Внутри участка Vystorm Estates для игроков действуют правила участка"
+  difficulty: "Профиль сложности"
+  difficulty-hint: "Для Vystorm Difficulty, например peaceful-zone"
+  actions: "Действия"
+  preset: "Шаблон"
+  preset-apply: "Применить шаблон {preset}"
+  preset-confirm-title: "Применить шаблон"
+  preset-confirm: "Заменить все флаги области {area} шаблоном {preset}?"
+  tp: "Телепорт в центр"
+  show: "Показать границу (частицы)"
+  delete: "Удалить область"
+  click-open: "Клик: открыть"
+  click-switch: "Клик: переключить"
+  click-step: "Левый клик +8, правый клик -8"
+  click-type: "Клик: ввести значение"
+  click-cycle: "Левый клик: deny, allow, inherit; правый клик: назад"
+  follows: "Не задано: берётся из {parent}."
+  desc-follows: "{desc}. {follows}"
+  place-now: "{rule}: {place}"
+  place-here: "{rule}: задать мою позицию"
+  place-clear: "{rule}: очистить"
+  click-place: "Левый клик: задать вашу позицию; правый клик: очистить"
+  access: "Доступ {player}"
+  access-left: "закончится через {time}"
+  access-desc: "Как долго человек остаётся в области; закончившийся доступ больше не учитывается"
+  click-access: "Shift и левый клик: до удаления, 1 час, 1 день, 7 дней"
+role:
+  builder: "строитель"
+  manager: "управляющий"
+role-desc:
+  builder: "По умолчанию строитель может строить, взаимодействовать и летать в зоне. Правила мира продолжают действовать."
+  manager: "Строитель, а также может менять эту область и её людей"
+shape:
+  circle: "круг"
+  square: "квадрат"
+kind:
+  spawn: "spawn (приоритет 1000)"
+  safe: "safe (приоритет 950)"
+preset:
+  safe-growth: "Безопасная зона с естественным ростом"
+  spawn: "спавн"
+  safe: "безопасная зона"
+  market: "рынок"
+  arena: "арена"
+state:
+  deny: "ЗАПРЕТ"
+  allow: "РАЗРЕШЕНО"
+  inherit: "НАСЛЕДОВАТЬ"
+group:
+  building: "Строительство"
+  interaction: "Взаимодействие"
+  combat: "Бой"
+  mobs: "Мобы"
+  environment: "Окружение"
+  movement: "Движение"
+  messages: "Сообщения"
+  player: "Игрок"
+  items: "Предметы"
+  creatures: "Животные и жители"
+  world: "Мир и природа"
+flag:
+  build: "Строить и ломать"
+  crop-trample: "Топтать посевы"
+  vehicles-break: "Ломать лодки и вагонетки"
+  interact-containers: "Открывать контейнеры"
+  interact-doors: "Использовать двери и калитки"
+  interact-buttons: "Использовать кнопки и нажимные плиты"
+  interact-redstone: "Использовать рычаги и редстоун"
+  use-items: "Использовать огонь, костную муку, яйца, стойки, кристаллы"
+  frames-stands: "Рамки и стойки для брони"
+  item-drop: "Выбрасывать предметы"
+  item-pickup: "Подбирать предметы"
+  pvp: "PvP"
+  damage: "Урон игрокам"
+  animals-hurt: "Бить животных"
+  hunger: "Голод"
+  monster-spawn: "Появление монстров"
+  entity-grief: "Мобы меняют блоки"
+  explosions-blocks: "Взрывы ломают блоки"
+  fire: "Огонь распространяется и горит"
+  fluid-inflow: "Вода и лава втекают"
+  pistons-cross: "Поршни толкают через границу"
+  dispense-in: "Раздатчики стреляют внутрь"
+  hopper-out: "Воронки забирают предметы наружу"
+  portals-create: "Появление порталов"
+  leaf-decay: "Листва опадает"
+  winter: "Зимний снег (Vystorm Winter)"
+  elytra: "Полёт на элитрах"
+  pearls: "Жемчуг Края"
+  entry-messages: "Сообщение при входе и выходе"
+  entry: "Входить в область"
+  exit: "Покидать область"
+  entry-vehicle: "Въезжать на транспорте"
+  exit-vehicle: "Выезжать на транспорте"
+  entry-teleport: "Телепорт внутрь"
+  exit-teleport: "Телепорт наружу"
+  chorus-fruit: "Телепорт плодом хоруса"
+  flight: "Полёт"
+  riptide: "Трезубец с тягой"
+  vehicle-place: "Ставить лодки и вагонетки"
+  mount: "Садиться на транспорт и животных"
+  fall-damage: "Урон от падения"
+  invincible: "Неуязвимость"
+  keep-inventory: "Сохранять инвентарь после смерти"
+  keep-xp: "Сохранять уровни после смерти"
+  chat-send: "Писать в чат"
+  chat-receive: "Читать чат"
+  bucket-fill: "Наполнять вёдра"
+  bucket-empty: "Опорожнять вёдра"
+  workstations: "Рабочие блоки"
+  anvil: "Наковальни"
+  enchanting-table: "Столы зачарования"
+  crafting-table: "Верстаки"
+  brewing-stand: "Варочные стойки"
+  furnaces: "Печи"
+  lectern-take: "Брать книги с кафедр"
+  respawn-anchor: "Якоря возрождения"
+  ender-chest: "Сундуки Края"
+  bed: "Кровати"
+  spawn-eggs: "Яйца призыва"
+  bone-meal: "Костная мука"
+  flint-and-steel: "Огниво"
+  fire-charge: "Огненные шары"
+  frame-rotate: "Вращать предметы в рамках"
+  armor-stand-use: "Одевать стойки для брони"
+  fireworks: "Фейерверки"
+  throw-items: "Бросать предметы"
+  fishing: "Рыбалка"
+  villager-trading: "Торговать с жителями"
+  shearing: "Стрижка"
+  milking: "Дойка"
+  leash: "Поводки"
+  name-tag: "Бирки"
+  hurt-villagers: "Бить жителей"
+  hurt-monsters: "Бить монстров"
+  hurt-golems: "Бить големов"
+  phantom-spawn: "Появление фантомов"
+  patrol-spawn: "Появление патрулей"
+  animal-spawn: "Появление животных"
+  trader-spawn: "Приход странствующих торговцев"
+  raids: "Рейды"
+  creeper-blocks: "Криперы ломают блоки"
+  enderman-pickup: "Эндермены двигают блоки"
+  wither-blocks: "Иссушители ломают блоки"
+  ghast-blocks: "Огненные шары гастов ломают блоки"
+  dragon-blocks: "Дракон ломает блоки"
+  ravager-blocks: "Разорители ломают растения"
+  zombie-doors: "Зомби ломают двери"
+  silverfish-blocks: "Чешуйницы в блоках"
+  snow-golem-trail: "Следы снежных големов"
+  mob-pickup: "Мобы подбирают предметы"
+  villager-farming: "Жители фермерствуют"
+  sheep-eat-grass: "Овцы едят траву"
+  tnt: "ТНТ"
+  lava-fire: "Лава поджигает"
+  lightning-fire: "Молнии поджигают"
+  lightning: "Удары молний"
+  portal-use: "Путешествие через порталы"
+  falling-blocks-in: "Падающие блоки попадают внутрь"
+  growth-in: "Деревья растут внутрь"
+  sponges-in: "Губки впитывают снаружи"
+  dragon-egg: "Яйцо дракона прыгает"
+  ice-form: "Образование льда"
+  ice-melt: "Таяние льда"
+  snow-form: "Выпадение снега"
+  snow-melt: "Таяние снега"
+  frost-walker: "Ледоход"
+  grass-spread: "Трава распространяется"
+  mycelium-spread: "Мицелий распространяется"
+  vine-spread: "Лианы растут"
+  sculk-spread: "Скалк распространяется"
+  mushroom-spread: "Грибы распространяются"
+  crop-growth: "Растения растут"
+  coral-death: "Кораллы гибнут"
+  block-fade: "Остальные блоки исчезают"
+flag-desc:
+  build: "Установка, ломание, вёдра, таблички, картины и рамки"
+  crop-trample: "Игроки и мобы топчут грядки и яйца"
+  vehicles-break: "Игроки ломают лодки и вагонетки"
+  interact-containers: "Сундуки, бочки, печи, воронки, горшки, кафедры и другое"
+  interact-doors: "Двери, люки и калитки"
+  interact-buttons: "Кнопки и нажимные плиты"
+  interact-redstone: "Рычаги, повторители, компараторы, нотные блоки"
+  use-items: "Огниво, огненные шары, костная мука, яйца призыва, стойки для брони, кристаллы Края"
+  frames-stands: "Поворот и взятие предметов из рамок, изменение стоек для брони"
+  item-drop: "Игроки выбрасывают предметы"
+  item-pickup: "Игроки подбирают предметы"
+  pvp: "Игроки наносят урон игрокам (лечебные зелья продолжают работать)"
+  damage: "Урон от падения, мобов и другой урон игрокам (не PvP)"
+  animals-hurt: "Игроки бьют животных и жителей"
+  hunger: "Шкала голода уменьшается"
+  monster-spawn: "Появление враждебных мобов (кроме команды)"
+  entity-grief: "Эндермены, иссушители, зомби у дверей и другие мобы меняют блоки"
+  explosions-blocks: "Блоки внутри сохраняются; снаружи взрыв по-прежнему ломает блоки"
+  fire: "Огонь распространяется, сжигает блоки и зажигается"
+  fluid-inflow: "Вода и лава снаружи втекают внутрь"
+  pistons-cross: "Поршни снаружи двигают блоки внутри или наоборот"
+  dispense-in: "Раздатчики снаружи смотрят внутрь"
+  hopper-out: "Воронки снаружи вытягивают предметы изнутри"
+  portals-create: "Порталы в Нижний мир появляются внутри"
+  leaf-decay: "Листва опадает"
+  winter: "Разрешение позволяет Vystorm Winter класть здесь снег"
+  elytra: "Начало планирования"
+  pearls: "Жемчуг Края, приземляющийся здесь или брошенный отсюда"
+  entry-messages: "Текст в панели действий при входе и выходе"
+  entry: "Запрет отталкивает игроков за границу, в том числе при телепорте"
+  exit: "Запрет отталкивает игроков обратно внутрь, в том числе при телепорте"
+  entry-vehicle: "Запрет высаживает игроков из транспорта на границе"
+  exit-vehicle: "Запрет высаживает игроков из транспорта на границе"
+  entry-teleport: "Запрет отклоняет любой телепорт в область"
+  exit-teleport: "Запрет отклоняет любой телепорт из области"
+  chorus-fruit: "Запрет отклоняет телепорты плодом хоруса из области и в область"
+  flight: "Разрешение позволяет игрокам летать здесь (запрет: выключено, как в vanilla)"
+  riptide: "Запрет не даёт совершить рывок с тягой"
+  vehicle-place: "Установка лодок и вагонеток"
+  mount: "Посадка на лодки, вагонетки, лошадей и другие средства передвижения"
+  fall-damage: "Запрет: здесь нет урона от падения"
+  invincible: "Разрешение: игроки здесь не получают никакого урона (запрет: выключено)"
+  keep-inventory: "Разрешение: игроки, погибшие здесь, сохраняют предметы (запрет: выключено)"
+  keep-xp: "Разрешение: игроки, погибшие здесь, сохраняют уровни (запрет: выключено)"
+  chat-send: "Запрет: игроки здесь не могут писать в чат"
+  chat-receive: "Запрет: игроки здесь не видят чат других"
+  bucket-fill: "Набирать воду, лаву или порошкообразный снег вёдрами"
+  bucket-empty: "Выливать воду или лаву из ведра"
+  workstations: "Наковальни, столы зачарования и верстаки, варочные стойки, печи, точильные камни, камнерезы, ткацкие станки, столы картографа и кузнечные столы"
+  anvil: "Использование наковален"
+  enchanting-table: "Использование столов зачарования"
+  crafting-table: "Использование верстаков"
+  brewing-stand: "Использование варочных стоек"
+  furnaces: "Использование печей, плавильных печей и коптилен"
+  lectern-take: "Взятие книги с кафедры; чтение считается открытием контейнеров"
+  respawn-anchor: "Зарядка и использование якорей возрождения"
+  ender-chest: "Открытие сундуков Края (разрешено в шаблоне spawn)"
+  bed: "Сон и установка точки возрождения в кровати (разрешено)"
+  spawn-eggs: "Использование яиц призыва"
+  bone-meal: "Использование костной муки на блоках"
+  flint-and-steel: "Поджигание огнивом"
+  fire-charge: "Использование огненных шаров"
+  frame-rotate: "Поворот предмета в заполненной рамке"
+  armor-stand-use: "Надевание предметов на стойки для брони и снятие с них"
+  fireworks: "Запуск ракет, в том числе для ускорения на элитрах (разрешено)"
+  throw-items: "Бросание снежков, яиц, зелий, трезубцев, пузырьков опыта и зарядов ветра (разрешено)"
+  fishing: "Заброс удочки и притягивание мобов ею (разрешено)"
+  villager-trading: "Открытие обменов жителей и странствующих торговцев (разрешено)"
+  shearing: "Стрижка овец, грибных коров и других мобов"
+  milking: "Дойка коров и коз ведром"
+  leash: "Надевание поводков на мобов и снятие"
+  name-tag: "Именование мобов бирками"
+  hurt-villagers: "Игроки наносят урон жителям и странствующим торговцам"
+  hurt-monsters: "Игроки наносят урон враждебным мобам (разрешено)"
+  hurt-golems: "Игроки наносят урон железным, снежным и медным големам"
+  phantom-spawn: "Фантомы появляются над игроками, которые не спали"
+  patrol-spawn: "Появляются патрули разбойников"
+  animal-spawn: "Животные появляются сами (разрешено)"
+  trader-spawn: "Появляются странствующий торговец и его ламы"
+  raids: "Рейды, начинающиеся здесь"
+  creeper-blocks: "Взрывы криперов ломают блоки; explosions-blocks тоже останавливает их"
+  enderman-pickup: "Эндермены берут и ставят блоки"
+  wither-blocks: "Иссушитель и его черепа ломают блоки"
+  ghast-blocks: "Огненные шары гастов ломают блоки"
+  dragon-blocks: "Дракон Края пролетает сквозь блоки"
+  ravager-blocks: "Разорители топчут листву и посевы"
+  zombie-doors: "Зомби и поборники ломают двери"
+  silverfish-blocks: "Чешуйницы прячутся в блоках и вылезают из них"
+  snow-golem-trail: "Снежные големы оставляют за собой снег"
+  mob-pickup: "Лисы, жители, зомби, пиглины и аллеи подбирают предметы"
+  villager-farming: "Жители-фермеры собирают урожай и сажают"
+  sheep-eat-grass: "Овцы превращают траву в землю"
+  tnt: "ТНТ и вагонетки с ТНТ ломают блоки; ТНТ внутри нельзя поджечь"
+  lava-fire: "Лава поджигает соседние блоки"
+  lightning-fire: "Огонь в месте удара молнии"
+  lightning: "Молнии от гроз и трезубцев с громовержцем; команды всё равно бьют"
+  portal-use: "Проход через порталы Нижнего мира и Края сюда, а также прибытие сюда (разрешено)"
+  falling-blocks-in: "Песок, гравий, наковальни и подобное падают внутрь, начав падать снаружи"
+  growth-in: "Деревья и огромные грибы, растущие снаружи, ставят блоки внутри"
+  sponges-in: "Губки снаружи впитывают воду внутри"
+  dragon-egg: "Яйцо дракона перепрыгивает, если по нему кликнуть"
+  ice-form: "Вода замерзает на холоде"
+  ice-melt: "Лёд тает рядом со светом"
+  snow-form: "Снег ложится во время снегопада; у Vystorm Winter есть свой флаг winter"
+  snow-melt: "Слои снега тают рядом со светом"
+  frost-walker: "Ботинки с ледоходом замораживают воду"
+  grass-spread: "Трава растёт на земле"
+  mycelium-spread: "Мицелий растёт на земле"
+  vine-spread: "Лианы, пещерные лианы, плачущие и вьющиеся лианы и светящийся лишайник распространяются"
+  sculk-spread: "Катализаторы скалка распространяют скалк"
+  mushroom-spread: "Маленькие грибы распространяются"
+  crop-growth: "Посевы, стебли, сахарный тростник, кактус, ягоды, ламинария и бамбук растут"
+  coral-death: "Кораллы высыхают и гибнут"
+  block-fade: "Грядки высыхают, трава и мицелий под блоками превращаются в землю"
+rule:
+  display-name: "Отображаемое имя"
+  greeting: "Приветствие"
+  farewell: "Прощание"
+  message-where: "Где показываются приветствие и прощание"
+  game-mode: "Режим игры внутри"
+  heal-amount: "Лечение: количество"
+  heal-every: "Лечение: раз в столько секунд"
+  heal-min: "Лечение: не ниже"
+  heal-max: "Лечение: до"
+  feed-amount: "Питание: количество"
+  feed-every: "Питание: раз в столько секунд"
+  feed-min: "Питание: не ниже"
+  feed-max: "Питание: до"
+  time-lock: "Время суток для игроков внутри"
+  weather-lock: "Погода для игроков внутри"
+  walk-speed: "Скорость ходьбы"
+  respawn-location: "Точка возрождения"
+  entry-target: "Точка входа"
+rule-desc:
+  display-name: "Имя в сообщениях при пересечении границы"
+  greeting: "Текст при входе игрока"
+  farewell: "Текст при выходе игрока"
+  message-where: "Чат, панель действий или заголовок"
+  game-mode: "Внутри игроки получают этот режим, снаружи им возвращается собственный"
+  heal-amount: "Очков здоровья за шаг, отрицательное значение наносит урон (2 = одно сердце)"
+  heal-every: "Секунд между двумя шагами (от 1 до 3600)"
+  heal-min: "Урон прекращается здесь (от 0 до 20)"
+  heal-max: "Лечение прекращается здесь (от 1 до 20)"
+  feed-amount: "Очков голода за шаг, отрицательное значение вызывает голод"
+  feed-every: "Секунд между двумя шагами (от 1 до 3600)"
+  feed-min: "Голод прекращается здесь (от 0 до 20)"
+  feed-max: "Питание прекращается здесь (от 1 до 20)"
+  time-lock: "От 0 до 24000 (6000 полдень, 18000 полночь), только то, что видит игрок"
+  weather-lock: "Только то, что видит игрок"
+  walk-speed: "От 0 до 1, в vanilla 0.2"
+  respawn-location: "Игроки, погибшие внутри, возрождаются здесь, если у них нет кровати или якоря возрождения"
+  entry-target: "Входящих игроков переносит в это место"
+choice:
+  chat: "чат"
+  actionbar: "панель действий"
+  title: "заголовок"
+  survival: "выживание"
+  creative: "творчество"
+  adventure: "приключение"
+  spectator: "наблюдатель"
+  clear: "ясно"
+  rain: "дождь"
+list:
+  block-place: "Блоки для установки"
+  block-break: "Блоки для ломания"
+  item-use: "Предметы, которые нельзя использовать"
+  effects: "Эффекты внутри"
+  commands-blocked: "Заблокированные команды"
+  commands-allowed: "Только эти команды"
+  spawn-types: "Типы мобов"
+  spawn-reasons: "Причины появления"
+list-desc:
+  block-place: "Список разрешений позволяет ставить их там, где строить запрещено; список запретов их не разрешает"
+  block-break: "Список разрешений позволяет ломать их там, где строить запрещено; список запретов их не разрешает"
+  item-use: "Правый клик этими предметами здесь ничего не делает"
+  effects: "Игроки получают эти эффекты, пока находятся внутри"
+  commands-blocked: "Эти команды здесь не работают"
+  commands-allowed: "Если список не пуст, здесь работают только эти команды (и /protect)"
+  spawn-types: "Список запрета: эти мобы здесь никогда не появляются. Список разрешений: они появляются, даже где флаги появления запрещают"
+  spawn-reasons: "То же по причине, например natural, breeding, spawner; команды, плагины и яйца призыва не блокируются никогда"
+subject:
+  everyone: "все"
+  members: "участники области"
+  non-members: "все остальные"
+  group: "группа {group}"
+  global: "глобальная группа {group}"
+  player: "игрок {player}"
+group-preset:
+  build-only: "Строительство и взаимодействие"
+  builder: "builder (все флаги игроков разрешены)"
+  visitor: "visitor (двери и кнопки)"
+  manager: "manager (builder, а также может менять область)"
+switches:
+  protection: "Весь плагин: области запрещают то, что указано в их флагах"
+  messages: "Сообщения о входе и выходе в панели действий"
+  border: "Предпросмотр границы частицами"
+  first-run-hint: "Подсказка админам при входе, пока нет ни одной области"
+  deny-message: "Сообщение в панели действий, когда что-то запрещено"
+switch-names:
+  protection: "Защита областей"
+  messages: "Сообщения о входе"
+  border: "Предпросмотр границы"
+  first-run-hint: "Стартовая подсказка"
+  deny-message: "Сообщение о запрете"
+placeholder:
+  area: "Название защищённой области, в которой находится игрок"
+  area_id: "ID региона Core этой области"
+  pvp: "true или false: PvP там, где находится игрок"
+  count: "Количество защищённых областей"
+commands:
+  protect:
+    description: "Защищённые области: защита спавна и не только"
+    aliases: []
+    sub:
+      public:
+        name: public
+        aliases: []
+        description: "Общая зона мира (вне всех областей)"
+        args:
+          world: МИР
+        sub:
+          "flag":
+            name: "flag"
+            aliases: []
+            description: "Задать флаг общей зоны"
+            args:
+              flag: FLAG
+              state: STATE
+              world: МИР
+          "on":
+            name: "on"
+            aliases: []
+            description: "Включить общую зону"
+            args:
+              world: МИР
+              confirm: confirm
+          "off":
+            name: "off"
+            aliases: []
+            description: "Выключить общую зону"
+            args:
+              world: МИР
+          "reset":
+            name: "reset"
+            aliases: []
+            description: "Выключить и удалить все настройки"
+            args:
+              world: МИР
+              confirm: confirm
+          "copy":
+            name: "copy"
+            aliases: []
+            description: "Скопировать настройки во все другие миры"
+            args:
+              world: МИР
+              confirm: confirm
+          "lists":
+            name: "lists"
+            aliases: []
+            description: "Изменить список общей зоны"
+            args:
+              list: LIST
+              action: ACTION
+              first: VALUE
+              second: VALUE
+          "group":
+            name: "group"
+            aliases: []
+            description: "Группы общей зоны (через права)"
+            args:
+              group: GROUP
+              action: ACTION
+              first: VALUE
+              second: VALUE
+              third: VALUE
+      spawn:
+        name: spawn
+        aliases: []
+        description: "Защитить спавн мира"
+        args:
+          radius: РАДИУС
+      create:
+        name: create
+        aliases: []
+        description: "Создать область вокруг вас"
+        args:
+          name: NAME
+          radius: РАДИУС
+      list:
+        name: list
+        aliases: []
+        description: "Список областей"
+      info:
+        name: info
+        aliases: []
+        description: "Показать область (или ту, где вы стоите)"
+        args:
+          area: ОБЛАСТЬ
+      radius:
+        name: radius
+        aliases: []
+        description: "Задать радиус"
+        args:
+          area: ОБЛАСТЬ
+          radius: РАДИУС
+      height:
+        name: height
+        aliases: []
+        description: "Задать ограничение по высоте (или off)"
+        args:
+          area: ОБЛАСТЬ
+          min: MIN
+          max: MAX
+      center:
+        name: center
+        aliases: []
+        description: "Переместить центр в вашу позицию"
+        args:
+          area: ОБЛАСТЬ
+      shape:
+        name: shape
+        aliases: []
+        description: "Круг или квадрат"
+        args:
+          area: ОБЛАСТЬ
+          shape: ФОРМА
+      flag:
+        name: flag
+        aliases: []
+        description: "Задать флагу значение deny, allow или inherit"
+        args:
+          area: ОБЛАСТЬ
+          flag: ФЛАГ
+          state: ЗНАЧЕНИЕ
+          for: КОМУ
+          who: КТО
+      preset:
+        name: preset
+        aliases: []
+        description: "Задать все флаги из шаблона"
+        args:
+          area: ОБЛАСТЬ
+          preset: ШАБЛОН
+      kind:
+        name: kind
+        aliases: []
+        description: "Тип региона для других плагинов: spawn или safe"
+        args:
+          area: ОБЛАСТЬ
+          kind: ТИП
+      priority:
+        name: priority
+        aliases: []
+        description: "Приоритет при пересечении областей"
+        args:
+          area: ОБЛАСТЬ
+          priority: ПРИОРИТЕТ
+      difficulty:
+        name: difficulty
+        aliases: []
+        description: "Профиль сложности для Vystorm Difficulty (или off)"
+        args:
+          area: ОБЛАСТЬ
+          value: ЗНАЧЕНИЕ
+      tp:
+        name: tp
+        aliases: []
+        description: "Телепорт в центр"
+        args:
+          area: ОБЛАСТЬ
+      delete:
+        name: delete
+        aliases: []
+        description: "Удалить область"
+        args:
+          area: ОБЛАСТЬ
+          confirm: confirm
+      show:
+        name: show
+        aliases: []
+        description: "Показать границу частицами"
+        args:
+          area: ОБЛАСТЬ
+      rename:
+        name: rename
+        aliases: []
+        description: "Дать области другое название"
+        args:
+          area: ОБЛАСТЬ
+          new: НОВОЕ
+      member:
+        name: member
+        aliases: []
+        description: "Добавить, удалить или показать людей области"
+        args:
+          area: ОБЛАСТЬ
+          action: ДЕЙСТВИЕ
+          player: ИГРОК
+          role: РОЛЬ
+          time: "СРОК"
+      group:
+        name: group
+        aliases: []
+        description: "Группы: создание, игроки, право, права доступа, привязка к областям"
+        args:
+          group: ГРУППА
+          action: ДЕЙСТВИЕ
+          first: ЗНАЧЕНИЕ
+          second: ЗНАЧЕНИЕ
+      value:
+        name: value
+        aliases: []
+        description: "Задать флаг со значением для области (приветствие, лечение, режим игры ...)"
+        args:
+          area: ОБЛАСТЬ
+          rule: ПРАВИЛО
+          value: ЗНАЧЕНИЕ
+      lists:
+        name: lists
+        aliases: []
+        description: "Изменить флаг-список области (блоки, предметы, эффекты, команды)"
+        args:
+          area: ОБЛАСТЬ
+          list: СПИСОК
+          action: ДЕЙСТВИЕ
+          item: ЗАПИСЬ
+      bypass:
+        name: bypass
+        aliases: []
+        description: "Строить в защищённых областях (вкл. или выкл.)"
+      reload:
+        name: reload
+        aliases: []
+        description: "Перезагрузить config.yml и areas.yml"
+      fixflight:
+        name: fixflight
+        aliases: []
+        description: "Отключить полёт, который не даёт ни одна зона (остаток старых версий)"
+        args:
+          player: ИГРОК
+          confirm: confirm
+access:
+  forever: "до удаления"
+  hour: "на 1 час"
+  day: "на 1 день"
+  week: "на 7 дней"
+duration:
+  days: "{n} дн."
+  hours: "{n} ч"
+  minutes: "{n} мин"
+rights:
+  flag: "Здесь тебе нельзя менять флаг {flag}."
+  flag-child: "{flag} здесь не изменить: {child} следует за ним, а {child} тебе менять нельзя."
+  value: "Здесь тебе нельзя менять значение {rule}."
+  list: "Здесь тебе нельзя менять список {list}."
+  edit: "Здесь тебе нельзя менять {what}."
+  radius-cap: "Управляющие могут увеличить область не больше чем до радиуса {max} блоков."
+  node: "Право: {node}"
+  refused: "<red>{reason}"
+  refused-node: "<gray>Право: <white>{node}"
+  what:
+    public: "общую зону"
+    shape: "форму"
+    radius: "радиус"
+    radius-over-cap: "радиус сверх предела для управляющих"
+    height: "диапазон высоты"
+    centre: "центр"
+    world: "мир"
+    yield: "настройку участков"
+    difficulty: "подсказку сложности"
+    people: "людей"
+    groups: "группы"
+overlap-info: "<gray>Пересекается с <white>{area}</white>: там действует <white>{winner}</white> ({reason})."
+overlap-older: "<yellow>{area} теперь пересекается с {other}: там, где они встречаются, действует {other} ({reason})."
+overlap:
+  older: "старше"
+  priority: "приоритет {priority}"
+limits-help: "<gray>Ограничения по правам: vystormprotect.limit.radius.N (наибольший радиус, который управляющий может дать области; без права: limits.manager-max-radius, у операторов без ограничения), vystormprotect.limit.areas.N (сколькими областями игрок может управлять; без права: без ограничения). .unlimited значит без ограничения."
+limit:
+  from-node: "право {node}"
+  from-config: "конфиг limits.manager-max-radius"
+  from-free: "для тебя без ограничения"
+  areas-full: "<red>{player} может управлять не более чем {max} областями ({node}); ничего не изменено."
+public:
+  falls-through: "<gray>Переходит к общей зоне {world}: <white>{flags}"
+  info-off: "<gray>Общая зона {world}: выключена, ничего не задано (вне областей ваниль)."
+  info-off-set: "<gray>Общая зона {world}: выключена, подготовлено настроек: {count}; ничего не действует, пока её не включат."
+  info-on-empty: "<gray>Общая зона {world}: включена, но ничего не задано (вне областей ваниль)."
+  info-on: "<yellow>Общая зона {world}: включена, вне всех областей: <white>{flags}"
+  info-set: "<gray>Флаги для всех: <white>{flags}"
+  info-group: "<gray>Группа <white>{group}</white> (право {node}): {rights}"
+  info-list: "<gray>Список {list} ({mode}): {items}"
+  info-hidden: "<gray>Нужна граница, здесь нет: {flags}"
+  hidden-flag: "<red>Флагу {flag} нужна граница; в общей зоне его нет."
+  hidden-list: "<red>Списка {list} для общей зоны нет."
+  flag-set: "<green>Общая зона {world}: {flag} = {state}."
+  still-off: "<yellow>Общая зона {world} выключена: ничего не действует до /protect public on {world}."
+  already-on: "<gray>Общая зона {world} уже включена."
+  already-off: "<gray>Общая зона {world} уже выключена."
+  confirm-on: "<yellow>Включение запретит игрокам везде вне областей {world}: <white>{flags}</white>. Чтобы продолжить: /protect public on {world} confirm"
+  switch-on: "<green>Общая зона {world} включена (настроек: {count})."
+  switch-off: "<yellow>Общая зона {world} выключена: вне областей ваниль."
+  reset: "<yellow>Общая зона {world} сброшена: выключена, ничего не задано."
+  copied: "<green>Настройки {world} скопированы в другие миры ({count}); у каждого остался свой переключатель."
+  usage: "<red>Используйте protect public [МИР], flag ФЛАГ allow|deny|unset [МИР], off [МИР], on|reset|copy [МИР] [confirm], lists СПИСОК add|remove|mode|clear ... [МИР], group ИМЯ create|delete|permission|priority|right ... [МИР]"
+  group-changed: "<green>Общая зона {world}: группа {group} изменена."
+  label: "общая зона {world}"
+  copy-skipped: "<yellow>Не изменены, потому что их общая зона включена: {worlds}. Сначала выключите их."
+  deny-lists-only: "<red>У общей зоны есть только списки запретов."
+
+qol:
+  flight: "Исправить полёт"
+  all-online: "Все игроки онлайн"
+  flight-preview: "Отключить полёт у {taken}. Записать полёт от региона для {recorded}. Могут упасть: {risk}."
+  flight-confirm: "Для всех игроков онлайн выполните /protect fixflight all-online confirm."
+  public-confirm: "Затронутые миры: {worlds}. Для применения выполните {command}."
+  disable: "Отключить защиту всех областей и публичных регионов сервера?"
+  requires-protection: "Настройка сохранена. Для её применения включите защиту."
+  hub: "Главное меню (/vmenu)"
+  previous: "Предыдущая страница"
+  next: "Следующая страница"
+  search: "Поиск в списке {list}"
+  back: "Назад"
+  members: "Участники"
+  list-moded: "Нажмите для просмотра списка. Shift и щелчок меняют режим списка."
+
+access-expired: "Истекло"
+access-summary: "Временный доступ: {grants}"
+grant-ended: "{area}: ваш доступ через {group} истёк."
+chat-muted: "Входящие сообщения здесь скрыты."
+chat-resumed: "Входящие сообщения снова видны."
+target-unavailable: "Не удалось телепортировать вас в {area}."
+vanilla-spawn: "Стандартная защита охватывает {radius} блоков. Чтобы управлять строительством через Protect, задайте spawn-protection=0 в server.properties и перезапустите сервер."
+rule-denial: "Действие запрещено в {area}: {action}."
+border-position: "Ближайшая граница: X {x}, Y {y}, Z {z} ({distance} блоков). Высота: {height}."
+legacy-flags: "Core {version}: правила других плагинов требуют Core 0.74.0."
+list-edit: "{area} / {list}: {change} {item} (записей: {count})."
+
+bypass-reminder-setting: "Интервал напоминания об обходе"
+bypass-reminder-description: "Секунд между напоминаниями (0 отключает их)."
+flight-log-setting: "Записывать полёт неизвестного происхождения"
+flight-log-description: "При входе записывать игроков с полётом без разрешения зоны."
+flight-edge: "У этой границы заканчивается полёт зоны."
+choose-building: "Добавьте +build после имени, чтобы строить могли только уполномоченные игроки. Без него действуют местные правила."
+location-example: "here или мир x y z"
+location-invalid: "Не удалось сохранить эту точку."
+
+limit-verified: "Последняя проверка лимита офлайн: {time}"
+
+group-grant-input: "Игрок и необязательный срок, например Alex 2d или Alex forever"
+batch-grant-input: "Роль и срок для всех выбранных, например builder 2d или manager forever"
+
+reload-accepted: "Файл {file} загружен."
+reload-rejected: "Файл {file} отклонён."
+frozen-landscape: "Запрещённые изменения мира: {flags}."
+rename-permissions: "При переименовании изменятся права: {nodes}."
+
+restore-priority: "Приоритет типа по умолчанию ({priority})"
+priority-right: "Правый щелчок восстановит {priority}."

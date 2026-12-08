@@ -1,0 +1,1047 @@
+entry-sent: "<gray>你已被传送到 <white>{area}</white> 的入口点。"
+access-left: "<gray>你对 <white>{area}</white> 的访问权限将在 {time}后结束。"
+protected: "<red>这个区域受到保护。"
+entering: "<gray>进入 <white>{area}"
+entering-member: "<gray>进入 <white>{area}</white>，你可以在这里建造"
+leaving: "<gray>离开 <white>{area}"
+bypass-on: "<gold>绕过已开启：你可以在受保护区域内建造和使用一切。<gray>/protect bypass 可关闭。"
+bypass-off: "<green>绕过已关闭：受保护区域对你重新生效。"
+bypass-reminder: "<gold>保护绕过已开启 <gray>(/protect bypass)"
+bypass-lost: "<red>你的权限已被撤销，已关闭绕过保护。"
+no-permission: "<red>你不能这样做。"
+players-only: "<red>只有玩家可以这样做。"
+feature-off: "<red>此服务器已关闭该功能。"
+unknown-area: "<red>不存在名为 <white>{area}</white> 的区域。"
+bad-name: "<red>区域名称只能使用 a 到 z、0 到 9、_ 和 -，最多 32 个字符。"
+exists: "<red>区域 <white>{area}</white> 已存在。"
+created: "<green>已在你周围创建区域 <white>{area}</white>，半径 {radius}，使用安全区规则。"
+spawn-done: "<green>出生点已受保护：区域 <white>{area}</white>，半径 {radius}，中心 {x} {z}，世界 {world}。"
+spawn-moved: "<green>区域 <white>{area}</white> 现在半径为 {radius}，中心 {x} {z}，世界 {world}；其标志保持不变。"
+renamed: "<green>区域 <white>{area}</white> 现在名为 <white>{name}</white>。"
+menu-hint: "<gray>一切都在菜单里：<white>/protect</white>"
+console-help: "<gray>可用的控制台命令。尖括号表示必填参数，方括号表示可选参数。"
+number-range: "<red>请输入 {min} 到 {max} 之间的整数。"
+config-broken: "<red>config.yml 在 {where} 有 YAML 错误；请先修复，未写入任何内容。"
+switch-on: "<green>{switch} 已开启。"
+switch-off: "<yellow>{switch} 已关闭。"
+player-unknown: "<red>此服务器上没有名为 <white>{player}</white> 的玩家来过。"
+members-full: "<red>一个区域最多可有 {max} 人。"
+member-added: "<green><white>{player}</white> 现在是 <white>{area}</white> 的{role}。"
+member-added-for: "<green><white>{player}</white> 现在是 <white>{area}</white> 的{role}（{time}）。"
+members-added: "<green>{count} 名玩家现在是 <white>{area}</white> 的{role}。"
+member-removed: "<yellow><white>{player}</white> 已从 <white>{area}</white> 中移除。"
+member-not: "<red><white>{player}</white> 不在 <white>{area}</white> 中。"
+member-list: "<gold>{area} 的成员（{count}）："
+member-list-empty: "<gray>{area} 还没有添加任何人。"
+member-line: "<white>{player}</white> <gray>{role}, {id}"
+member-usage: "<red>请使用 protect member AREA add PLAYER [builder|manager]、protect member AREA remove PLAYER 或 protect member AREA list"
+bad-role: "<red>角色为 builder 或 manager。"
+entry-denied: "<red>你不能进入 <white>{area}</white>。"
+exit-denied: "<red>你不能离开 <white>{area}</white>。"
+protected-move: "<red>此区域内不允许。"
+command-blocked: "<red>命令 <white>{command}</white> 在这里不可用。"
+chat-denied: "<red>你不能在这里聊天。"
+flag-set-for: "<green>{area}：对 {subject}，{flag} 为 {state}。"
+bad-subject: "<red>请使用 -s members、-s non-members、-g GROUP 或 -p PLAYER。"
+unknown-group: "<red>没有名为 <white>{group}</white> 的组。"
+group-exists: "<red>组 <white>{group}</white> 已存在。"
+group-created: "<green>组 <white>{group}</white> 已创建。拥有权限 {node} 的玩家属于该组。"
+group-deleted: "<yellow>组 <white>{group}</white> 已删除。"
+group-changed: "<green>组 <white>{group}</white> 已修改。"
+group-attached: "<green>{area} 现在使用组 <white>{group}</white>。"
+group-detached: "<yellow>{area} 不再使用组 <white>{group}</white>。"
+group-info: "<gold>{group}</gold> <gray>优先级 {priority}，权限 {node}，菜单权利 {manage}，玩家：{players}；权利：{rights}"
+group-usage: "<red>请使用 protect group NAME create|delete|priority|permission|add|remove|right|preset|manage|attach|detach|info（AREA:NAME 表示区域自己的组）"
+bad-group-preset: "<red>组预设为 builder、visitor 和 manager。"
+bad-node: "<red>权限节点由字母、数字、点、- 和 _ 组成。"
+unknown-rule: "<red>未知的数值标志：{rule}"
+rule-long: "<red>{rule}：最多 {allowed} 个字符。"
+rule-range: "<red>{rule}：请使用 {allowed}。"
+rule-set: "<green>{area}：{rule} 为 {value}。"
+rule-cleared: "<green>{area}：{rule} 未设置。"
+unknown-list: "<red>未知的列表：{list}"
+list-bad-item: "<red>{item} 不能放入列表 {list}。"
+list-full: "<red>一个列表最多容纳 {max} 项。"
+list-changed: "<green>{area}：{list} 现在是 {items}。"
+list-mode-set: "<green>{area}：{list} 是{mode}列表。"
+list-mode-usage: "<red>请使用 mode allow 或 mode deny（只有 block-place 和 block-break 有模式）。"
+list-usage: "<red>请使用 protect lists AREA LIST add|remove ITEM、mode allow|deny 或 clear。"
+deleted: "<yellow>区域 <white>{area}</white> 已删除。"
+delete-confirm: "<yellow>要删除 <white>{area}</white>，请输入：/protect delete {area} confirm"
+delete:
+  title: "删除区域"
+  question: "删除区域 {area}？它的规则会立即失效。"
+list-empty: "<gray>还没有受保护的区域。<white>/protect spawn</white> 可保护出生点。"
+list-header: "<gold>受保护的区域（{count}），重叠处以第一个为准："
+list-line: "<white>{area}</white> <gray>{shape} r{radius}，位于 {x} {z}，世界 {world}，类型 {kind}，优先级 {priority}"
+info: "<gold>{area}</gold> <gray>{shape}，半径 {radius}，中心 {x} {z}，世界 {world}，高度 {height}，类型 {kind}，优先级 {priority}"
+info-flags: "<red>禁止：<gray>{denied}<newline><green>允许：<gray>{allowed}"
+info-more: "<gray>区域内交给其他插件处理：{yield} · 难度：{difficulty} · Core 区域：{id}"
+info-none: "<gray>你不在受保护的区域内。"
+height-none: "无限制"
+radius-set: "<green>{area}：半径 {radius}。"
+radius-range: "<red>半径必须在 0 到 {max} 之间。"
+height-set: "<green>{area}：保护范围为 y {min} 到 y {max}。"
+height-off: "<green>{area}：无高度限制。"
+height-usage: "<red>用法：/protect height 区域 MIN MAX 或 /protect height 区域 off"
+center-set: "<green>{area}：中心已移到 {x} {z}。"
+bad-shape: "<red>形状为 circle 或 square。"
+shape-set: "<green>{area}：形状 {shape}。"
+unknown-flag: "<red>未知标志：{flag}"
+bad-state: "<red>请使用 deny、allow 或 inherit。"
+flag-set: "<green>{area}：{flag} 为 {state}。"
+unknown-preset: "<red>预设：{presets}"
+preset-set: "<green>{area}：已设置 {preset} 预设的规则。"
+bad-kind: "<red>类型为 spawn 或 safe。"
+kind-set: "<green>{area}：类型 {kind}，优先级 {priority}。"
+priority-set: "<green>{area}：优先级 {priority}。"
+difficulty-set: "<green>{area}：难度 {value}。"
+difficulty-off: "<green>{area}：未设置难度。"
+difficulty-long: "<red>最多 48 个字符。"
+tp-done: "<gray>已传送到 {area} 的中心。"
+no-world: "<red>世界 {world} 未加载。"
+show-started: "<gray>正在显示 {area} 的边界，持续 {seconds} 秒。"
+show-world: "<red>{area} 位于世界 {world}。"
+reloaded: "<green>已重新加载：{count} 个区域。"
+reload-problems: "<red>areas.yml 有 {count} 个问题，第一个：{first}。问题修复前不会写入任何内容。"
+fixflight-done: "<green>已取消 {count} 名玩家的飞行：{players}。在空中的玩家会掉落。"
+fixflight-recorded: "<yellow>{count} 名玩家位于允许他们飞行的区域内：{players}。他们在那里仍可飞行；该飞行现在算作区域给予的，离开区域时取消。"
+fixflight-none: "<gray>无需修复：所有能飞行的玩家都处于创造或旁观模式，或飞行由 Vystorm Protect 给予。"
+fixflight-offline: "<red>{player} 不在线。"
+save-refused: "<red>未保存：{reason}"
+save-failed: "<red>保存失败，请查看服务器日志。"
+not-a-number: "<red>这不是整数。"
+hint:
+  title: "还没有任何保护"
+  text: "<gold>Vystorm Protect：</gold> <gray>还没有任何保护。"
+  spawn: "[保护出生点，半径 {radius}]"
+  spawn-hover: "在世界出生点周围创建区域 spawn：禁止建造、禁止 PvP、无怪物、无爆炸"
+  choose: "[选择半径]"
+  choose-hover: "请先输入半径"
+  later: "[暂不]"
+  later-hover: "隐藏到下次服务器启动"
+  open: "[打开 /protect]"
+  open-hover: "打开可创建和管理每个区域的菜单"
+prompt:
+  spawn-title: "保护出生点"
+  radius: "半径（方块数）"
+  group: "组的名称（a-z、0-9、_ 和 -）"
+  new-name: "新区域的名称（a-z、0-9、_ 和 -） (r={radius})"
+  player: "玩家名称或 UUID"
+admin:
+  title: "受保护的区域"
+  list: "列出区域"
+  info: "查看区域"
+  spawn: "保护出生点"
+  bypass: "绕过开或关"
+  reload: "重新加载 areas.yml"
+menu:
+  public:
+    row: "公共区域"
+    deny-only: "禁止列表：区域之外禁止列出的条目。"
+    badge-off: "关闭"
+    badge-ready: "关闭，已设 {count} 项"
+    badge-on: "开启，已设 {count} 项"
+    title: "公共区域：{world}"
+    title-short: "公共区域"
+    line: "作用于本世界所有区域之外；上面的区域优先。关闭时不会生效。"
+    world: "世界"
+    switch: "开关"
+    state-off: "关闭：未设置任何项，区域之外保持原版。"
+    state-ready: "关闭：已准备 {count} 项设置，尚未生效。"
+    state-on: "开启：{count} 项设置在 {world} 所有区域之外生效。"
+    switch-on: "开启"
+    on-desc: "下面的设置开始在本世界所有区域之外生效。"
+    switch-off: "关闭"
+    off-desc: "区域之外恢复原版；设置保留以后再用。"
+    confirm-title: "开启公共区域？"
+    confirm: "在 {world} 所有区域之外，玩家将被禁止：{flags}。管理员可用 /protect bypass 解除。要开启吗？"
+    blocks: "禁止玩家：{flags}"
+    changed: "设置在此期间已改变；请再看一次后重新开启。"
+    copy: "复制到全部"
+    copy-desc: "把标志、组和列表复制到公共区域已关闭的其他世界；已开启的世界保持不变。"
+    copy-question: "把 {world} 的设置复制到公共区域已关闭的其他所有世界？已开启的世界保持不变。"
+    reset: "重置"
+    reset-question: "重置 {world} 的公共区域？它会被关闭，所有设置都会被删除。"
+    about: "说明"
+    lists: "列表"
+    groups: "组"
+    subject-desc: "所有人，或某个组（拥有其权限的玩家）。"
+    unset: "未设置"
+    hidden: "此处不提供"
+    hidden-desc: "这些标志需要边界，公共区域不提供：{flags}。"
+    groups-desc: "组按权限生效：拥有该节点的玩家在这里获得组的标志。没有成员，也没有管理者。"
+    group: "组 {group}"
+    group-permission-desc: "拥有此节点的玩家属于该组（默认 vystormprotect.public.名称）。"
+    group-flags: "其标志"
+    chest-group: "权限：{node}，已设 {count} 个标志"
+    click-group: "点击：其标志。右键：权限。Shift+右键：删除。"
+    falls-through: "落到 {world} 的公共区域：{flags}"
+  radius-cap: "你可用的最大半径：{max}（{source}）"
+  overlaps: "重叠"
+  overlaps-none: "这个区域没有与其他区域重叠。"
+  overlap-wins: "{area}：那里以本区域为准（{reason}）"
+  overlap-loses: "那里以 {area} 为准（{reason}）"
+  overlaps-rule: "区域重叠时，优先级高的为准，其次是较早的区域。大小不计。"
+  overlaps-admin: "区域重叠时，优先级高的为准，其次是较早的区域。要改变这一点，请修改上面的优先级。"
+  title: "受保护的区域"
+  entry: "出生点与区域保护"
+  subtitle: "{count} 个区域"
+  areas: "区域"
+  none: "还没有区域。"
+  area-line: "{shape}，半径 {radius}，位于 {x} {z}，世界 {world}，类型 {kind}"
+  area-title: "区域 {area}"
+  area-short: "{shape} r{radius}，{world}，{kind}"
+  here: "你在这里"
+  tools: "新建"
+  new: "在此新建区域"
+  new-desc: "以你的位置为中心，半径 {radius}，使用安全区规则；名称由你选择"
+  spawn: "保护出生点"
+  pick: "请在左侧选择一个区域。"
+  pick-new: "请在左侧选择一个区域，或用“在此新建区域”创建一个。"
+  plugin: "插件"
+  tab:
+    settings: "设置"
+    flags: "标志"
+    people: "成员（{count}）"
+    more: "更多"
+    rules: "数值和列表"
+  rename: "名称"
+  people: "成员（{count}）"
+  people-none: "还没有添加任何人。建造者可以在此建造，管理者还可以修改此区域。"
+  remove: "移除 {player}"
+  remove-title: "移除成员"
+  remove-question: "要将 {player} 从 {area} 中移除吗？"
+  add: "添加玩家"
+  add-builder: "点击：添加为建造者"
+  add-name: "输入名称"
+  add-name-desc: "离线玩家也可以，只要来过此服务器"
+  add-pick: "添加玩家"
+  add-pick-desc: "从在线、附近或最近来过的玩家中选择，或搜索名称（也包括来过此服务器的离线玩家）"
+  add-pick-title: "添加成员"
+  add-pick-sub: "他们将成为此区域的建造者"
+  add-pick-confirm: "添加"
+  click-member: "左键：建造者或管理者；右键：移除"
+  name-here: "{area}（你在这里）"
+  add-quick: "向此区域添加玩家"
+  add-quick-label: "+"
+  flags-for: "标志适用于"
+  subject: "对谁"
+  subject-desc: "所有人、区域成员、其他所有人、某个组或某个玩家"
+  filter: "查找标志"
+  filter-hint: "名称的一部分"
+  global-note: "全局组在每个使用它的区域内拥有相同的权利。"
+  plugins-section: "插件：{plugin}"
+  plugins-locked: "你不能在这里更改其他插件的标志。"
+  plugins-tile: "其他插件"
+  plugins-tile-none: "Protect 的标志"
+  click-cycle-plugin: "点击：下一个插件，右键：返回"
+  values: "数值"
+  not-set: "未设置"
+  list-mode: "列表类型"
+  list-allow: "即使禁止建造的地方也允许"
+  list-deny: "即使允许建造的地方也拒绝"
+  list-remove: "移除 {item}"
+  list-add: "添加一项"
+  list-remove-prompt: "要移除的项"
+  list-add-hint:
+    material: "方块或物品，例如 stone"
+    effect: "效果，例如 speed 或 speed:2"
+    command: "不带斜杠的命令，例如 home"
+    entity: "生物类型，例如 zombie"
+    reason: "生成原因，例如 natural"
+  groups-area: "组"
+  groups-global: "适用于所有区域的组"
+  groups-global-desc: "区域在“成员”部分使用它们。拥有某个组权限的人都属于该组。"
+  group: "组 {group}（{count} 名玩家）"
+  group-builtin: "{group}（{count} 名玩家）"
+  group-one: "组 {group}（1 名玩家）"
+  group-builtin-one: "{group}（1 名玩家）"
+  group-custom: "自定义"
+  group-new: "新建组"
+  group-new-desc: "拥有自己的玩家、权限和权利的组"
+  group-priority: "优先级"
+  group-priority-desc: "玩家属于多个组时，优先级高的决定；优先级相同时 deny 生效"
+  group-permission: "权限"
+  group-permission-none: "无：只有在此添加的玩家"
+  group-permission-desc: "拥有此权限的人都属于该组（权限插件的等级）"
+  group-preset: "将权利设为"
+  group-add: "添加玩家"
+  group-delete: "删除该组"
+  group-delete-question: "删除组 {group}？其玩家将失去它的权利。"
+  attach: "使用组 {group}"
+  attach-desc: "全局组的权利在此区域内生效"
+  global-priority: "{group}：优先级"
+  global-permission: "{group}：权限"
+  global-preset: "{group}：将权利设为"
+  global-add: "{group}：添加玩家（{count}）"
+  global-remove: "{group}：移除 {player}"
+  global-delete: "删除组 {group}"
+  chest-group: "{count} 名玩家，权限 {node}，优先级 {priority}"
+  chest-global: "全局：{count} 名玩家，权限 {node}，优先级 {priority}"
+  chest-group-one: "1 名玩家，权限 {node}，优先级 {priority}"
+  chest-global-one: "全局：1 名玩家，权限 {node}，优先级 {priority}"
+  click-group: "左键：其标志；右键：添加玩家；Shift + 右键：删除"
+  click-group-fixed: "左键：其标志；右键：添加玩家"
+  click-cycle-subject: "左键：下一个；右键：返回"
+  click-rule: "左键：输入数值；右键：清除"
+  click-list: "左键：添加；右键：移除"
+  click-list-moded: "左键：添加；右键：移除；Shift + 点击：允许列表或拒绝列表"
+  new-name-hint: "a-z、0-9、_ 和 -"
+  bypass: "为我绕过"
+  bypass-desc: "在受保护区域内建造和使用一切"
+  not-saved: "未保存，请看聊天。"
+  close: "关闭"
+  is-on: "开"
+  is-off: "关"
+  size: "形状与大小"
+  shape: "形状"
+  radius: "半径"
+  radius-exact: "精确半径"
+  centre: "将中心设为我的位置"
+  centre-now: "当前 {x} {z}，世界 {world}"
+  height: "高度限制"
+  height-desc: "只保护两个高度之间"
+  min-y: "最低 y"
+  max-y: "最高 y"
+  others: "面向其他插件"
+  kind: "区域类型"
+  kind-desc: "其他 Vystorm 插件会把 spawn 和 safe 区域视为受保护"
+  priority: "优先级"
+  priority-desc: "区域重叠处优先级高者生效，其次是面积较小者"
+  yield: "区域内由 Estates 地块决定"
+  yield-desc: "在 Vystorm Estates 的地块内，对玩家适用地块自己的规则"
+  difficulty: "难度配置"
+  difficulty-hint: "用于 Vystorm Difficulty，例如 peaceful-zone"
+  actions: "操作"
+  preset: "预设"
+  preset-apply: "应用预设 {preset}"
+  preset-confirm-title: "应用预设"
+  preset-confirm: "用预设 {preset} 替换 {area} 的所有标志？"
+  tp: "传送到中心"
+  show: "显示边界（粒子）"
+  delete: "删除区域"
+  click-open: "点击：打开"
+  click-switch: "点击：切换"
+  click-step: "左键 +8，右键 -8"
+  click-type: "点击：输入数值"
+  click-cycle: "左键：deny、allow、inherit；右键：返回"
+  follows: "未设置：沿用 {parent}。"
+  desc-follows: "{desc}。{follows}"
+  place-now: "{rule}：{place}"
+  place-here: "{rule}：设为我的位置"
+  place-clear: "{rule}：清除"
+  click-place: "左键：设为你的位置；右键：清除"
+  access: "{player} 的访问权限"
+  access-left: "{time}后结束"
+  access-desc: "此人可以在区域内停留多久；已结束的访问权限不再计入"
+  click-access: "Shift 加左键：直到移除、1 小时、1 天、7 天"
+role:
+  builder: "建造者"
+  manager: "管理者"
+role-desc:
+  builder: "默认建造者权限包括建造、交互和区域飞行。世界规则仍然生效。"
+  manager: "建造者，并且可以修改此区域及其成员"
+shape:
+  circle: "圆形"
+  square: "方形"
+kind:
+  spawn: "spawn（优先级 1000）"
+  safe: "safe（优先级 950）"
+preset:
+  safe-growth: "允许自然生长的安全区"
+  spawn: "出生点"
+  safe: "安全区"
+  market: "市场"
+  arena: "竞技场"
+state:
+  deny: "禁止"
+  allow: "允许"
+  inherit: "继承"
+group:
+  building: "建造"
+  interaction: "交互"
+  combat: "战斗"
+  mobs: "生物"
+  environment: "环境"
+  movement: "移动"
+  messages: "消息"
+  player: "玩家"
+  items: "物品"
+  creatures: "动物和村民"
+  world: "世界和自然"
+flag:
+  build: "建造和破坏"
+  crop-trample: "踩踏农作物"
+  vehicles-break: "破坏船和矿车"
+  interact-containers: "打开容器"
+  interact-doors: "使用门和栅栏门"
+  interact-buttons: "使用按钮和压力板"
+  interact-redstone: "使用拉杆和红石"
+  use-items: "使用火、骨粉、蛋、架子、水晶"
+  frames-stands: "物品展示框和盔甲架"
+  item-drop: "丢弃物品"
+  item-pickup: "捡起物品"
+  pvp: "PvP"
+  damage: "对玩家的伤害"
+  animals-hurt: "伤害动物"
+  hunger: "饥饿"
+  monster-spawn: "怪物生成"
+  entity-grief: "生物改变方块"
+  explosions-blocks: "爆炸破坏方块"
+  fire: "火蔓延和燃烧"
+  fluid-inflow: "水和岩浆流入"
+  pistons-cross: "活塞推过边界"
+  dispense-in: "发射器向内发射"
+  hopper-out: "漏斗向外取出物品"
+  portals-create: "传送门生成"
+  leaf-decay: "树叶凋零"
+  winter: "冬季积雪（Vystorm Winter）"
+  elytra: "使用鞘翅飞行"
+  pearls: "末影珍珠"
+  entry-messages: "进入和离开提示"
+  entry: "进入区域"
+  exit: "离开区域"
+  entry-vehicle: "乘载具进入"
+  exit-vehicle: "乘载具离开"
+  entry-teleport: "传送进入"
+  exit-teleport: "传送离开"
+  chorus-fruit: "紫颂果传送"
+  flight: "飞行"
+  riptide: "激流三叉戟"
+  vehicle-place: "放置船和矿车"
+  mount: "骑乘载具和动物"
+  fall-damage: "摔落伤害"
+  invincible: "无敌"
+  keep-inventory: "死亡后保留物品栏"
+  keep-xp: "死亡后保留等级"
+  chat-send: "发送聊天"
+  chat-receive: "查看聊天"
+  bucket-fill: "装桶"
+  bucket-empty: "倒空桶"
+  workstations: "工作方块"
+  anvil: "铁砧"
+  enchanting-table: "附魔台"
+  crafting-table: "工作台"
+  brewing-stand: "酿造台"
+  furnaces: "熔炉"
+  lectern-take: "从讲台取书"
+  respawn-anchor: "重生锚"
+  ender-chest: "末影箱"
+  bed: "床"
+  spawn-eggs: "刷怪蛋"
+  bone-meal: "骨粉"
+  flint-and-steel: "打火石"
+  fire-charge: "火焰弹"
+  frame-rotate: "转动展示框中的物品"
+  armor-stand-use: "给盔甲架穿装备"
+  fireworks: "烟花"
+  throw-items: "投掷物品"
+  fishing: "钓鱼"
+  villager-trading: "与村民交易"
+  shearing: "剪毛"
+  milking: "挤奶"
+  leash: "拴绳"
+  name-tag: "命名牌"
+  hurt-villagers: "伤害村民"
+  hurt-monsters: "伤害怪物"
+  hurt-golems: "伤害傀儡"
+  phantom-spawn: "幻翼生成"
+  patrol-spawn: "巡逻队生成"
+  animal-spawn: "动物生成"
+  trader-spawn: "流浪商人到来"
+  raids: "袭击"
+  creeper-blocks: "苦力怕破坏方块"
+  enderman-pickup: "末影人搬运方块"
+  wither-blocks: "凋灵破坏方块"
+  ghast-blocks: "恶魂火球破坏方块"
+  dragon-blocks: "末影龙破坏方块"
+  ravager-blocks: "劫掠兽破坏植物"
+  zombie-doors: "僵尸破门"
+  silverfish-blocks: "方块中的蠹虫"
+  snow-golem-trail: "雪傀儡的雪迹"
+  mob-pickup: "生物捡起物品"
+  villager-farming: "村民种田"
+  sheep-eat-grass: "羊吃草"
+  tnt: "TNT"
+  lava-fire: "岩浆引燃火"
+  lightning-fire: "闪电引燃火"
+  lightning: "闪电落下"
+  portal-use: "通过传送门旅行"
+  falling-blocks-in: "下落方块进入"
+  growth-in: "树木长入"
+  sponges-in: "海绵从外面吸水"
+  dragon-egg: "龙蛋跳动"
+  ice-form: "冰形成"
+  ice-melt: "冰融化"
+  snow-form: "积雪"
+  snow-melt: "雪融化"
+  frost-walker: "冰霜行者"
+  grass-spread: "草蔓延"
+  mycelium-spread: "菌丝蔓延"
+  vine-spread: "藤蔓生长"
+  sculk-spread: "幽匿蔓延"
+  mushroom-spread: "蘑菇蔓延"
+  crop-growth: "植物生长"
+  coral-death: "珊瑚死亡"
+  block-fade: "其他方块消退"
+flag-desc:
+  build: "放置、破坏、桶、告示牌、画和物品展示框"
+  crop-trample: "玩家和生物踩踏耕地和蛋"
+  vehicles-break: "玩家破坏船和矿车"
+  interact-containers: "箱子、桶、熔炉、漏斗、花盆、讲台等"
+  interact-doors: "门、活板门和栅栏门"
+  interact-buttons: "按钮和压力板"
+  interact-redstone: "拉杆、中继器、比较器、音符盒"
+  use-items: "打火石、火焰弹、骨粉、刷怪蛋、盔甲架、末影水晶"
+  frames-stands: "转动或取走展示框中的物品，修改盔甲架"
+  item-drop: "玩家丢弃物品"
+  item-pickup: "玩家捡起物品"
+  pvp: "玩家伤害玩家（治疗药水仍然有效）"
+  damage: "摔落、生物及其他对玩家的伤害（不含 PvP）"
+  animals-hurt: "玩家伤害动物和村民"
+  hunger: "饥饿值下降"
+  monster-spawn: "敌对生物生成（命令生成除外）"
+  entity-grief: "末影人、凋灵、门边的僵尸等生物改变方块"
+  explosions-blocks: "区域内的方块得以保留；区域外爆炸仍会破坏方块"
+  fire: "火蔓延、烧毁方块和被点燃"
+  fluid-inflow: "来自外部的水和岩浆流入"
+  pistons-cross: "外部的活塞推动内部的方块，或相反"
+  dispense-in: "外部的发射器朝向内部"
+  hopper-out: "外部的漏斗从内部抽取物品"
+  portals-create: "区域内生成下界传送门"
+  leaf-decay: "树叶凋零"
+  winter: "允许后 Vystorm Winter 可在此处铺雪"
+  elytra: "开始滑翔"
+  pearls: "落在此处或从此处投出的末影珍珠"
+  entry-messages: "进入和离开时在动作栏显示的文字"
+  entry: "禁止时把玩家推回边界外，传送进入时也一样"
+  exit: "禁止时把玩家推回边界内，传送离开时也一样"
+  entry-vehicle: "禁止时玩家在边界处被拉下载具"
+  exit-vehicle: "禁止时玩家在边界处被拉下载具"
+  entry-teleport: "禁止时拒绝一切传送进入区域"
+  exit-teleport: "禁止时拒绝一切传送离开区域"
+  chorus-fruit: "禁止时拒绝从区域内或传送进区域的紫颂果传送"
+  flight: "允许时玩家可以在此飞行（禁止：关闭，与原版相同）"
+  riptide: "禁止时无法使用激流冲刺"
+  vehicle-place: "放置船和矿车"
+  mount: "骑上船、矿车、马和其他坐骑"
+  fall-damage: "禁止：此处没有摔落伤害"
+  invincible: "允许：玩家在此完全不受伤害（禁止：关闭）"
+  keep-inventory: "允许：在此死亡的玩家保留物品（禁止：关闭）"
+  keep-xp: "允许：在此死亡的玩家保留等级（禁止：关闭）"
+  chat-send: "禁止：此处的玩家不能发送聊天"
+  chat-receive: "禁止：此处的玩家看不到其他人的聊天"
+  bucket-fill: "用桶舀起水、岩浆或细雪"
+  bucket-empty: "把桶里的水或岩浆倒出"
+  workstations: "铁砧、附魔台、工作台、酿造台、熔炉、砂轮、切石机、织布机、制图台和锻造台"
+  anvil: "使用铁砧"
+  enchanting-table: "使用附魔台"
+  crafting-table: "使用工作台"
+  brewing-stand: "使用酿造台"
+  furnaces: "使用熔炉、高炉和烟熏炉"
+  lectern-take: "从讲台上取走书；阅读算作打开容器"
+  respawn-anchor: "给重生锚充能并使用"
+  ender-chest: "打开末影箱（出生点预设中允许）"
+  bed: "在床上睡觉并设置重生点（允许）"
+  spawn-eggs: "使用刷怪蛋"
+  bone-meal: "对方块使用骨粉"
+  flint-and-steel: "用打火石点火"
+  fire-charge: "使用火焰弹"
+  frame-rotate: "转动已放入物品的展示框中的物品"
+  armor-stand-use: "给盔甲架放上或取下物品"
+  fireworks: "发射烟花火箭，包括配合鞘翅加速（允许）"
+  throw-items: "投掷雪球、蛋、药水、三叉戟、附魔之瓶和风弹（允许）"
+  fishing: "抛出钓鱼竿并用它拉动生物（允许）"
+  villager-trading: "打开村民和流浪商人的交易界面（允许）"
+  shearing: "给羊、哞菇和其他生物剪毛"
+  milking: "用桶给牛和山羊挤奶"
+  leash: "给生物拴上拴绳或解开"
+  name-tag: "用命名牌给生物命名"
+  hurt-villagers: "玩家伤害村民和流浪商人"
+  hurt-monsters: "玩家伤害敌对生物（允许）"
+  hurt-golems: "玩家伤害铁傀儡、雪傀儡和铜傀儡"
+  phantom-spawn: "幻翼出现在没有睡觉的玩家上方"
+  patrol-spawn: "掠夺者巡逻队出现"
+  animal-spawn: "动物自行生成（允许）"
+  trader-spawn: "流浪商人及其羊驼出现"
+  raids: "在此开始的袭击"
+  creeper-blocks: "苦力怕爆炸破坏方块；explosions-blocks 也会阻止它们"
+  enderman-pickup: "末影人拿起和放下方块"
+  wither-blocks: "凋灵及其头颅破坏方块"
+  ghast-blocks: "恶魂火球破坏方块"
+  dragon-blocks: "末影龙穿过方块飞行"
+  ravager-blocks: "劫掠兽践踏树叶和农作物"
+  zombie-doors: "僵尸和卫道士破坏门"
+  silverfish-blocks: "蠹虫藏进方块并破块而出"
+  snow-golem-trail: "雪傀儡在身后留下雪"
+  mob-pickup: "狐狸、村民、僵尸、猪灵和悦灵捡起物品"
+  villager-farming: "农民村民收割和种植"
+  sheep-eat-grass: "羊把草变成泥土"
+  tnt: "TNT 和 TNT 矿车破坏方块；TNT 无法在内部点燃"
+  lava-fire: "岩浆点燃相邻方块"
+  lightning-fire: "闪电击中处起火"
+  lightning: "风暴和引雷三叉戟产生的闪电；命令仍然生效"
+  portal-use: "通过下界和末地传送门来到或离开这里，包括抵达此处（允许）"
+  falling-blocks-in: "沙子、沙砾、铁砧等在外部开始下落后落入内部"
+  growth-in: "外部生长的树木和巨型蘑菇把方块放到内部"
+  sponges-in: "外部的海绵吸走内部的水"
+  dragon-egg: "点击龙蛋时它会跳走"
+  ice-form: "水在寒冷中结冰"
+  ice-melt: "冰在光源附近融化"
+  snow-form: "下雪时积雪；Vystorm Winter 有自己的标志 winter"
+  snow-melt: "雪层在光源附近融化"
+  frost-walker: "冰霜行者靴子冻结水面"
+  grass-spread: "草在泥土上生长"
+  mycelium-spread: "菌丝在泥土上生长"
+  vine-spread: "藤蔓、洞穴藤蔓、垂泪藤和缠怨藤以及发光地衣蔓延"
+  sculk-spread: "幽匿催发体扩散幽匿"
+  mushroom-spread: "小型蘑菇蔓延"
+  crop-growth: "农作物、茎、甘蔗、仙人掌、浆果、海带和竹子生长"
+  coral-death: "珊瑚干枯死亡"
+  block-fade: "耕地干涸，草和菌丝在方块下变成泥土"
+rule:
+  display-name: "显示名称"
+  greeting: "欢迎语"
+  farewell: "告别语"
+  message-where: "欢迎语和告别语的显示位置"
+  game-mode: "区域内的游戏模式"
+  heal-amount: "治疗：数量"
+  heal-every: "治疗：每隔多少秒"
+  heal-min: "治疗：最低不低于"
+  heal-max: "治疗：最高到"
+  feed-amount: "喂食：数量"
+  feed-every: "喂食：每隔多少秒"
+  feed-min: "喂食：最低不低于"
+  feed-max: "喂食：最高到"
+  time-lock: "区域内玩家看到的时间"
+  weather-lock: "区域内玩家看到的天气"
+  walk-speed: "行走速度"
+  respawn-location: "重生点"
+  entry-target: "入口点"
+rule-desc:
+  display-name: "跨越边界时显示的区域名称"
+  greeting: "玩家进入时显示的文字"
+  farewell: "玩家离开时显示的文字"
+  message-where: "聊天、动作栏或标题"
+  game-mode: "玩家在区域内获得此游戏模式，离开后恢复自己的模式"
+  heal-amount: "每步的生命值，负数会造成伤害（2 = 一颗心）"
+  heal-every: "两步之间的秒数（1 到 3600）"
+  heal-min: "伤害在此停止（0 到 20）"
+  heal-max: "治疗在此停止（1 到 20）"
+  feed-amount: "每步的饥饿值，负数会使玩家饥饿"
+  feed-every: "两步之间的秒数（1 到 3600）"
+  feed-min: "饥饿在此停止（0 到 20）"
+  feed-max: "喂食在此停止（1 到 20）"
+  time-lock: "0 到 24000（6000 为正午，18000 为午夜），只影响玩家看到的内容"
+  weather-lock: "只影响玩家看到的内容"
+  walk-speed: "0 到 1，原版为 0.2"
+  respawn-location: "在区域内死亡的玩家会在此复活，除非他们有床或重生锚"
+  entry-target: "进入的玩家会被传送到这个位置"
+choice:
+  chat: "聊天"
+  actionbar: "动作栏"
+  title: "标题"
+  survival: "生存"
+  creative: "创造"
+  adventure: "冒险"
+  spectator: "旁观"
+  clear: "晴"
+  rain: "雨"
+list:
+  block-place: "可放置的方块"
+  block-break: "可破坏的方块"
+  item-use: "无法使用的物品"
+  effects: "区域内的效果"
+  commands-blocked: "被禁用的命令"
+  commands-allowed: "仅这些命令"
+  spawn-types: "生物类型"
+  spawn-reasons: "生成原因"
+list-desc:
+  block-place: "允许列表使这些方块在禁止建造的地方也能放置；拒绝列表则禁止放置"
+  block-break: "允许列表使这些方块在禁止建造的地方也能破坏；拒绝列表则禁止破坏"
+  item-use: "在此处用这些物品右键没有任何效果"
+  effects: "玩家在区域内时获得这些效果"
+  commands-blocked: "这些命令在此处不可用"
+  commands-allowed: "不为空时，此处只能使用这些命令（以及 /protect）"
+  spawn-types: "拒绝列表：这些生物绝不会在此生成。允许列表：即使生成标志禁止，它们也会生成"
+  spawn-reasons: "按原因设置，同上，例如 natural、breeding、spawner；命令、插件和刷怪蛋永远不会被阻止"
+subject:
+  everyone: "所有人"
+  members: "区域成员"
+  non-members: "其他所有人"
+  group: "组 {group}"
+  global: "全局组 {group}"
+  player: "玩家 {player}"
+group-preset:
+  build-only: "建造与交互"
+  builder: "builder（允许所有玩家标志）"
+  visitor: "visitor（门和按钮）"
+  manager: "manager（builder，并且可以修改区域）"
+switches:
+  protection: "整个插件：区域按其标志禁止相应行为"
+  messages: "在动作栏显示进入和离开提示"
+  border: "用粒子预览边界"
+  first-run-hint: "尚无区域时管理员进入后收到的提示"
+  deny-message: "行为被禁止时在动作栏显示的提示"
+switch-names:
+  protection: "区域保护"
+  messages: "进入提示"
+  border: "边界预览"
+  first-run-hint: "首次使用提示"
+  deny-message: "禁止提示"
+placeholder:
+  area: "玩家所在受保护区域的名称"
+  area_id: "该区域的 Core 区域 ID"
+  pvp: "true 或 false：玩家所在位置是否允许 PvP"
+  count: "受保护区域的数量"
+commands:
+  protect:
+    description: "受保护的区域：出生点保护等"
+    aliases: []
+    sub:
+      public:
+        name: public
+        aliases: []
+        description: "某个世界的公共区域（所有区域之外）"
+        args:
+          world: 世界
+        sub:
+          "flag":
+            name: "flag"
+            aliases: []
+            description: "设置公共区域的标志"
+            args:
+              flag: FLAG
+              state: STATE
+              world: 世界
+          "on":
+            name: "on"
+            aliases: []
+            description: "开启公共区域"
+            args:
+              world: 世界
+              confirm: confirm
+          "off":
+            name: "off"
+            aliases: []
+            description: "关闭公共区域"
+            args:
+              world: 世界
+          "reset":
+            name: "reset"
+            aliases: []
+            description: "关闭并删除所有设置"
+            args:
+              world: 世界
+              confirm: 确认(confirm)
+          "copy":
+            name: "copy"
+            aliases: []
+            description: "把设置复制到其他所有世界"
+            args:
+              world: 世界
+              confirm: 确认(confirm)
+          "lists":
+            name: "lists"
+            aliases: []
+            description: "修改公共区域的列表"
+            args:
+              list: LIST
+              action: ACTION
+              first: VALUE
+              second: VALUE
+          "group":
+            name: "group"
+            aliases: []
+            description: "公共区域的组（按权限）"
+            args:
+              group: GROUP
+              action: ACTION
+              first: VALUE
+              second: VALUE
+              third: VALUE
+      spawn:
+        name: spawn
+        aliases: []
+        description: "保护世界出生点"
+        args:
+          radius: 半径
+      create:
+        name: create
+        aliases: []
+        description: "在你周围创建区域"
+        args:
+          name: NAME
+          radius: 半径
+      list:
+        name: list
+        aliases: []
+        description: "列出区域"
+      info:
+        name: info
+        aliases: []
+        description: "查看区域（或你所在的区域）"
+        args:
+          area: 区域
+      radius:
+        name: radius
+        aliases: []
+        description: "设置半径"
+        args:
+          area: 区域
+          radius: 半径
+      height:
+        name: height
+        aliases: []
+        description: "设置高度限制（或 off）"
+        args:
+          area: 区域
+          min: MIN
+          max: MAX
+      center:
+        name: center
+        aliases: []
+        description: "将中心移到你的位置"
+        args:
+          area: 区域
+      shape:
+        name: shape
+        aliases: []
+        description: "圆形或方形"
+        args:
+          area: 区域
+          shape: 形状
+      flag:
+        name: flag
+        aliases: []
+        description: "将标志设为 deny、allow 或 inherit"
+        args:
+          area: 区域
+          flag: 标志
+          state: 状态
+          for: 对象
+          who: 谁
+      preset:
+        name: preset
+        aliases: []
+        description: "按预设设置所有标志"
+        args:
+          area: 区域
+          preset: 预设
+      kind:
+        name: kind
+        aliases: []
+        description: "面向其他插件的区域类型：spawn 或 safe"
+        args:
+          area: 区域
+          kind: 类型
+      priority:
+        name: priority
+        aliases: []
+        description: "区域重叠处的优先级"
+        args:
+          area: 区域
+          priority: 优先级
+      difficulty:
+        name: difficulty
+        aliases: []
+        description: "Vystorm Difficulty 的难度配置（或 off）"
+        args:
+          area: 区域
+          value: 值
+      tp:
+        name: tp
+        aliases: []
+        description: "传送到中心"
+        args:
+          area: 区域
+      delete:
+        name: delete
+        aliases: []
+        description: "删除区域"
+        args:
+          area: 区域
+          confirm: confirm
+      show:
+        name: show
+        aliases: []
+        description: "用粒子显示边界"
+        args:
+          area: 区域
+      rename:
+        name: rename
+        aliases: []
+        description: "给区域改名"
+        args:
+          area: 区域
+          new: 新名称
+      member:
+        name: member
+        aliases: []
+        description: "添加、移除或列出区域的成员"
+        args:
+          area: 区域
+          action: 操作
+          player: 玩家
+          role: 角色
+          time: "时长"
+      group:
+        name: group
+        aliases: []
+        description: "组：创建、玩家、权限、权利、绑定到区域"
+        args:
+          group: 组
+          action: 操作
+          first: 值
+          second: 值
+      value:
+        name: value
+        aliases: []
+        description: "设置区域的数值标志（欢迎语、治疗、游戏模式 ...）"
+        args:
+          area: 区域
+          rule: 规则
+          value: 值
+      lists:
+        name: lists
+        aliases: []
+        description: "修改区域的列表标志（方块、物品、效果、命令）"
+        args:
+          area: 区域
+          list: 列表
+          action: 操作
+          item: 项
+      bypass:
+        name: bypass
+        aliases: []
+        description: "在受保护区域内建造（开或关）"
+      reload:
+        name: reload
+        aliases: []
+        description: "重新加载 config.yml 和 areas.yml"
+      fixflight:
+        name: fixflight
+        aliases: []
+        description: "取消任何区域都未允许的飞行（旧版本遗留）"
+        args:
+          player: 玩家
+          confirm: 确认(confirm)
+access:
+  forever: "直到移除"
+  hour: "1 小时"
+  day: "1 天"
+  week: "7 天"
+duration:
+  days: "{n} 天"
+  hours: "{n} 小时"
+  minutes: "{n} 分钟"
+rights:
+  flag: "你不能在这里更改标志 {flag}。"
+  flag-child: "这里不能更改 {flag}：{child} 跟随它，而你不能更改 {child}。"
+  value: "你不能在这里更改数值 {rule}。"
+  list: "你不能在这里更改列表 {list}。"
+  edit: "你不能在这里更改{what}。"
+  radius-cap: "管理者最多只能把区域扩大到半径 {max} 格。"
+  node: "权限：{node}"
+  refused: "<red>{reason}"
+  refused-node: "<gray>权限：<white>{node}"
+  what:
+    public: "公共区域"
+    shape: "形状"
+    radius: "半径"
+    radius-over-cap: "超过管理者上限的半径"
+    height: "高度范围"
+    centre: "中心"
+    world: "世界"
+    yield: "地块设置"
+    difficulty: "难度提示"
+    people: "人员"
+    groups: "分组"
+overlap-info: "<gray>与 <white>{area}</white> 重叠：那里以 <white>{winner}</white> 为准（{reason}）。"
+overlap-older: "<yellow>{area} 现在与 {other} 重叠：在重叠处以 {other} 为准（{reason}）。"
+overlap:
+  older: "较早"
+  priority: "优先级 {priority}"
+limits-help: "<gray>按权限限制：vystormprotect.limit.radius.N（管理者可给区域的最大半径；无权限节点时：limits.manager-max-radius，OP 无限制），vystormprotect.limit.areas.N（玩家最多可管理的区域数；无权限节点时：无限制）。.unlimited 表示无限制。"
+limit:
+  from-node: "权限 {node}"
+  from-config: "配置 limits.manager-max-radius"
+  from-free: "对你无限制"
+  areas-full: "<red>{player} 最多只能管理 {max} 个区域（{node}）；未做任何更改。"
+public:
+  falls-through: "<gray>落到 {world} 的公共区域：<white>{flags}"
+  info-off: "<gray>{world} 的公共区域：关闭，未设置（区域之外为原版）。"
+  info-off-set: "<gray>{world} 的公共区域：关闭，已准备 {count} 项设置；开启前不会生效。"
+  info-on-empty: "<gray>{world} 的公共区域：开启，但未设置任何项（区域之外为原版）。"
+  info-on: "<yellow>{world} 的公共区域：开启，所有区域之外：<white>{flags}"
+  info-set: "<gray>对所有人的标志：<white>{flags}"
+  info-group: "<gray>组 <white>{group}</white>（权限 {node}）：{rights}"
+  info-list: "<gray>列表 {list}（{mode}）：{items}"
+  info-hidden: "<gray>需要边界，此处不提供：{flags}"
+  hidden-flag: "<red>{flag} 需要边界；公共区域不提供。"
+  hidden-list: "<red>公共区域不提供列表 {list}。"
+  flag-set: "<green>{world} 的公共区域：{flag} 为 {state}。"
+  still-off: "<yellow>{world} 的公共区域已关闭：在 /protect public on {world} 之前不会生效。"
+  already-on: "<gray>{world} 的公共区域已经开启。"
+  already-off: "<gray>{world} 的公共区域已经关闭。"
+  confirm-on: "<yellow>开启后，{world} 所有区域之外的玩家将被禁止：<white>{flags}</white>。继续请输入：/protect public on {world} confirm"
+  switch-on: "<green>{world} 的公共区域已开启（{count} 项设置）。"
+  switch-off: "<yellow>{world} 的公共区域已关闭：区域之外为原版。"
+  reset: "<yellow>{world} 的公共区域已重置：关闭且未设置。"
+  copied: "<green>{world} 的设置已复制到其他 {count} 个世界；每个世界保留自己的开关。"
+  usage: "<red>用法：protect public [世界]，flag 标志 allow|deny|unset [世界]，off [世界], on|reset|copy [世界] [confirm]，lists 列表 add|remove|mode|clear ... [世界]，group 名称 create|delete|permission|priority|right ... [世界]"
+  group-changed: "<green>{world} 的公共区域：组 {group} 已修改。"
+  label: "{world} 的公共区域"
+  copy-skipped: "<yellow>以下世界的公共区域已开启，未被修改：{worlds}。请先关闭再复制。"
+  deny-lists-only: "<red>公共区域只有禁止列表。"
+
+qol:
+  flight: "修复飞行权限"
+  all-online: "所有在线玩家"
+  flight-preview: "收回飞行权限：{taken}。登记区域飞行权限：{recorded}。可能坠落的玩家：{risk}。"
+  flight-confirm: "要修复所有在线玩家，请运行 /protect fixflight all-online confirm。"
+  public-confirm: "受影响的世界：{worlds}。要应用更改，请运行 {command}。"
+  disable: "关闭本服务器所有区域和公共区域的保护吗？"
+  requires-protection: "已保存设置。开启保护后生效。"
+  hub: "返回主菜单 (/vmenu)"
+  previous: "上一页"
+  next: "下一页"
+  search: "搜索{list}"
+  back: "返回"
+  members: "成员"
+  list-moded: "点击查看条目。按住 Shift 点击可切换列表模式。"
+
+access-expired: "已过期"
+access-summary: "临时权限：{grants}"
+grant-ended: "{area}：你通过 {group} 获得的权限已过期。"
+chat-muted: "此处不显示收到的聊天消息。"
+chat-resumed: "你可以再次看到聊天消息。"
+target-unavailable: "在 {area} 传送失败。"
+vanilla-spawn: "原版也会保护出生点周围 {radius} 格。要让 Protect 管理建造权限，请在 server.properties 中设置 spawn-protection=0 并重启服务器。"
+rule-denial: "{area} 禁止此操作：{action}。"
+border-position: "最近边界：X {x}，Y {y}，Z {z}（{distance} 格）。高度：{height}。"
+legacy-flags: "Core {version}：其他插件的规则需要 Core 0.74.0。"
+list-edit: "{area} / {list}：{change} {item}（共 {count} 项）。"
+
+bypass-reminder-setting: "绕过保护提醒间隔"
+bypass-reminder-description: "两次提醒之间的秒数（0 表示关闭）。"
+flight-log-setting: "记录来源不明的飞行权限"
+flight-log-description: "记录加入时拥有非区域授予飞行权限的玩家。"
+flight-edge: "越过此边界后区域飞行权限将结束。"
+choose-building: "在名称后加上 +build 可将建造权限限制为授权玩家。仅输入名称则沿用本地建造规则。"
+location-example: "here 或 世界 x y z"
+location-invalid: "无法保存此位置。"
+
+limit-verified: "离线额度上次核实时间：{time}"
+
+group-grant-input: "玩家及可选时长，例如 Alex 2d 或 Alex forever"
+batch-grant-input: "所选玩家的角色和时长，例如 builder 2d 或 manager forever"
+
+reload-accepted: "已加载 {file}。"
+reload-rejected: "已拒绝 {file}。"
+frozen-landscape: "禁止的世界变化：{flags}。"
+rename-permissions: "重命名将更改以下权限节点：{nodes}。"
+
+restore-priority: "使用类型默认优先级（{priority}）"
+priority-right: "右键恢复为 {priority}。"

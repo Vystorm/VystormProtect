@@ -1,0 +1,1047 @@
+entry-sent: "<gray>You were taken to the entry point of <white>{area}</white>."
+access-left: "<gray>Your access to <white>{area}</white> ends in {time}."
+protected: "<red>This area is protected."
+entering: "<gray>Entering <white>{area}"
+entering-member: "<gray>Entering <white>{area}</white>, you may build here"
+leaving: "<gray>Leaving <white>{area}"
+bypass-on: "<gold>Bypass on: you can build and use everything in protected areas. <gray>/protect bypass turns it off."
+bypass-off: "<green>Bypass off: protected areas apply to you again."
+bypass-reminder: "<gold>Protection bypass is on <gray>(/protect bypass)"
+bypass-lost: "<red>Bypass switched off because your permission was revoked."
+no-permission: "<red>You may not do that."
+players-only: "<red>Only a player can do that."
+feature-off: "<red>This feature is switched off on this server."
+unknown-area: "<red>There is no area called <white>{area}</white>."
+bad-name: "<red>Area names use a to z, 0 to 9, _ and -, at most 32 characters."
+exists: "<red>The area <white>{area}</white> exists already."
+created: "<green>Area <white>{area}</white> created around you, radius {radius}, with the safe zone rules."
+spawn-done: "<green>The spawn is protected: area <white>{area}</white>, radius {radius} around {x} {z} in {world}."
+spawn-moved: "<green>Area <white>{area}</white> now has radius {radius} around {x} {z} in {world}; its flags stayed."
+renamed: "<green>Area <white>{area}</white> is now called <white>{name}</white>."
+menu-hint: "<gray>Everything is in the menu: <white>/protect</white>"
+console-help: "<gray>Available console commands. Angle brackets mark required arguments and square brackets mark optional arguments."
+number-range: "<red>Use a whole number from {min} to {max}."
+config-broken: "<red>config.yml has a YAML error at {where}; fix it first, nothing was written."
+switch-on: "<green>{switch} is on."
+switch-off: "<yellow>{switch} is off."
+player-unknown: "<red>No player called <white>{player}</white> has been on this server."
+members-full: "<red>An area can have at most {max} people."
+member-added: "<green><white>{player}</white> is now {role} in <white>{area}</white>."
+member-added-for: "<green><white>{player}</white> is now {role} in <white>{area}</white> {time}."
+members-added: "<green>{count} players are now {role} in <white>{area}</white>."
+member-removed: "<yellow><white>{player}</white> was removed from <white>{area}</white>."
+member-not: "<red><white>{player}</white> is not in <white>{area}</white>."
+member-list: "<gold>People of {area} ({count}):"
+member-list-empty: "<gray>Nobody was added to {area} yet."
+member-line: "<white>{player}</white> <gray>{role}, {id}"
+member-usage: "<red>Use protect member AREA add PLAYER [builder|manager], protect member AREA remove PLAYER or protect member AREA list"
+bad-role: "<red>The role is builder or manager."
+entry-denied: "<red>You may not enter <white>{area}</white>."
+exit-denied: "<red>You may not leave <white>{area}</white>."
+protected-move: "<red>Not allowed in this area."
+command-blocked: "<red>The command <white>{command}</white> does not work here."
+chat-denied: "<red>You cannot chat here."
+flag-set-for: "<green>{area}: {flag} is {state} for {subject}."
+bad-subject: "<red>Use -s members, -s non-members, -g GROUP or -p PLAYER."
+unknown-group: "<red>There is no group called <white>{group}</white>."
+group-exists: "<red>The group <white>{group}</white> exists already."
+group-created: "<green>Group <white>{group}</white> created. Players with the permission {node} are in it."
+group-deleted: "<yellow>Group <white>{group}</white> deleted."
+group-changed: "<green>Group <white>{group}</white> changed."
+group-attached: "<green>{area} now uses the group <white>{group}</white>."
+group-detached: "<yellow>{area} no longer uses the group <white>{group}</white>."
+group-info: "<gold>{group}</gold> <gray>priority {priority}, permission {node}, menu right {manage}, players: {players}; rights: {rights}"
+group-usage: "<red>Use protect group NAME create|delete|priority|permission|add|remove|right|preset|manage|attach|detach|info (AREA:NAME for an area's own group)"
+bad-group-preset: "<red>The group presets are builder, visitor and manager."
+bad-node: "<red>A permission node uses letters, digits, dots, - and _."
+unknown-rule: "<red>Unknown value flag: {rule}"
+rule-long: "<red>{rule}: at most {allowed} characters."
+rule-range: "<red>{rule}: use {allowed}."
+rule-set: "<green>{area}: {rule} is {value}."
+rule-cleared: "<green>{area}: {rule} is not set."
+unknown-list: "<red>Unknown list: {list}"
+list-bad-item: "<red>{item} cannot go into the list {list}."
+list-full: "<red>A list holds at most {max} entries."
+list-changed: "<green>{area}: {list} is now {items}."
+list-mode-set: "<green>{area}: {list} is a {mode} list."
+list-mode-usage: "<red>Use mode allow or mode deny (only block-place and block-break have a mode)."
+list-usage: "<red>Use protect lists AREA LIST add|remove ITEM, mode allow|deny or clear."
+deleted: "<yellow>Area <white>{area}</white> deleted."
+delete-confirm: "<yellow>To delete <white>{area}</white> type: /protect delete {area} confirm"
+delete:
+  title: "Delete area"
+  question: "Delete the area {area}? Its rules stop at once."
+list-empty: "<gray>No protected areas yet. <white>/protect spawn</white> protects the spawn."
+list-header: "<gold>Protected areas ({count}), first one wins where they overlap:"
+list-line: "<white>{area}</white> <gray>{shape} r{radius} at {x} {z} in {world}, kind {kind}, priority {priority}"
+info: "<gold>{area}</gold> <gray>{shape}, radius {radius}, centre {x} {z} in {world}, height {height}, kind {kind}, priority {priority}"
+info-flags: "<red>Denied: <gray>{denied}<newline><green>Allowed: <gray>{allowed}"
+info-more: "<gray>Left to other plugins inside: {yield} · difficulty: {difficulty} · Core region: {id}"
+info-none: "<gray>You are not in a protected area."
+height-none: "no limit"
+radius-set: "<green>{area}: radius {radius}."
+radius-range: "<red>The radius must be 0 to {max}."
+height-set: "<green>{area}: protected from y {min} to y {max}."
+height-off: "<green>{area}: no height limit."
+height-usage: "<red>Use /protect height AREA MIN MAX or /protect height AREA off"
+center-set: "<green>{area}: centre moved to {x} {z}."
+bad-shape: "<red>Shape is circle or square."
+shape-set: "<green>{area}: shape {shape}."
+unknown-flag: "<red>Unknown flag: {flag}"
+bad-state: "<red>Use deny, allow or inherit."
+flag-set: "<green>{area}: {flag} is {state}."
+unknown-preset: "<red>Presets: {presets}"
+preset-set: "<green>{area}: the {preset} rules are set."
+bad-kind: "<red>Kind is spawn or safe."
+kind-set: "<green>{area}: kind {kind}, priority {priority}."
+priority-set: "<green>{area}: priority {priority}."
+difficulty-set: "<green>{area}: difficulty {value}."
+difficulty-off: "<green>{area}: no difficulty set."
+difficulty-long: "<red>At most 48 characters."
+tp-done: "<gray>Teleported to the centre of {area}."
+no-world: "<red>The world {world} is not loaded."
+show-started: "<gray>Showing the border of {area} for {seconds} seconds."
+show-world: "<red>{area} is in the world {world}."
+reloaded: "<green>Reloaded: {count} areas."
+reload-problems: "<red>areas.yml has {count} problems, first: {first}. Nothing will be written until it is fixed."
+fixflight-done: "<green>Flight taken away from {count} players: {players}. Players who were in the air fall down."
+fixflight-recorded: "<yellow>{count} players stand in an area that grants them flight: {players}. They keep flying there; it is now counted as the area's and ends when they leave."
+fixflight-none: "<gray>Nothing to fix: everyone who can fly is in creative or spectator mode or got it from Vystorm Protect."
+fixflight-offline: "<red>{player} is not online."
+save-refused: "<red>Not saved: {reason}"
+save-failed: "<red>Saving failed; see the server log."
+not-a-number: "<red>That is not a whole number."
+hint:
+  title: "Nothing is protected yet"
+  text: "<gold>Vystorm Protect:</gold> <gray>nothing is protected yet."
+  spawn: "[Protect spawn, radius {radius}]"
+  spawn-hover: "Creates the area spawn around the world spawn: no building, no PvP, no monsters, no explosions"
+  choose: "[Choose radius]"
+  choose-hover: "Type the radius first"
+  later: "[Not now]"
+  later-hover: "Hide this until the next server start"
+  open: "[Open /protect]"
+  open-hover: "Opens the menu where every area is made and managed"
+prompt:
+  spawn-title: "Protect the spawn"
+  radius: "Radius in blocks"
+  group: "Name of the group (a-z, 0-9, _ and -)"
+  new-name: "Name of the new area (a-z, 0-9, _ and -) (r={radius})"
+  player: "Player name or UUID"
+admin:
+  title: "Protected areas"
+  list: "List areas"
+  info: "Show an area"
+  spawn: "Protect the spawn"
+  bypass: "Bypass on or off"
+  reload: "Reload areas.yml"
+menu:
+  public:
+    row: "Public region"
+    deny-only: "Deny list: the listed entries are refused outside the areas."
+    badge-off: "off"
+    badge-ready: "off, {count} set"
+    badge-on: "on, {count} set"
+    title: "Public region: {world}"
+    title-short: "Public region"
+    line: "Applies outside all areas of this world; areas on top win. Nothing acts while it is off."
+    world: "World"
+    switch: "Switch"
+    state-off: "Off: nothing set, the world outside the areas is vanilla."
+    state-ready: "Off: {count} settings prepared, none acts yet."
+    state-on: "On: {count} settings act outside all areas of {world}."
+    switch-on: "Switch on"
+    on-desc: "The settings below start to act outside all areas of this world."
+    switch-off: "Switch off"
+    off-desc: "Vanilla outside the areas again; the settings stay for later."
+    confirm-title: "Switch on the public region?"
+    confirm: "Outside all areas of {world} players will be blocked from: {flags}. Admins lift it with /protect bypass. Switch on?"
+    blocks: "Blocks for players: {flags}"
+    changed: "The settings changed meanwhile; look again and switch on once more."
+    copy: "Copy to all"
+    copy-desc: "Copies flags, groups and lists to every other world whose public region is off; worlds that are on are left alone."
+    copy-question: "Copy the settings of {world} to all other worlds whose public region is off? Worlds that are on stay as they are."
+    reset: "Reset"
+    reset-question: "Reset the public region of {world}? It is switched off and every setting is removed."
+    about: "How it works"
+    lists: "Lists"
+    groups: "Groups"
+    subject-desc: "Everyone, or one group (the players who hold its permission)."
+    unset: "not set"
+    hidden: "Not offered here"
+    hidden-desc: "These flags need a border and are not offered for the public region: {flags}."
+    groups-desc: "Groups work by permission: players who hold the node get the group's flags here. No people, no managers."
+    group: "Group {group}"
+    group-permission-desc: "Players who hold this node are in the group (by default vystormprotect.public.NAME)."
+    group-flags: "Its flags"
+    chest-group: "Permission: {node}, {count} flags set"
+    click-group: "Click: its flags. Right click: permission. Shift right click: delete."
+    falls-through: "Falls through to the public region of {world}: {flags}"
+  radius-cap: "Largest radius for you: {max} ({source})"
+  overlaps: "Overlaps"
+  overlaps-none: "This area overlaps no other area."
+  overlap-wins: "{area}: this area wins there ({reason})"
+  overlap-loses: "{area} wins there ({reason})"
+  overlaps-rule: "Where areas overlap, the higher priority wins, then the older area. Size does not count."
+  overlaps-admin: "Where areas overlap, the higher priority wins, then the older area. Change the priority above to change that."
+  title: "Protected areas"
+  entry: "Spawn and area protection"
+  subtitle: "{count} areas"
+  areas: "Areas"
+  none: "No areas yet."
+  area-line: "{shape}, radius {radius}, at {x} {z} in {world}, kind {kind}"
+  area-title: "Area {area}"
+  area-short: "{shape} r{radius}, {world}, {kind}"
+  here: "you are here"
+  tools: "New"
+  new: "New area here"
+  new-desc: "Around your spot, radius {radius}, safe zone rules; you choose the name"
+  spawn: "Protect the spawn"
+  pick: "Choose an area on the left."
+  pick-new: "Choose an area on the left, or make one with New area here."
+  plugin: "Plugin"
+  tab:
+    settings: "Settings"
+    flags: "Flags"
+    people: "People ({count})"
+    more: "More"
+    rules: "Values and lists"
+  rename: "Name"
+  people: "People ({count})"
+  people-none: "Nobody was added yet. Builders may build here, managers may also change this area."
+  remove: "Remove {player}"
+  remove-title: "Remove a person"
+  remove-question: "Remove {player} from {area}?"
+  add: "Add a player"
+  add-builder: "Click: add as builder"
+  add-name: "Type a name"
+  add-name-desc: "Also players who are offline, if they have been on this server"
+  add-pick: "Add player"
+  add-pick-desc: "Choose from players online, nearby or seen recently, or search a name (also players who are offline, if they have been on this server)"
+  add-pick-title: "Add people"
+  add-pick-sub: "They become builders of this area"
+  add-pick-confirm: "Add"
+  click-member: "Left click: builder or manager; right click: remove"
+  name-here: "{area} (you are here)"
+  add-quick: "Add a player to this area"
+  add-quick-label: "+"
+  flags-for: "Flags for"
+  subject: "For whom"
+  subject-desc: "Everyone, members of the area, everybody else, one group or one player"
+  filter: "Find a flag"
+  filter-hint: "part of the name"
+  global-note: "A global group has the same rights in every area that uses it."
+  plugins-section: "Plugin: {plugin}"
+  plugins-locked: "You may not change the flags of other plugins here."
+  plugins-tile: "Other plugins"
+  plugins-tile-none: "Flags of Protect"
+  click-cycle-plugin: "Click: next plugin, right click: back"
+  values: "Values"
+  not-set: "not set"
+  list-mode: "Kind of list"
+  list-allow: "allowed even where building is denied"
+  list-deny: "refused even where building is allowed"
+  list-remove: "Remove {item}"
+  list-add: "Add an entry"
+  list-remove-prompt: "Entry to remove"
+  list-add-hint:
+    material: "a block or item, e.g. stone"
+    effect: "an effect, e.g. speed or speed:2"
+    command: "a command without the slash, e.g. home"
+    entity: "a mob type, e.g. zombie"
+    reason: "a spawn reason, e.g. natural"
+  groups-area: "Groups"
+  groups-global: "Groups for all areas"
+  groups-global-desc: "Areas use them in their People part. Everyone with the permission of a group is in it."
+  group: "Group {group} ({count} players)"
+  group-builtin: "{group} ({count} players)"
+  group-one: "Group {group} (1 player)"
+  group-builtin-one: "{group} (1 player)"
+  group-custom: "custom"
+  group-new: "New group"
+  group-new-desc: "A group with its own players, permission and rights"
+  group-priority: "Priority"
+  group-priority-desc: "Where a player is in several groups the higher priority decides; at the same priority deny wins"
+  group-permission: "Permission"
+  group-permission-none: "none: only the players added here"
+  group-permission-desc: "Everyone who holds this permission is in the group (ranks of a permission plugin)"
+  group-preset: "Set the rights to"
+  group-add: "Add a player"
+  group-delete: "Delete the group"
+  group-delete-question: "Delete the group {group}? Its players lose its rights."
+  attach: "Use the group {group}"
+  attach-desc: "The global group's rights apply in this area"
+  global-priority: "{group}: priority"
+  global-permission: "{group}: permission"
+  global-preset: "{group}: set the rights to"
+  global-add: "{group}: add a player ({count})"
+  global-remove: "{group}: remove {player}"
+  global-delete: "Delete the group {group}"
+  chest-group: "{count} players, permission {node}, priority {priority}"
+  chest-global: "Global: {count} players, permission {node}, priority {priority}"
+  chest-group-one: "1 player, permission {node}, priority {priority}"
+  chest-global-one: "Global: 1 player, permission {node}, priority {priority}"
+  click-group: "Left: its flags; right: add a player; shift right: delete"
+  click-group-fixed: "Left: its flags; right: add a player"
+  click-cycle-subject: "Left click: next; right click: back"
+  click-rule: "Left click: type the value; right click: clear"
+  click-list: "Left click: add; right click: remove"
+  click-list-moded: "Left click: add; right click: remove; shift click: allow or deny list"
+  new-name-hint: "a-z, 0-9, _ and -"
+  bypass: "Bypass for me"
+  bypass-desc: "Build and use everything in protected areas"
+  not-saved: "Not saved, see the chat."
+  close: "Close"
+  is-on: "On"
+  is-off: "Off"
+  size: "Shape and size"
+  shape: "Shape"
+  radius: "Radius"
+  radius-exact: "Exact radius"
+  centre: "Set the centre to my spot"
+  centre-now: "Now {x} {z} in {world}"
+  height: "Height limit"
+  height-desc: "Protect only between two heights"
+  min-y: "Lowest y"
+  max-y: "Highest y"
+  others: "For other plugins"
+  kind: "Region kind"
+  kind-desc: "Other Vystorm plugins treat spawn and safe areas as protected"
+  priority: "Priority"
+  priority-desc: "Where areas overlap the higher priority wins, then the smaller area"
+  yield: "Estates plots decide inside"
+  yield-desc: "Inside a plot of Vystorm Estates the plot rules apply to players"
+  difficulty: "Difficulty profile"
+  difficulty-hint: "For Vystorm Difficulty, e.g. peaceful-zone"
+  actions: "Actions"
+  preset: "Preset"
+  preset-apply: "Apply preset {preset}"
+  preset-confirm-title: "Apply preset"
+  preset-confirm: "Replace every flag of {area} with the {preset} preset?"
+  tp: "Teleport to the centre"
+  show: "Show the border (particles)"
+  delete: "Delete area"
+  click-open: "Click: open"
+  click-switch: "Click: switch"
+  click-step: "Left click +8, right click -8"
+  click-type: "Click: type the value"
+  click-cycle: "Left click: deny, allow, inherit; right click: back"
+  follows: "Not set: follows {parent}."
+  desc-follows: "{desc}. {follows}"
+  place-now: "{rule}: {place}"
+  place-here: "{rule}: set to my position"
+  place-clear: "{rule}: clear"
+  click-place: "Left click: set to your position; right click: clear"
+  access: "Access of {player}"
+  access-left: "ends in {time}"
+  access-desc: "How long the person stays in the area; ended access is no longer counted"
+  click-access: "Shift and left click: until removed, 1 hour, 1 day, 7 days"
+role:
+  builder: "builder"
+  manager: "manager"
+role-desc:
+  builder: "Default builder rights include building, interaction and area flight. World rules still apply."
+  manager: "Builder, and may change this area and its people"
+shape:
+  circle: "circle"
+  square: "square"
+kind:
+  spawn: "spawn (priority 1000)"
+  safe: "safe (priority 950)"
+preset:
+  safe-growth: "Safe zone with natural growth"
+  spawn: "spawn"
+  safe: "safe zone"
+  market: "market"
+  arena: "arena"
+state:
+  deny: "DENY"
+  allow: "ALLOW"
+  inherit: "INHERIT"
+group:
+  building: "Building"
+  interaction: "Interaction"
+  combat: "Combat"
+  mobs: "Mobs"
+  environment: "Environment"
+  movement: "Movement"
+  messages: "Messages"
+  player: "Player"
+  items: "Items"
+  creatures: "Animals and villagers"
+  world: "World and nature"
+flag:
+  build: "Build and break"
+  crop-trample: "Trample crops"
+  vehicles-break: "Break boats and minecarts"
+  interact-containers: "Open containers"
+  interact-doors: "Use doors and gates"
+  interact-buttons: "Use buttons and pressure plates"
+  interact-redstone: "Use levers and redstone"
+  use-items: "Use fire, bone meal, eggs, stands, crystals"
+  frames-stands: "Item frames and armour stands"
+  item-drop: "Drop items"
+  item-pickup: "Pick up items"
+  pvp: "PvP"
+  damage: "Damage to players"
+  animals-hurt: "Hurt animals"
+  hunger: "Hunger"
+  monster-spawn: "Monsters spawn"
+  entity-grief: "Mobs change blocks"
+  explosions-blocks: "Explosions break blocks"
+  fire: "Fire spreads and burns"
+  fluid-inflow: "Water and lava flow in"
+  pistons-cross: "Pistons push across the border"
+  dispense-in: "Dispensers shoot in"
+  hopper-out: "Hoppers take items out"
+  portals-create: "Portals form"
+  leaf-decay: "Leaves decay"
+  winter: "Winter snow (Vystorm Winter)"
+  elytra: "Fly with elytra"
+  pearls: "Ender pearls"
+  entry-messages: "Entry and exit message"
+  entry: "Enter the area"
+  exit: "Leave the area"
+  entry-vehicle: "Enter in a vehicle"
+  exit-vehicle: "Leave in a vehicle"
+  entry-teleport: "Teleport in"
+  exit-teleport: "Teleport out"
+  chorus-fruit: "Chorus fruit teleports"
+  flight: "Flying"
+  riptide: "Riptide trident"
+  vehicle-place: "Place boats and minecarts"
+  mount: "Get on vehicles and animals"
+  fall-damage: "Fall damage"
+  invincible: "Invincible"
+  keep-inventory: "Keep the inventory on death"
+  keep-xp: "Keep the levels on death"
+  chat-send: "Send chat"
+  chat-receive: "Read chat"
+  bucket-fill: "Fill buckets"
+  bucket-empty: "Empty buckets"
+  workstations: "Work blocks"
+  anvil: "Anvils"
+  enchanting-table: "Enchanting tables"
+  crafting-table: "Crafting tables"
+  brewing-stand: "Brewing stands"
+  furnaces: "Furnaces"
+  lectern-take: "Take books from lecterns"
+  respawn-anchor: "Respawn anchors"
+  ender-chest: "Ender chests"
+  bed: "Beds"
+  spawn-eggs: "Spawn eggs"
+  bone-meal: "Bone meal"
+  flint-and-steel: "Flint and steel"
+  fire-charge: "Fire charges"
+  frame-rotate: "Turn items in frames"
+  armor-stand-use: "Dress armour stands"
+  fireworks: "Fireworks"
+  throw-items: "Throw items"
+  fishing: "Fishing"
+  villager-trading: "Trade with villagers"
+  shearing: "Shearing"
+  milking: "Milking"
+  leash: "Leads"
+  name-tag: "Name tags"
+  hurt-villagers: "Hurt villagers"
+  hurt-monsters: "Hurt monsters"
+  hurt-golems: "Hurt golems"
+  phantom-spawn: "Phantoms spawn"
+  patrol-spawn: "Patrols spawn"
+  animal-spawn: "Animals spawn"
+  trader-spawn: "Wandering traders come"
+  raids: "Raids"
+  creeper-blocks: "Creepers break blocks"
+  enderman-pickup: "Endermen move blocks"
+  wither-blocks: "Withers break blocks"
+  ghast-blocks: "Ghast fireballs break blocks"
+  dragon-blocks: "The dragon breaks blocks"
+  ravager-blocks: "Ravagers break plants"
+  zombie-doors: "Zombies break doors"
+  silverfish-blocks: "Silverfish in blocks"
+  snow-golem-trail: "Snow golem trails"
+  mob-pickup: "Mobs pick up items"
+  villager-farming: "Villagers farm"
+  sheep-eat-grass: "Sheep eat grass"
+  tnt: "TNT"
+  lava-fire: "Lava lights fires"
+  lightning-fire: "Lightning lights fires"
+  lightning: "Lightning strikes"
+  portal-use: "Travel by portal"
+  falling-blocks-in: "Falling blocks come in"
+  growth-in: "Trees grow in"
+  sponges-in: "Sponges reach in"
+  dragon-egg: "Dragon egg jumps"
+  ice-form: "Ice forms"
+  ice-melt: "Ice melts"
+  snow-form: "Snow settles"
+  snow-melt: "Snow melts"
+  frost-walker: "Frost walker"
+  grass-spread: "Grass spreads"
+  mycelium-spread: "Mycelium spreads"
+  vine-spread: "Vines grow"
+  sculk-spread: "Sculk spreads"
+  mushroom-spread: "Mushrooms spread"
+  crop-growth: "Plants grow"
+  coral-death: "Coral dies"
+  block-fade: "Other blocks fade"
+flag-desc:
+  build: "Placing, breaking, buckets, signs, paintings and item frames"
+  crop-trample: "Players and mobs trampling farmland and eggs"
+  vehicles-break: "Players breaking boats and minecarts"
+  interact-containers: "Chests, barrels, furnaces, hoppers, pots, lecterns and more"
+  interact-doors: "Doors, trapdoors and fence gates"
+  interact-buttons: "Buttons and pressure plates"
+  interact-redstone: "Levers, repeaters, comparators, note blocks"
+  use-items: "Flint and steel, fire charges, bone meal, spawn eggs, armour stands, end crystals"
+  frames-stands: "Turning or taking items from frames, changing armour stands"
+  item-drop: "Players dropping items"
+  item-pickup: "Players picking up items"
+  pvp: "Players hurting players (healing potions still work)"
+  damage: "Fall, mob and other damage to players (not PvP)"
+  animals-hurt: "Players hurting animals and villagers"
+  hunger: "The hunger bar going down"
+  monster-spawn: "Hostile mobs spawning (not by command)"
+  entity-grief: "Endermen, withers, zombies on doors and other mobs changing blocks"
+  explosions-blocks: "Blocks inside are kept; outside an explosion still breaks blocks"
+  fire: "Fire spreading, burning blocks and lighting"
+  fluid-inflow: "Water and lava from outside flowing in"
+  pistons-cross: "Pistons outside moving blocks inside, or the other way"
+  dispense-in: "Dispensers outside facing in"
+  hopper-out: "Hoppers outside pulling items from inside"
+  portals-create: "Nether portals forming inside"
+  leaf-decay: "Leaves decaying"
+  winter: "Allow lets Vystorm Winter lay snow here"
+  elytra: "Starting to glide"
+  pearls: "Ender pearls landing in or thrown from here"
+  entry-messages: "Action bar text when entering and leaving"
+  entry: "Deny pushes players back over the border, also when they teleport"
+  exit: "Deny pushes players back inside, also when they teleport"
+  entry-vehicle: "Deny takes players out of the vehicle at the border"
+  exit-vehicle: "Deny takes players out of the vehicle at the border"
+  entry-teleport: "Deny refuses every teleport into the area"
+  exit-teleport: "Deny refuses every teleport out of the area"
+  chorus-fruit: "Deny refuses chorus fruit teleports from or into the area"
+  flight: "Allow lets players fly here (deny: off, as in vanilla)"
+  riptide: "Deny stops the riptide launch"
+  vehicle-place: "Placing boats and minecarts"
+  mount: "Getting on boats, minecarts, horses and other mounts"
+  fall-damage: "Deny: no fall damage here"
+  invincible: "Allow: players take no damage at all here (deny: off)"
+  keep-inventory: "Allow: players who die here keep their items (deny: off)"
+  keep-xp: "Allow: players who die here keep their levels (deny: off)"
+  chat-send: "Deny: players here cannot write in the chat"
+  chat-receive: "Deny: players here see no chat from others"
+  bucket-fill: "Scooping up water, lava or powder snow with a bucket"
+  bucket-empty: "Pouring water or lava out of a bucket"
+  workstations: "Anvils, enchanting and crafting tables, brewing stands, furnaces, grindstones, stonecutters, looms, cartography and smithing tables"
+  anvil: "Using anvils"
+  enchanting-table: "Using enchanting tables"
+  crafting-table: "Using crafting tables"
+  brewing-stand: "Using brewing stands"
+  furnaces: "Using furnaces, blast furnaces and smokers"
+  lectern-take: "Taking the book off a lectern; reading it counts as opening containers"
+  respawn-anchor: "Charging and using respawn anchors"
+  ender-chest: "Opening ender chests (allowed in the spawn preset)"
+  bed: "Sleeping and setting the spawn point in a bed (allowed)"
+  spawn-eggs: "Using spawn eggs"
+  bone-meal: "Using bone meal on blocks"
+  flint-and-steel: "Lighting fires with flint and steel"
+  fire-charge: "Using fire charges"
+  frame-rotate: "Turning the item in a filled item frame"
+  armor-stand-use: "Putting things on armour stands or taking them off"
+  fireworks: "Firing rockets, also to speed up with elytra (allowed)"
+  throw-items: "Throwing snowballs, eggs, potions, tridents, bottles o' enchanting and wind charges (allowed)"
+  fishing: "Casting a fishing rod and pulling mobs with it (allowed)"
+  villager-trading: "Opening the trades of villagers and wandering traders (allowed)"
+  shearing: "Shearing sheep, mooshrooms and other mobs"
+  milking: "Milking cows and goats with a bucket"
+  leash: "Putting mobs on a lead and taking them off"
+  name-tag: "Naming mobs with a name tag"
+  hurt-villagers: "Players hurting villagers and wandering traders"
+  hurt-monsters: "Players hurting hostile mobs (allowed)"
+  hurt-golems: "Players hurting iron, snow and copper golems"
+  phantom-spawn: "Phantoms appearing above players who did not sleep"
+  patrol-spawn: "Pillager patrols appearing"
+  animal-spawn: "Animals spawning on their own (allowed)"
+  trader-spawn: "The wandering trader and its llamas appearing"
+  raids: "Raids starting here"
+  creeper-blocks: "Creeper explosions breaking blocks; explosions-blocks also stops them"
+  enderman-pickup: "Endermen taking and placing blocks"
+  wither-blocks: "The wither and its skulls breaking blocks"
+  ghast-blocks: "Ghast fireballs breaking blocks"
+  dragon-blocks: "The ender dragon flying through blocks"
+  ravager-blocks: "Ravagers trampling leaves and crops"
+  zombie-doors: "Zombies and vindicators breaking doors"
+  silverfish-blocks: "Silverfish hiding in blocks and bursting out"
+  snow-golem-trail: "Snow golems leaving snow behind them"
+  mob-pickup: "Foxes, villagers, zombies, piglins and allays picking up items"
+  villager-farming: "Farmer villagers harvesting and planting"
+  sheep-eat-grass: "Sheep turning grass into dirt"
+  tnt: "TNT and TNT minecarts breaking blocks; TNT cannot be lit inside"
+  lava-fire: "Lava setting blocks next to it on fire"
+  lightning-fire: "Fire where lightning strikes"
+  lightning: "Lightning from storms and channeling tridents; commands still strike"
+  portal-use: "Going through nether and end portals here, also arriving here (allowed)"
+  falling-blocks-in: "Sand, gravel, anvils and the like landing inside after they started to fall outside"
+  growth-in: "Trees and huge mushrooms growing outside putting blocks inside"
+  sponges-in: "Sponges outside soaking up water inside"
+  dragon-egg: "The dragon egg jumping away when it is clicked"
+  ice-form: "Water freezing in the cold"
+  ice-melt: "Ice melting next to light"
+  snow-form: "Snow settling while it snows; Vystorm Winter has its own flag winter"
+  snow-melt: "Snow layers melting next to light"
+  frost-walker: "Frost walker boots freezing water"
+  grass-spread: "Grass growing onto dirt"
+  mycelium-spread: "Mycelium growing onto dirt"
+  vine-spread: "Vines, cave vines, weeping and twisting vines and glow lichen spreading"
+  sculk-spread: "Sculk catalysts spreading sculk"
+  mushroom-spread: "Small mushrooms spreading"
+  crop-growth: "Crops, stems, sugar cane, cactus, berries, kelp and bamboo growing"
+  coral-death: "Coral drying out and dying"
+  block-fade: "Farmland drying out, grass and mycelium turning to dirt under blocks"
+rule:
+  display-name: "Display name"
+  greeting: "Greeting"
+  farewell: "Farewell"
+  message-where: "Where greeting and farewell show"
+  game-mode: "Game mode inside"
+  heal-amount: "Heal: amount"
+  heal-every: "Heal: every so many seconds"
+  heal-min: "Heal: never below"
+  heal-max: "Heal: up to"
+  feed-amount: "Feed: amount"
+  feed-every: "Feed: every so many seconds"
+  feed-min: "Feed: never below"
+  feed-max: "Feed: up to"
+  time-lock: "Time of day for the players inside"
+  weather-lock: "Weather for the players inside"
+  walk-speed: "Walking speed"
+  respawn-location: "Respawn point"
+  entry-target: "Entry point"
+rule-desc:
+  display-name: "Name shown when players cross the border"
+  greeting: "Text shown when a player enters"
+  farewell: "Text shown when a player leaves"
+  message-where: "Chat, action bar or title"
+  game-mode: "Players get this game mode inside and their own back outside"
+  heal-amount: "Health points per step, negative hurts (2 = one heart)"
+  heal-every: "Seconds between two steps (1 to 3600)"
+  heal-min: "Hurting stops here (0 to 20)"
+  heal-max: "Healing stops here (1 to 20)"
+  feed-amount: "Food points per step, negative makes hungry"
+  feed-every: "Seconds between two steps (1 to 3600)"
+  feed-min: "Hunger stops here (0 to 20)"
+  feed-max: "Feeding stops here (1 to 20)"
+  time-lock: "0 to 24000 (6000 noon, 18000 midnight), only what the player sees"
+  weather-lock: "Only what the player sees"
+  walk-speed: "0 to 1, vanilla is 0.2"
+  respawn-location: "Players who die inside come back to life here, unless they have a bed or a respawn anchor"
+  entry-target: "Players who come in are taken to this place"
+choice:
+  chat: "chat"
+  actionbar: "action bar"
+  title: "title"
+  survival: "survival"
+  creative: "creative"
+  adventure: "adventure"
+  spectator: "spectator"
+  clear: "clear"
+  rain: "rain"
+list:
+  block-place: "Blocks to place"
+  block-break: "Blocks to break"
+  item-use: "Items that cannot be used"
+  effects: "Effects inside"
+  commands-blocked: "Blocked commands"
+  commands-allowed: "Only these commands"
+  spawn-types: "Mob types"
+  spawn-reasons: "Spawn reasons"
+list-desc:
+  block-place: "An allow list lets these be placed where building is denied; a deny list refuses them"
+  block-break: "An allow list lets these be broken where building is denied; a deny list refuses them"
+  item-use: "Right clicking with these items does nothing here"
+  effects: "Players get these effects while inside"
+  commands-blocked: "These commands do not work here"
+  commands-allowed: "When not empty, only these commands work here (and /protect)"
+  spawn-types: "A deny list: these mobs never spawn here. An allow list: these spawn even where the spawn flags deny"
+  spawn-reasons: "The same by reason, e.g. natural, breeding, spawner; commands, plugins and spawn eggs are never stopped"
+subject:
+  everyone: "everyone"
+  members: "members of the area"
+  non-members: "everybody else"
+  group: "group {group}"
+  global: "global group {group}"
+  player: "player {player}"
+group-preset:
+  build-only: "Build and interact"
+  builder: "builder (all player flags allowed)"
+  visitor: "visitor (doors and buttons)"
+  manager: "manager (builder and may change the area)"
+switches:
+  protection: "The whole plugin: areas deny what their flags say"
+  messages: "Entry and exit messages in the action bar"
+  border: "Border preview with particles"
+  first-run-hint: "Admin hint after joining while no area exists"
+  deny-message: "Action bar message when something is denied"
+switch-names:
+  protection: "Area protection"
+  messages: "Entry messages"
+  border: "Border preview"
+  first-run-hint: "First-run hint"
+  deny-message: "Deny message"
+placeholder:
+  area: "Name of the protected area the player is in"
+  area_id: "Core region id of that area"
+  pvp: "true or false: PvP where the player is"
+  count: "Number of protected areas"
+commands:
+  protect:
+    description: "Protected areas: spawn protection and more"
+    aliases: []
+    sub:
+      public:
+        name: public
+        aliases: []
+        description: "The public region of a world (outside all areas)"
+        args:
+          world: WORLD
+        sub:
+          "flag":
+            name: "flag"
+            aliases: []
+            description: "Set a flag of the public region"
+            args:
+              flag: FLAG
+              state: STATE
+              world: WORLD
+          "on":
+            name: "on"
+            aliases: []
+            description: "Switch the public region on"
+            args:
+              world: WORLD
+              confirm: confirm
+          "off":
+            name: "off"
+            aliases: []
+            description: "Switch the public region off"
+            args:
+              world: WORLD
+          "reset":
+            name: "reset"
+            aliases: []
+            description: "Switch it off and remove every setting"
+            args:
+              world: WORLD
+              confirm: confirm
+          "copy":
+            name: "copy"
+            aliases: []
+            description: "Copy the settings to all other worlds"
+            args:
+              world: WORLD
+              confirm: confirm
+          "lists":
+            name: "lists"
+            aliases: []
+            description: "Change a list of the public region"
+            args:
+              list: LIST
+              action: ACTION
+              first: VALUE
+              second: VALUE
+          "group":
+            name: "group"
+            aliases: []
+            description: "Groups of the public region (by permission)"
+            args:
+              group: GROUP
+              action: ACTION
+              first: VALUE
+              second: VALUE
+              third: VALUE
+      spawn:
+        name: spawn
+        aliases: []
+        description: "Protect the world spawn"
+        args:
+          radius: RADIUS
+      create:
+        name: create
+        aliases: []
+        description: "Create an area around you"
+        args:
+          name: NAME
+          radius: RADIUS
+      list:
+        name: list
+        aliases: []
+        description: "List the areas"
+      info:
+        name: info
+        aliases: []
+        description: "Show an area (or the one you are in)"
+        args:
+          area: AREA
+      radius:
+        name: radius
+        aliases: []
+        description: "Set the radius"
+        args:
+          area: AREA
+          radius: RADIUS
+      height:
+        name: height
+        aliases: []
+        description: "Set a height limit (or off)"
+        args:
+          area: AREA
+          min: MIN
+          max: MAX
+      center:
+        name: center
+        aliases: []
+        description: "Move the centre to your spot"
+        args:
+          area: AREA
+      shape:
+        name: shape
+        aliases: []
+        description: "Circle or square"
+        args:
+          area: AREA
+          shape: SHAPE
+      flag:
+        name: flag
+        aliases: []
+        description: "Set a flag to deny, allow or inherit"
+        args:
+          area: AREA
+          flag: FLAG
+          state: STATE
+          for: FOR
+          who: WHO
+      preset:
+        name: preset
+        aliases: []
+        description: "Set all flags from a preset"
+        args:
+          area: AREA
+          preset: PRESET
+      kind:
+        name: kind
+        aliases: []
+        description: "Region kind for other plugins: spawn or safe"
+        args:
+          area: AREA
+          kind: KIND
+      priority:
+        name: priority
+        aliases: []
+        description: "Priority where areas overlap"
+        args:
+          area: AREA
+          priority: PRIORITY
+      difficulty:
+        name: difficulty
+        aliases: []
+        description: "Difficulty profile for Vystorm Difficulty (or off)"
+        args:
+          area: AREA
+          value: VALUE
+      tp:
+        name: tp
+        aliases: []
+        description: "Teleport to the centre"
+        args:
+          area: AREA
+      delete:
+        name: delete
+        aliases: []
+        description: "Delete an area"
+        args:
+          area: AREA
+          confirm: confirm
+      show:
+        name: show
+        aliases: []
+        description: "Show the border with particles"
+        args:
+          area: AREA
+      rename:
+        name: rename
+        aliases: []
+        description: "Give an area another name"
+        args:
+          area: AREA
+          new: NEW
+      member:
+        name: member
+        aliases: []
+        description: "Add, remove or list the people of an area"
+        args:
+          area: AREA
+          action: ACTION
+          player: PLAYER
+          role: ROLE
+          time: "TIME"
+      group:
+        name: group
+        aliases: []
+        description: "Groups: create, players, permission, rights, attach to areas"
+        args:
+          group: GROUP
+          action: ACTION
+          first: VALUE
+          second: VALUE
+      value:
+        name: value
+        aliases: []
+        description: "Set a value flag of an area (greeting, heal, game mode ...)"
+        args:
+          area: AREA
+          rule: RULE
+          value: VALUE
+      lists:
+        name: lists
+        aliases: []
+        description: "Change a list flag of an area (blocks, items, effects, commands)"
+        args:
+          area: AREA
+          list: LIST
+          action: ACTION
+          item: ITEM
+      bypass:
+        name: bypass
+        aliases: []
+        description: "Build in protected areas (on or off)"
+      reload:
+        name: reload
+        aliases: []
+        description: "Reload config.yml and areas.yml"
+      fixflight:
+        name: fixflight
+        aliases: []
+        description: "Take away flight that no area grants (left over from older versions)"
+        args:
+          player: PLAYER
+          confirm: confirm
+access:
+  forever: "until removed"
+  hour: "for 1 hour"
+  day: "for 1 day"
+  week: "for 7 days"
+duration:
+  days: "{n} days"
+  hours: "{n} hours"
+  minutes: "{n} minutes"
+rights:
+  flag: "You may not change the flag {flag} here."
+  flag-child: "{flag} cannot be changed here: {child} follows it, and you may not change {child}."
+  value: "You may not change the value {rule} here."
+  list: "You may not change the list {list} here."
+  edit: "You may not change {what} here."
+  radius-cap: "Managers may make an area at most {max} blocks in radius."
+  node: "Permission: {node}"
+  refused: "<red>{reason}"
+  refused-node: "<gray>Permission: <white>{node}"
+  what:
+    public: "the public region"
+    shape: "the shape"
+    radius: "the radius"
+    radius-over-cap: "the radius beyond the manager limit"
+    height: "the height range"
+    centre: "the centre"
+    world: "the world"
+    yield: "the plot setting"
+    difficulty: "the difficulty hint"
+    people: "the people"
+    groups: "the groups"
+overlap-info: "<gray>Overlaps <white>{area}</white>: <white>{winner}</white> wins there ({reason})."
+overlap-older: "<yellow>{area} now overlaps {other}: where they meet, {other} wins ({reason})."
+overlap:
+  older: "older"
+  priority: "priority {priority}"
+limits-help: "<gray>Limits by permission: vystormprotect.limit.radius.N (largest radius a manager may give an area; no node: limits.manager-max-radius, ops no limit), vystormprotect.limit.areas.N (how many areas a player may manage; no node: no limit). Use .unlimited for no limit."
+limit:
+  from-node: "permission {node}"
+  from-config: "config limits.manager-max-radius"
+  from-free: "no limit for you"
+  areas-full: "<red>{player} may manage at most {max} areas ({node}); nothing was changed."
+public:
+  falls-through: "<gray>Falls through to the public region of {world}: <white>{flags}"
+  info-off: "<gray>Public region of {world}: off, nothing set (vanilla outside the areas)."
+  info-off-set: "<gray>Public region of {world}: off, {count} settings prepared; nothing acts until it is switched on."
+  info-on-empty: "<gray>Public region of {world}: on, but nothing is set (vanilla outside the areas)."
+  info-on: "<yellow>Public region of {world}: on, outside all areas: <white>{flags}"
+  info-set: "<gray>Flags for everyone: <white>{flags}"
+  info-group: "<gray>Group <white>{group}</white> (permission {node}): {rights}"
+  info-list: "<gray>List {list} ({mode}): {items}"
+  info-hidden: "<gray>Need a border, not offered here: {flags}"
+  hidden-flag: "<red>{flag} needs a border; the public region does not offer it."
+  hidden-list: "<red>The list {list} is not offered for the public region."
+  flag-set: "<green>Public region of {world}: {flag} is {state}."
+  still-off: "<yellow>The public region of {world} is off: nothing acts until /protect public on {world}."
+  already-on: "<gray>The public region of {world} is already on."
+  already-off: "<gray>The public region of {world} is already off."
+  confirm-on: "<yellow>Switching on blocks for players everywhere outside the areas of {world}: <white>{flags}</white>. To go on type: /protect public on {world} confirm"
+  switch-on: "<green>Public region of {world} is on ({count} settings)."
+  switch-off: "<yellow>Public region of {world} is off: vanilla outside the areas."
+  reset: "<yellow>Public region of {world} reset: off and nothing set."
+  copied: "<green>The settings of {world} were copied to {count} other worlds; each kept its own switch."
+  usage: "<red>Use protect public [WORLD], flag FLAG allow|deny|unset [WORLD], off [WORLD], on|reset|copy [WORLD] [confirm], lists LIST add|remove|mode|clear ... [WORLD], group NAME create|delete|permission|priority|right ... [WORLD]"
+  group-changed: "<green>Public region of {world}: group {group} changed."
+  label: "public region of {world}"
+  copy-skipped: "<yellow>Left alone because their public region is on: {worlds}. Switch them off first to copy into them."
+  deny-lists-only: "<red>The public region keeps deny lists only."
+
+qol:
+  flight: "Flight repair"
+  all-online: "All online players"
+  flight-preview: "Remove flight from {taken}. Record area flight for {recorded}. Players who may fall: {risk}."
+  flight-confirm: "To repair all online players, run /protect fixflight all-online confirm."
+  public-confirm: "Affected worlds: {worlds}. To apply, run {command}."
+  disable: "Disable protection across every area and public region on this server?"
+  requires-protection: "Saved setting. Enable Protection for it to take effect."
+  hub: "Hub (/vmenu)"
+  previous: "Previous page"
+  next: "Next page"
+  search: "Search {list}"
+  back: "Back"
+  members: "Members"
+  list-moded: "Click to open entries. Shift-click to switch list mode."
+
+access-expired: "Expired"
+access-summary: "Temporary access: {grants}"
+grant-ended: "{area}: your access through {group} expired."
+chat-muted: "Incoming chat is muted here."
+chat-resumed: "You can see incoming chat again."
+target-unavailable: "Could not teleport you in {area}."
+vanilla-spawn: "Vanilla also protects {radius} blocks around spawn. To let Protect control building here, set spawn-protection=0 in server.properties and restart the server."
+rule-denial: "{area} blocks this action: {action}."
+border-position: "Nearest edge: X {x}, Y {y}, Z {z} ({distance} blocks). Height: {height}."
+legacy-flags: "Core {version}: other-plugin flags require Core 0.74.0."
+list-edit: "{area} / {list}: {change} {item} ({count} entries)."
+
+bypass-reminder-setting: "Bypass reminder interval"
+bypass-reminder-description: "Seconds between reminders (0 disables them)."
+flight-log-setting: "Log unexplained flight"
+flight-log-description: "Log players who can fly without an area grant on join."
+flight-edge: "Area flight ends near this border."
+choose-building: "Add +build after the name to allow only authorized builders. With the name alone, local building rules apply."
+location-example: "here, or world x y z"
+location-invalid: "This location cannot be saved."
+
+limit-verified: "Offline limit last verified: {time}"
+
+group-grant-input: "Player and optional duration, e.g. Alex 2d or Alex forever"
+batch-grant-input: "Role and duration for all selected players, e.g. builder 2d or manager forever"
+
+reload-accepted: "Loaded {file}."
+reload-rejected: "Rejected {file}."
+frozen-landscape: "Disabled world changes: {flags}."
+rename-permissions: "Renaming changes these permission nodes: {nodes}."
+
+restore-priority: "Use kind default ({priority})"
+priority-right: "Right-click to restore {priority}."

@@ -1,0 +1,740 @@
+name: VystormProtect
+version: '${version}'
+main: at.esoren.vystormprotect.ProtectBootstrap
+api-version: '1.20.6'
+author: Esoren
+depend: [vystorm_core]
+website: https://vystorm.net
+description: "Protect the spawn and other areas by radius: building, PvP, mobs, explosions, fire and more, set per area."
+permissions:
+  vystormprotect.admin:
+    description: The whole menu (/protect), every area, the global groups and the plugin switches.
+    default: op
+  vystormprotect.bypass:
+    description: Build and use everything in protected areas while /protect bypass is on.
+    default: op
+  vystormprotect.manage.<area>:
+    description: "Manage one area in the menu like its managers (settings, flags, people); registered per area with default false."
+    default: false
+  vystormprotect.bypass.<flag>:
+    description: "The flag never applies to this player (for example vystormprotect.bypass.entry); registered per flag with default false."
+    default: false
+  vystormprotect.group.<name>:
+    description: "Puts the player into the global group of that name (default node of a new global group; an area's own group gets vystormprotect.group.<area>.<name>); registered per group with default false."
+    default: false
+  vystormprotect.limit.radius.<n>:
+    description: "Largest radius (a number) the player may give an area he manages; the highest granted number wins (no node: limits.manager-max-radius, ops no limit); never above limits.max-radius."
+    default: false
+  vystormprotect.limit.radius.unlimited:
+    description: "No radius limit for areas the player manages (up to limits.max-radius)."
+    default: false
+  vystormprotect.limit.areas.<n>:
+    description: "How many areas (a number) the player may be a manager of through the plugin; the highest granted number wins (no node: no limit). Existing assignments stay."
+    default: false
+  vystormprotect.limit.areas.unlimited:
+    description: "No limit on how many areas the player may manage."
+    default: false
+  # ---- rights per flag, value, list and area edit (0.6.0): generated from SetRights by RightsDocsTest, do not edit by hand ----
+  vystormprotect.flag.set.build:
+    description: "Change the flag build in areas the player manages"
+    default: true
+  vystormprotect.flag.set.crop-trample:
+    description: "Change the flag crop-trample in areas the player manages"
+    default: true
+  vystormprotect.flag.set.vehicles-break:
+    description: "Change the flag vehicles-break in areas the player manages"
+    default: true
+  vystormprotect.flag.set.interact-containers:
+    description: "Change the flag interact-containers in areas the player manages"
+    default: true
+  vystormprotect.flag.set.interact-doors:
+    description: "Change the flag interact-doors in areas the player manages"
+    default: true
+  vystormprotect.flag.set.interact-buttons:
+    description: "Change the flag interact-buttons in areas the player manages"
+    default: true
+  vystormprotect.flag.set.interact-redstone:
+    description: "Change the flag interact-redstone in areas the player manages"
+    default: true
+  vystormprotect.flag.set.use-items:
+    description: "Change the flag use-items in areas the player manages"
+    default: true
+  vystormprotect.flag.set.frames-stands:
+    description: "Change the flag frames-stands in areas the player manages"
+    default: true
+  vystormprotect.flag.set.item-drop:
+    description: "Change the flag item-drop in areas the player manages"
+    default: true
+  vystormprotect.flag.set.item-pickup:
+    description: "Change the flag item-pickup in areas the player manages"
+    default: true
+  vystormprotect.flag.set.pvp:
+    description: "Change the flag pvp in areas the player manages"
+    default: true
+  vystormprotect.flag.set.damage:
+    description: "Change the flag damage in areas the player manages"
+    default: true
+  vystormprotect.flag.set.animals-hurt:
+    description: "Change the flag animals-hurt in areas the player manages"
+    default: true
+  vystormprotect.flag.set.hunger:
+    description: "Change the flag hunger in areas the player manages"
+    default: true
+  vystormprotect.flag.set.monster-spawn:
+    description: "Change the flag monster-spawn in areas the player manages"
+    default: true
+  vystormprotect.flag.set.entity-grief:
+    description: "Change the flag entity-grief in areas the player manages"
+    default: true
+  vystormprotect.flag.set.explosions-blocks:
+    description: "Change the flag explosions-blocks in areas the player manages"
+    default: true
+  vystormprotect.flag.set.fire:
+    description: "Change the flag fire in areas the player manages"
+    default: true
+  vystormprotect.flag.set.fluid-inflow:
+    description: "Change the flag fluid-inflow in areas the player manages"
+    default: true
+  vystormprotect.flag.set.pistons-cross:
+    description: "Change the flag pistons-cross in areas the player manages"
+    default: true
+  vystormprotect.flag.set.dispense-in:
+    description: "Change the flag dispense-in in areas the player manages"
+    default: true
+  vystormprotect.flag.set.hopper-out:
+    description: "Change the flag hopper-out in areas the player manages"
+    default: true
+  vystormprotect.flag.set.portals-create:
+    description: "Change the flag portals-create in areas the player manages"
+    default: true
+  vystormprotect.flag.set.leaf-decay:
+    description: "Change the flag leaf-decay in areas the player manages"
+    default: true
+  vystormprotect.flag.set.winter:
+    description: "Change the flag winter in areas the player manages"
+    default: true
+  vystormprotect.flag.set.elytra:
+    description: "Change the flag elytra in areas the player manages"
+    default: true
+  vystormprotect.flag.set.pearls:
+    description: "Change the flag pearls in areas the player manages"
+    default: true
+  vystormprotect.flag.set.entry-messages:
+    description: "Change the flag entry-messages in areas the player manages"
+    default: true
+  vystormprotect.flag.set.entry:
+    description: "Change the flag entry in areas the player manages"
+    default: true
+  vystormprotect.flag.set.exit:
+    description: "Change the flag exit in areas the player manages"
+    default: true
+  vystormprotect.flag.set.entry-vehicle:
+    description: "Change the flag entry-vehicle in areas the player manages"
+    default: true
+  vystormprotect.flag.set.exit-vehicle:
+    description: "Change the flag exit-vehicle in areas the player manages"
+    default: true
+  vystormprotect.flag.set.entry-teleport:
+    description: "Change the flag entry-teleport in areas the player manages"
+    default: true
+  vystormprotect.flag.set.exit-teleport:
+    description: "Change the flag exit-teleport in areas the player manages"
+    default: true
+  vystormprotect.flag.set.chorus-fruit:
+    description: "Change the flag chorus-fruit in areas the player manages"
+    default: true
+  vystormprotect.flag.set.flight:
+    description: "Change the flag flight in areas the player manages (admin-grade: survival players can fly inside)"
+    default: op
+  vystormprotect.flag.set.riptide:
+    description: "Change the flag riptide in areas the player manages"
+    default: true
+  vystormprotect.flag.set.vehicle-place:
+    description: "Change the flag vehicle-place in areas the player manages"
+    default: true
+  vystormprotect.flag.set.mount:
+    description: "Change the flag mount in areas the player manages"
+    default: true
+  vystormprotect.flag.set.fall-damage:
+    description: "Change the flag fall-damage in areas the player manages"
+    default: true
+  vystormprotect.flag.set.invincible:
+    description: "Change the flag invincible in areas the player manages (admin-grade: nobody inside can be hurt, a god mode for everyone in the area)"
+    default: op
+  vystormprotect.flag.set.keep-inventory:
+    description: "Change the flag keep-inventory in areas the player manages (admin-grade: dying inside costs no items)"
+    default: op
+  vystormprotect.flag.set.keep-xp:
+    description: "Change the flag keep-xp in areas the player manages (admin-grade: dying inside costs no levels)"
+    default: op
+  vystormprotect.flag.set.chat-send:
+    description: "Change the flag chat-send in areas the player manages"
+    default: true
+  vystormprotect.flag.set.chat-receive:
+    description: "Change the flag chat-receive in areas the player manages"
+    default: true
+  vystormprotect.flag.set.bucket-fill:
+    description: "Change the flag bucket-fill in areas the player manages"
+    default: true
+  vystormprotect.flag.set.bucket-empty:
+    description: "Change the flag bucket-empty in areas the player manages"
+    default: true
+  vystormprotect.flag.set.workstations:
+    description: "Change the flag workstations in areas the player manages"
+    default: true
+  vystormprotect.flag.set.anvil:
+    description: "Change the flag anvil in areas the player manages"
+    default: true
+  vystormprotect.flag.set.enchanting-table:
+    description: "Change the flag enchanting-table in areas the player manages"
+    default: true
+  vystormprotect.flag.set.crafting-table:
+    description: "Change the flag crafting-table in areas the player manages"
+    default: true
+  vystormprotect.flag.set.brewing-stand:
+    description: "Change the flag brewing-stand in areas the player manages"
+    default: true
+  vystormprotect.flag.set.furnaces:
+    description: "Change the flag furnaces in areas the player manages"
+    default: true
+  vystormprotect.flag.set.lectern-take:
+    description: "Change the flag lectern-take in areas the player manages"
+    default: true
+  vystormprotect.flag.set.respawn-anchor:
+    description: "Change the flag respawn-anchor in areas the player manages"
+    default: true
+  vystormprotect.flag.set.ender-chest:
+    description: "Change the flag ender-chest in areas the player manages"
+    default: true
+  vystormprotect.flag.set.bed:
+    description: "Change the flag bed in areas the player manages"
+    default: true
+  vystormprotect.flag.set.spawn-eggs:
+    description: "Change the flag spawn-eggs in areas the player manages"
+    default: true
+  vystormprotect.flag.set.bone-meal:
+    description: "Change the flag bone-meal in areas the player manages"
+    default: true
+  vystormprotect.flag.set.flint-and-steel:
+    description: "Change the flag flint-and-steel in areas the player manages"
+    default: true
+  vystormprotect.flag.set.fire-charge:
+    description: "Change the flag fire-charge in areas the player manages"
+    default: true
+  vystormprotect.flag.set.frame-rotate:
+    description: "Change the flag frame-rotate in areas the player manages"
+    default: true
+  vystormprotect.flag.set.armor-stand-use:
+    description: "Change the flag armor-stand-use in areas the player manages"
+    default: true
+  vystormprotect.flag.set.fireworks:
+    description: "Change the flag fireworks in areas the player manages"
+    default: true
+  vystormprotect.flag.set.throw-items:
+    description: "Change the flag throw-items in areas the player manages"
+    default: true
+  vystormprotect.flag.set.fishing:
+    description: "Change the flag fishing in areas the player manages"
+    default: true
+  vystormprotect.flag.set.villager-trading:
+    description: "Change the flag villager-trading in areas the player manages"
+    default: true
+  vystormprotect.flag.set.shearing:
+    description: "Change the flag shearing in areas the player manages"
+    default: true
+  vystormprotect.flag.set.milking:
+    description: "Change the flag milking in areas the player manages"
+    default: true
+  vystormprotect.flag.set.leash:
+    description: "Change the flag leash in areas the player manages"
+    default: true
+  vystormprotect.flag.set.name-tag:
+    description: "Change the flag name-tag in areas the player manages"
+    default: true
+  vystormprotect.flag.set.hurt-villagers:
+    description: "Change the flag hurt-villagers in areas the player manages"
+    default: true
+  vystormprotect.flag.set.hurt-monsters:
+    description: "Change the flag hurt-monsters in areas the player manages"
+    default: true
+  vystormprotect.flag.set.hurt-golems:
+    description: "Change the flag hurt-golems in areas the player manages"
+    default: true
+  vystormprotect.flag.set.phantom-spawn:
+    description: "Change the flag phantom-spawn in areas the player manages"
+    default: true
+  vystormprotect.flag.set.patrol-spawn:
+    description: "Change the flag patrol-spawn in areas the player manages"
+    default: true
+  vystormprotect.flag.set.animal-spawn:
+    description: "Change the flag animal-spawn in areas the player manages"
+    default: true
+  vystormprotect.flag.set.trader-spawn:
+    description: "Change the flag trader-spawn in areas the player manages"
+    default: true
+  vystormprotect.flag.set.raids:
+    description: "Change the flag raids in areas the player manages"
+    default: true
+  vystormprotect.flag.set.creeper-blocks:
+    description: "Change the flag creeper-blocks in areas the player manages"
+    default: true
+  vystormprotect.flag.set.enderman-pickup:
+    description: "Change the flag enderman-pickup in areas the player manages"
+    default: true
+  vystormprotect.flag.set.wither-blocks:
+    description: "Change the flag wither-blocks in areas the player manages"
+    default: true
+  vystormprotect.flag.set.ghast-blocks:
+    description: "Change the flag ghast-blocks in areas the player manages"
+    default: true
+  vystormprotect.flag.set.dragon-blocks:
+    description: "Change the flag dragon-blocks in areas the player manages"
+    default: true
+  vystormprotect.flag.set.ravager-blocks:
+    description: "Change the flag ravager-blocks in areas the player manages"
+    default: true
+  vystormprotect.flag.set.zombie-doors:
+    description: "Change the flag zombie-doors in areas the player manages"
+    default: true
+  vystormprotect.flag.set.silverfish-blocks:
+    description: "Change the flag silverfish-blocks in areas the player manages"
+    default: true
+  vystormprotect.flag.set.snow-golem-trail:
+    description: "Change the flag snow-golem-trail in areas the player manages"
+    default: true
+  vystormprotect.flag.set.mob-pickup:
+    description: "Change the flag mob-pickup in areas the player manages"
+    default: true
+  vystormprotect.flag.set.villager-farming:
+    description: "Change the flag villager-farming in areas the player manages"
+    default: true
+  vystormprotect.flag.set.sheep-eat-grass:
+    description: "Change the flag sheep-eat-grass in areas the player manages"
+    default: true
+  vystormprotect.flag.set.tnt:
+    description: "Change the flag tnt in areas the player manages"
+    default: true
+  vystormprotect.flag.set.lava-fire:
+    description: "Change the flag lava-fire in areas the player manages"
+    default: true
+  vystormprotect.flag.set.lightning-fire:
+    description: "Change the flag lightning-fire in areas the player manages"
+    default: true
+  vystormprotect.flag.set.lightning:
+    description: "Change the flag lightning in areas the player manages"
+    default: true
+  vystormprotect.flag.set.portal-use:
+    description: "Change the flag portal-use in areas the player manages"
+    default: true
+  vystormprotect.flag.set.falling-blocks-in:
+    description: "Change the flag falling-blocks-in in areas the player manages"
+    default: true
+  vystormprotect.flag.set.growth-in:
+    description: "Change the flag growth-in in areas the player manages"
+    default: true
+  vystormprotect.flag.set.sponges-in:
+    description: "Change the flag sponges-in in areas the player manages"
+    default: true
+  vystormprotect.flag.set.dragon-egg:
+    description: "Change the flag dragon-egg in areas the player manages"
+    default: true
+  vystormprotect.flag.set.ice-form:
+    description: "Change the flag ice-form in areas the player manages"
+    default: true
+  vystormprotect.flag.set.ice-melt:
+    description: "Change the flag ice-melt in areas the player manages"
+    default: true
+  vystormprotect.flag.set.snow-form:
+    description: "Change the flag snow-form in areas the player manages"
+    default: true
+  vystormprotect.flag.set.snow-melt:
+    description: "Change the flag snow-melt in areas the player manages"
+    default: true
+  vystormprotect.flag.set.frost-walker:
+    description: "Change the flag frost-walker in areas the player manages"
+    default: true
+  vystormprotect.flag.set.grass-spread:
+    description: "Change the flag grass-spread in areas the player manages"
+    default: true
+  vystormprotect.flag.set.mycelium-spread:
+    description: "Change the flag mycelium-spread in areas the player manages"
+    default: true
+  vystormprotect.flag.set.vine-spread:
+    description: "Change the flag vine-spread in areas the player manages"
+    default: true
+  vystormprotect.flag.set.sculk-spread:
+    description: "Change the flag sculk-spread in areas the player manages"
+    default: true
+  vystormprotect.flag.set.mushroom-spread:
+    description: "Change the flag mushroom-spread in areas the player manages"
+    default: true
+  vystormprotect.flag.set.crop-growth:
+    description: "Change the flag crop-growth in areas the player manages"
+    default: true
+  vystormprotect.flag.set.coral-death:
+    description: "Change the flag coral-death in areas the player manages"
+    default: true
+  vystormprotect.flag.set.block-fade:
+    description: "Change the flag block-fade in areas the player manages"
+    default: true
+  vystormprotect.value.set.greeting:
+    description: "Change the value greeting in areas the player manages"
+    default: true
+  vystormprotect.value.set.farewell:
+    description: "Change the value farewell in areas the player manages"
+    default: true
+  vystormprotect.value.set.message-where:
+    description: "Change the value message-where in areas the player manages"
+    default: true
+  vystormprotect.value.set.game-mode:
+    description: "Change the value game-mode in areas the player manages (admin-grade: puts players inside into creative or spectator mode)"
+    default: op
+  vystormprotect.value.set.heal-amount:
+    description: "Change the value heal-amount in areas the player manages (admin-grade: free healing (or damage) every few seconds)"
+    default: op
+  vystormprotect.value.set.heal-every:
+    description: "Change the value heal-every in areas the player manages (admin-grade: free healing (or damage) every few seconds)"
+    default: op
+  vystormprotect.value.set.heal-min:
+    description: "Change the value heal-min in areas the player manages (admin-grade: free healing (or damage) every few seconds)"
+    default: op
+  vystormprotect.value.set.heal-max:
+    description: "Change the value heal-max in areas the player manages (admin-grade: free healing (or damage) every few seconds)"
+    default: op
+  vystormprotect.value.set.feed-amount:
+    description: "Change the value feed-amount in areas the player manages (admin-grade: free food (or hunger) every few seconds)"
+    default: op
+  vystormprotect.value.set.feed-every:
+    description: "Change the value feed-every in areas the player manages (admin-grade: free food (or hunger) every few seconds)"
+    default: op
+  vystormprotect.value.set.feed-min:
+    description: "Change the value feed-min in areas the player manages (admin-grade: free food (or hunger) every few seconds)"
+    default: op
+  vystormprotect.value.set.feed-max:
+    description: "Change the value feed-max in areas the player manages (admin-grade: free food (or hunger) every few seconds)"
+    default: op
+  vystormprotect.value.set.time-lock:
+    description: "Change the value time-lock in areas the player manages (admin-grade: sets the time of day every player inside sees)"
+    default: op
+  vystormprotect.value.set.weather-lock:
+    description: "Change the value weather-lock in areas the player manages (admin-grade: sets the weather every player inside sees)"
+    default: op
+  vystormprotect.value.set.walk-speed:
+    description: "Change the value walk-speed in areas the player manages (admin-grade: makes players inside faster or slower than the game allows)"
+    default: op
+  vystormprotect.value.set.respawn-location:
+    description: "Change the value respawn-location in areas the player manages (admin-grade: moves where players respawn, also into other worlds)"
+    default: op
+  vystormprotect.value.set.entry-target:
+    description: "Change the value entry-target in areas the player manages (admin-grade: teleports everyone who walks in, also into other worlds)"
+    default: op
+  vystormprotect.value.set.display-name:
+    description: "Change the value display-name in areas the player manages"
+    default: true
+  vystormprotect.list.set.block-place:
+    description: "Change the list block-place in areas the player manages"
+    default: true
+  vystormprotect.list.set.block-break:
+    description: "Change the list block-break in areas the player manages"
+    default: true
+  vystormprotect.list.set.item-use:
+    description: "Change the list item-use in areas the player manages"
+    default: true
+  vystormprotect.list.set.effects:
+    description: "Change the list effects in areas the player manages (admin-grade: free potion effects for everyone inside (speed, regeneration, resistance ...))"
+    default: op
+  vystormprotect.list.set.commands-blocked:
+    description: "Change the list commands-blocked in areas the player manages (admin-grade: takes commands away from players inside)"
+    default: op
+  vystormprotect.list.set.commands-allowed:
+    description: "Change the list commands-allowed in areas the player manages (admin-grade: leaves players inside only the listed commands)"
+    default: op
+  vystormprotect.list.set.spawn-types:
+    description: "Change the list spawn-types in areas the player manages"
+    default: true
+  vystormprotect.list.set.spawn-reasons:
+    description: "Change the list spawn-reasons in areas the player manages"
+    default: true
+  vystormprotect.area.edit.shape:
+    description: "Change the shape (circle or square) of areas the player manages"
+    default: true
+  vystormprotect.area.edit.radius:
+    description: "Change the radius of areas the player manages, up to limits.manager-max-radius"
+    default: true
+  vystormprotect.area.edit.radius-over-cap:
+    description: "Grow areas the player manages beyond limits.manager-max-radius (admin-grade: grows the area beyond limits.manager-max-radius (up to limits.max-radius))"
+    default: op
+  vystormprotect.area.edit.height:
+    description: "Change the height range of areas the player manages"
+    default: true
+  vystormprotect.area.edit.centre:
+    description: "Move the centre of areas the player manages to where he stands (admin-grade: moves the protection onto other players' land)"
+    default: op
+  vystormprotect.area.edit.world:
+    description: "Move areas the player manages into another world (with centre) (admin-grade: moves the area into another world (needs centre too))"
+    default: op
+  vystormprotect.area.edit.yield:
+    description: "Change whether areas the player manages leave plots to Estates"
+    default: true
+  vystormprotect.area.edit.difficulty:
+    description: "Change the difficulty hint of areas the player manages"
+    default: true
+  vystormprotect.area.edit.people:
+    description: "Add and remove people (builders, managers) of areas the player manages, and their access time"
+    default: true
+  vystormprotect.area.edit.groups:
+    description: "Create, change and delete the own groups of areas the player manages, and attach global groups"
+    default: true
+  vystormprotect.area.edit.public:
+    description: "Change the public region of a world (outside all areas): its switch, flags, groups and lists; each flag also needs its flag node (admin-grade: sets the rules of the whole world outside all areas (the public region) and switches them on or off)"
+    default: op
+  vystormprotect.flag.category.building:
+    description: "Every flag of the menu group building except the admin-grade ones"
+    default: false
+    children:
+      vystormprotect.flag.set.build: true
+      vystormprotect.flag.set.crop-trample: true
+      vystormprotect.flag.set.vehicles-break: true
+      vystormprotect.flag.set.bucket-fill: true
+      vystormprotect.flag.set.bucket-empty: true
+  vystormprotect.flag.category.interaction:
+    description: "Every flag of the menu group interaction except the admin-grade ones"
+    default: false
+    children:
+      vystormprotect.flag.set.interact-containers: true
+      vystormprotect.flag.set.interact-doors: true
+      vystormprotect.flag.set.interact-buttons: true
+      vystormprotect.flag.set.interact-redstone: true
+      vystormprotect.flag.set.use-items: true
+      vystormprotect.flag.set.frames-stands: true
+      vystormprotect.flag.set.item-drop: true
+      vystormprotect.flag.set.item-pickup: true
+      vystormprotect.flag.set.workstations: true
+      vystormprotect.flag.set.anvil: true
+      vystormprotect.flag.set.enchanting-table: true
+      vystormprotect.flag.set.crafting-table: true
+      vystormprotect.flag.set.brewing-stand: true
+      vystormprotect.flag.set.furnaces: true
+      vystormprotect.flag.set.lectern-take: true
+      vystormprotect.flag.set.respawn-anchor: true
+      vystormprotect.flag.set.ender-chest: true
+      vystormprotect.flag.set.bed: true
+      vystormprotect.flag.set.spawn-eggs: true
+      vystormprotect.flag.set.bone-meal: true
+      vystormprotect.flag.set.flint-and-steel: true
+      vystormprotect.flag.set.fire-charge: true
+      vystormprotect.flag.set.frame-rotate: true
+      vystormprotect.flag.set.armor-stand-use: true
+  vystormprotect.flag.category.items:
+    description: "Every flag of the menu group items except the admin-grade ones"
+    default: false
+    children:
+      vystormprotect.flag.set.fireworks: true
+      vystormprotect.flag.set.throw-items: true
+      vystormprotect.flag.set.fishing: true
+  vystormprotect.flag.category.creatures:
+    description: "Every flag of the menu group creatures except the admin-grade ones"
+    default: false
+    children:
+      vystormprotect.flag.set.villager-trading: true
+      vystormprotect.flag.set.shearing: true
+      vystormprotect.flag.set.milking: true
+      vystormprotect.flag.set.leash: true
+      vystormprotect.flag.set.name-tag: true
+  vystormprotect.flag.category.combat:
+    description: "Every flag of the menu group combat except the admin-grade ones"
+    default: false
+    children:
+      vystormprotect.flag.set.pvp: true
+      vystormprotect.flag.set.damage: true
+      vystormprotect.flag.set.animals-hurt: true
+      vystormprotect.flag.set.hunger: true
+      vystormprotect.flag.set.hurt-villagers: true
+      vystormprotect.flag.set.hurt-monsters: true
+      vystormprotect.flag.set.hurt-golems: true
+  vystormprotect.flag.category.mobs:
+    description: "Every flag of the menu group mobs except the admin-grade ones"
+    default: false
+    children:
+      vystormprotect.flag.set.monster-spawn: true
+      vystormprotect.flag.set.entity-grief: true
+      vystormprotect.flag.set.phantom-spawn: true
+      vystormprotect.flag.set.patrol-spawn: true
+      vystormprotect.flag.set.animal-spawn: true
+      vystormprotect.flag.set.trader-spawn: true
+      vystormprotect.flag.set.raids: true
+      vystormprotect.flag.set.creeper-blocks: true
+      vystormprotect.flag.set.enderman-pickup: true
+      vystormprotect.flag.set.wither-blocks: true
+      vystormprotect.flag.set.ghast-blocks: true
+      vystormprotect.flag.set.dragon-blocks: true
+      vystormprotect.flag.set.ravager-blocks: true
+      vystormprotect.flag.set.zombie-doors: true
+      vystormprotect.flag.set.silverfish-blocks: true
+      vystormprotect.flag.set.snow-golem-trail: true
+      vystormprotect.flag.set.mob-pickup: true
+      vystormprotect.flag.set.villager-farming: true
+      vystormprotect.flag.set.sheep-eat-grass: true
+  vystormprotect.flag.category.environment:
+    description: "Every flag of the menu group environment except the admin-grade ones"
+    default: false
+    children:
+      vystormprotect.flag.set.explosions-blocks: true
+      vystormprotect.flag.set.fire: true
+      vystormprotect.flag.set.fluid-inflow: true
+      vystormprotect.flag.set.pistons-cross: true
+      vystormprotect.flag.set.dispense-in: true
+      vystormprotect.flag.set.hopper-out: true
+      vystormprotect.flag.set.portals-create: true
+      vystormprotect.flag.set.leaf-decay: true
+      vystormprotect.flag.set.winter: true
+      vystormprotect.flag.set.tnt: true
+      vystormprotect.flag.set.lava-fire: true
+      vystormprotect.flag.set.lightning-fire: true
+      vystormprotect.flag.set.lightning: true
+      vystormprotect.flag.set.portal-use: true
+      vystormprotect.flag.set.falling-blocks-in: true
+      vystormprotect.flag.set.growth-in: true
+      vystormprotect.flag.set.sponges-in: true
+      vystormprotect.flag.set.dragon-egg: true
+  vystormprotect.flag.category.world:
+    description: "Every flag of the menu group world except the admin-grade ones"
+    default: false
+    children:
+      vystormprotect.flag.set.ice-form: true
+      vystormprotect.flag.set.ice-melt: true
+      vystormprotect.flag.set.snow-form: true
+      vystormprotect.flag.set.snow-melt: true
+      vystormprotect.flag.set.frost-walker: true
+      vystormprotect.flag.set.grass-spread: true
+      vystormprotect.flag.set.mycelium-spread: true
+      vystormprotect.flag.set.vine-spread: true
+      vystormprotect.flag.set.sculk-spread: true
+      vystormprotect.flag.set.mushroom-spread: true
+      vystormprotect.flag.set.crop-growth: true
+      vystormprotect.flag.set.coral-death: true
+      vystormprotect.flag.set.block-fade: true
+  vystormprotect.flag.category.movement:
+    description: "Every flag of the menu group movement except the admin-grade ones"
+    default: false
+    children:
+      vystormprotect.flag.set.elytra: true
+      vystormprotect.flag.set.pearls: true
+      vystormprotect.flag.set.entry: true
+      vystormprotect.flag.set.exit: true
+      vystormprotect.flag.set.entry-vehicle: true
+      vystormprotect.flag.set.exit-vehicle: true
+      vystormprotect.flag.set.entry-teleport: true
+      vystormprotect.flag.set.exit-teleport: true
+      vystormprotect.flag.set.chorus-fruit: true
+      vystormprotect.flag.set.riptide: true
+      vystormprotect.flag.set.vehicle-place: true
+      vystormprotect.flag.set.mount: true
+  vystormprotect.flag.category.player:
+    description: "Every flag of the menu group player except the admin-grade ones"
+    default: false
+    children:
+      vystormprotect.flag.set.fall-damage: true
+      vystormprotect.flag.set.chat-send: true
+      vystormprotect.flag.set.chat-receive: true
+  vystormprotect.flag.category.messages:
+    description: "Every flag of the menu group messages except the admin-grade ones"
+    default: false
+    children:
+      vystormprotect.flag.set.entry-messages: true
+  vystormprotect.flag.category.admin:
+    description: "Every admin-grade setting (flags, values, lists, centre, world, radius over the cap, the public region); default op"
+    default: false
+    children:
+      vystormprotect.flag.set.invincible: true
+      vystormprotect.flag.set.keep-inventory: true
+      vystormprotect.flag.set.keep-xp: true
+      vystormprotect.flag.set.flight: true
+      vystormprotect.value.set.game-mode: true
+      vystormprotect.value.set.heal-amount: true
+      vystormprotect.value.set.heal-every: true
+      vystormprotect.value.set.heal-min: true
+      vystormprotect.value.set.heal-max: true
+      vystormprotect.value.set.feed-amount: true
+      vystormprotect.value.set.feed-every: true
+      vystormprotect.value.set.feed-min: true
+      vystormprotect.value.set.feed-max: true
+      vystormprotect.value.set.time-lock: true
+      vystormprotect.value.set.weather-lock: true
+      vystormprotect.value.set.walk-speed: true
+      vystormprotect.value.set.respawn-location: true
+      vystormprotect.value.set.entry-target: true
+      vystormprotect.list.set.effects: true
+      vystormprotect.list.set.commands-blocked: true
+      vystormprotect.list.set.commands-allowed: true
+      vystormprotect.area.edit.centre: true
+      vystormprotect.area.edit.world: true
+      vystormprotect.area.edit.radius-over-cap: true
+      vystormprotect.area.edit.public: true
+  vystormprotect.flag.set.all:
+    description: "Every flag, including the admin-grade flags (all categories and the four admin-grade flags)"
+    default: false
+    children:
+      vystormprotect.flag.category.building: true
+      vystormprotect.flag.category.interaction: true
+      vystormprotect.flag.category.items: true
+      vystormprotect.flag.category.creatures: true
+      vystormprotect.flag.category.combat: true
+      vystormprotect.flag.category.mobs: true
+      vystormprotect.flag.category.environment: true
+      vystormprotect.flag.category.world: true
+      vystormprotect.flag.category.movement: true
+      vystormprotect.flag.category.player: true
+      vystormprotect.flag.category.messages: true
+      vystormprotect.flag.set.flight: true
+      vystormprotect.flag.set.invincible: true
+      vystormprotect.flag.set.keep-inventory: true
+      vystormprotect.flag.set.keep-xp: true
+  vystormprotect.value.set.all:
+    description: "Every value, including the admin-grade values"
+    default: false
+    children:
+      vystormprotect.value.set.greeting: true
+      vystormprotect.value.set.farewell: true
+      vystormprotect.value.set.message-where: true
+      vystormprotect.value.set.game-mode: true
+      vystormprotect.value.set.heal-amount: true
+      vystormprotect.value.set.heal-every: true
+      vystormprotect.value.set.heal-min: true
+      vystormprotect.value.set.heal-max: true
+      vystormprotect.value.set.feed-amount: true
+      vystormprotect.value.set.feed-every: true
+      vystormprotect.value.set.feed-min: true
+      vystormprotect.value.set.feed-max: true
+      vystormprotect.value.set.time-lock: true
+      vystormprotect.value.set.weather-lock: true
+      vystormprotect.value.set.walk-speed: true
+      vystormprotect.value.set.respawn-location: true
+      vystormprotect.value.set.entry-target: true
+      vystormprotect.value.set.display-name: true
+  vystormprotect.list.set.all:
+    description: "Every list, including the admin-grade lists"
+    default: false
+    children:
+      vystormprotect.list.set.block-place: true
+      vystormprotect.list.set.block-break: true
+      vystormprotect.list.set.item-use: true
+      vystormprotect.list.set.effects: true
+      vystormprotect.list.set.commands-blocked: true
+      vystormprotect.list.set.commands-allowed: true
+      vystormprotect.list.set.spawn-types: true
+      vystormprotect.list.set.spawn-reasons: true
+  vystormprotect.area.edit.all:
+    description: "Every area edit, including centre, world and radius over the cap (not the public region)"
+    default: false
+    children:
+      vystormprotect.area.edit.shape: true
+      vystormprotect.area.edit.radius: true
+      vystormprotect.area.edit.radius-over-cap: true
+      vystormprotect.area.edit.height: true
+      vystormprotect.area.edit.centre: true
+      vystormprotect.area.edit.world: true
+      vystormprotect.area.edit.yield: true
+      vystormprotect.area.edit.difficulty: true
+      vystormprotect.area.edit.people: true
+      vystormprotect.area.edit.groups: true

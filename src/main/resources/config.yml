@@ -1,0 +1,51 @@
+# Vystorm Protect: areas around a centre (circle or square) where building, PvP, mobs, explosions, fire and more can
+# be denied. The areas themselves are in areas.yml (edit them with /protect). Texts: plugins/VystormProtect/lang/.
+# Every switch is listed in Vystorm Core's /vadmin features and applies at once.
+
+# The protection itself. Off: nothing is denied; the areas stay saved and stay known to the other Vystorm plugins.
+protection:
+  enabled: true
+
+# Action bar messages when a player enters or leaves an area (each area can switch its own off: flag entry-messages).
+messages:
+  enabled: true
+
+# Border preview with particles (/protect show and the menu), drawn for the viewer only.
+border-display:
+  enabled: true
+  # How long the preview stays, in seconds (2-60).
+  seconds: 10
+
+limits:
+  # Largest radius an area may get, in blocks (1-4096).
+  max-radius: 4096
+  # Largest radius a manager (a player who is not an admin) may grow an area to, in blocks. Managers may always
+  # make an area smaller. Admins and players with vystormprotect.area.edit.radius-over-cap go up to max-radius.
+  manager-max-radius: 128
+
+# While no area exists, admins get a clickable hint after joining: protect the spawn with radius 32.
+first-run-hint: true
+
+# "This area is protected." in the action bar when something is denied (continuous attempts at the same action are suppressed).
+deny-message: true
+
+flight:
+  # A player in survival or adventure who stands in an area that grants him flight and can already fly, without
+  # Vystorm Protect having given it, is treated as flying by that area: the flight ends when he leaves. This heals
+  # flight that older versions left in the player files. Turn it off if another plugin or /fly gives flight on your
+  # server: with true, such flight is taken away when the player leaves a flight area. Creative and spectator are
+  # never touched.
+  assume-area-grant: true
+  # Seconds without fall damage after leaving a flight area in the air (the player falls; 0-60, 0 = off).
+  fall-grace-seconds: 5
+
+repair:
+  log-unexplained-flight: false
+  # Protect 0.4.x and 0.5.x could leave flight from an area on a player for good after a quit or a server restart
+  # inside the area. Enable log-unexplained-flight to list them once per start; /protect fixflight <player|all-online> takes the flight
+  # away. true: also take it away at join from every player in survival or adventure whom no area at the spot grants
+  # flight. Careful: flight from another plugin or a /fly command cannot be told apart and is taken away as well.
+  clear-unexplained-flight-on-join: false
+
+# Seconds between bypass reminders. Zero shows only state changes.
+bypass-reminder-seconds: 0
