@@ -503,3 +503,7 @@ On the server thread, integrations with the full plugin can call `ProtectPlugin.
 Search the server logs for `Protect edit` and an area, group or flag name to see who changed it and its previous and new values. The timestamp is the server log timestamp.
 
 Use `/protect value AREA display-name NAME` to set the name shown on arrival and departure. The area ID remains the command and integration identifier. The `safe-growth` preset leaves crops, spreading plants, ice and snow to underlying rules. For a group that should build and interact without a flight grant, select the `build-only` group preset. Durations accept minutes, hours, days or weeks, such as `30m` or `2d`. A group add accepts an optional duration after the player name. Use `forever` to remove a time limit.
+
+## Support
+
+Questions, bug reports and update news: [Vystorm Discord](https://discord.gg/U9DK6Huv7z)
