@@ -42,6 +42,8 @@ final class PlayerModel {
     final Map<String, String> data = new HashMap<>();
     Long time;
     WeatherType weather;
+    /** {@code isPlayerTimeRelative}: true = the world's time plus {@link #time} as offset, false = fixed at {@link #time}. */
+    boolean timeRelative = true;
     Location at;
     final Player player;
 
@@ -71,8 +73,10 @@ final class PlayerModel {
         }).when(p).setFlying(anyBoolean());
         when(p.getWalkSpeed()).thenAnswer(i -> walkSpeed);
         doAnswer(i -> { walkSpeed = i.getArgument(0); return null; }).when(p).setWalkSpeed(anyFloat());
-        doAnswer(i -> { time = i.getArgument(0); return null; }).when(p).setPlayerTime(anyLong(), anyBoolean());
-        doAnswer(i -> { time = null; return null; }).when(p).resetPlayerTime();
+        doAnswer(i -> { time = i.getArgument(0); timeRelative = i.getArgument(1); return null; }).when(p).setPlayerTime(anyLong(), anyBoolean());
+        doAnswer(i -> { time = null; timeRelative = true; return null; }).when(p).resetPlayerTime();
+        when(p.isPlayerTimeRelative()).thenAnswer(i -> timeRelative);
+        when(p.getPlayerTimeOffset()).thenAnswer(i -> time == null ? 0L : time);
         doAnswer(i -> { weather = i.getArgument(0); return null; }).when(p).setPlayerWeather(any());
         doAnswer(i -> { weather = null; return null; }).when(p).resetPlayerWeather();
         PersistentDataContainer pdc = mock(PersistentDataContainer.class);

@@ -1,3 +1,7 @@
+## 0.9.2 — 2026-12-09
+
+- Personal time, weather, game mode and walk speed from an area now end however a player leaves it: by teleport, on foot, by world change, through death and respawn, or because the value or the whole area was removed while the player stood inside. Before, a player who teleported out of an area that had been created around them while they stood still kept the area's locked time (night stayed night). The same check also applies an area's lock when a player teleports into it.
+
 ## 0.9.1 (2026-12-07)
 
 Chest lists with search and pages, confirmations, and many smaller fixes. Requires Vystorm Core 0.71.0 or newer (flags of other plugins: 0.74.0 or newer).

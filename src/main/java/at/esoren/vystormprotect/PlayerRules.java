@@ -135,6 +135,7 @@ final class PlayerRules implements Listener {
     void register(org.bukkit.plugin.Plugin owner, EventStages stages) {
         stages.handle(owner, org.bukkit.event.player.PlayerMoveEvent.class, EventStage.PROTECT, this::rememberCrossing);
         stages.handle(owner, PlayerTeleportEvent.class, EventStage.PROTECT, this::teleport);
+        stages.handle(owner, PlayerTeleportEvent.class, EventStage.OBSERVE, this::teleported);
         stages.handle(owner, VehicleEnterEvent.class, EventStage.PROTECT, this::mount);
         stages.handle(owner, EntityPlaceEvent.class, EventStage.PROTECT, this::vehiclePlace);
         stages.handle(owner, EntityDamageEvent.class, EventStage.PROTECT, this::damage);
@@ -216,6 +217,42 @@ final class PlayerRules implements Listener {
                 return;
             }
         }
+        // a border of our own was crossed: time, weather, game mode ... follow on the next tick, also when Core's
+        // tracker never saw the player inside (an area made around a player standing still sends no leave)
+        settleNextTick(player);
+    }
+
+    /**
+     * Every teleport that really happened (command, portal, pearl, another plugin): the areas at the new spot are
+     * applied on the next tick. Core's leave event is not enough: its tracker sends none when it never saw the player
+     * inside (an area made or changed around a player standing still, a respawn), and the time lock stayed (T-386).
+     */
+    void teleported(PlayerTeleportEvent e) {
+        Player p = e.getPlayer();
+        if (e.getTo() != null) settleNextTick(p);
+    }
+
+    /**
+     * What this plugin set on the player no longer fits the areas at the player's spot (time lock, weather lock, game
+     * mode, walk speed, effects of an area left), or the spot wants a time or weather lock or a walk speed not set yet.
+     * The once-a-second net under every way in or out that brings no event.
+     */
+    boolean stale(Player p) {
+        Location l = p.getLocation();
+        if (l == null || l.getWorld() == null) return false;
+        boolean on = guard().active();
+        String time = on ? value(l, Rule.TIME_LOCK) : "";
+        String weather = on ? value(l, Rule.WEATHER_LOCK) : "";
+        String mode = on ? value(l, Rule.GAME_MODE) : "";
+        String speed = on ? value(l, Rule.WALK_SPEED) : "";
+        Applied a = applied.get(p.getUniqueId());
+        if (a == null) return !time.isEmpty() || !weather.isEmpty() || !mode.isEmpty() || !speed.isEmpty();
+        // only whether the spot wants a lock at all: a value edited in place is applied by the edit's own refresh, and
+        // what a player or another plugin changes inside an area (a /gamemode, a personal time) stays as before
+        if (a.time == time.isEmpty() || a.weather == weather.isEmpty()) return true;
+        if (mode.isEmpty() && a.mode != null) return true;
+        if (speed.isEmpty() == (a.speed != null)) return true;
+        return !a.effects.isEmpty() && (on ? list(l, ListRule.EFFECTS) : null) == null;
     }
 
     private void push(Player p, Area a, boolean outward) {
@@ -761,8 +798,9 @@ final class PlayerRules implements Listener {
 
     /** Once a second for every online player: heal and feed. */
     void second(Iterable<? extends Player> online) {
-        // the net under every way out (vehicles, pushes, anything without a region event): flight from an area ends
-        for (Player p : online) if (flightOutside(p, p.getLocation())) refresh(p);
+        // the net under every way in or out without a region event (vehicles, pushes, an area made around a player
+        // standing still, a respawn): flight from an area ends, time, weather, game mode and speed follow the spot
+        for (Player p : online) if (flightOutside(p, p.getLocation()) || stale(p)) refresh(p);
         if (!guard().active()) return;
         for (Player p : online) {
             Location l = p.getLocation();
