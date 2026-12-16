@@ -66,6 +66,14 @@ final class PlayerRules implements Listener {
         boolean messagesOn();
         /** A task after {@code ticks} server ticks. */
         default void later(long ticks, Runnable task) { later(task); }
+        /** A task on the next tick on the player's own thread (Folia: the region that holds him; else the main thread). */
+        default void later(Player p, Runnable task) { later(task); }
+        /** A task after {@code ticks} server ticks on the player's own thread. */
+        default void later(Player p, long ticks, Runnable task) { later(ticks, task); }
+        /** Moves the player; on Folia it happens a moment later. Completes with whether he was moved. */
+        default java.util.concurrent.CompletableFuture<Boolean> teleport(Player p, Location to) {
+            return java.util.concurrent.CompletableFuture.completedFuture(p.teleport(to));
+        }
         /** A line for the server log. */
         default void log(String line) { }
         /** {@code repair.clear-unexplained-flight-on-join} in config.yml. */
@@ -145,7 +153,7 @@ final class PlayerRules implements Listener {
     }
 
     /** Settles the player once the move that caused an event is complete (a teleport moves only after its event). */
-    private void settleNextTick(Player p) { host.later(() -> { if (p.isOnline()) refresh(p); }); }
+    private void settleNextTick(Player p) { host.later(p, () -> { if (p.isOnline()) refresh(p); }); }
 
     private Guard guard() { return host.guard(); }
 
@@ -192,7 +200,7 @@ final class PlayerRules implements Listener {
                 && w.getBlockAt(x, y + 1, z).getType().isAir();
     }
 
-    private final Map<UUID, Location> lastSafe = new HashMap<>();
+    private final Map<UUID, Location> lastSafe = new ConcurrentHashMap<>();
 
     void rememberCrossing(org.bukkit.event.player.PlayerMoveEvent event) {
         Location from = event.getFrom(), to = event.getTo();
@@ -273,8 +281,11 @@ final class PlayerRules implements Listener {
         }
         if (to == null) return;
         if (p.isInsideVehicle()) p.leaveVehicle();
-        pushing.add(p.getUniqueId());
-        try { p.teleport(to); } finally { pushing.remove(p.getUniqueId()); }
+        UUID id = p.getUniqueId();
+        pushing.add(id);
+        // the flag lasts until the move is done (at once on Paper; Folia moves a moment later)
+        try { host.teleport(p, to).whenComplete((moved, failure) -> pushing.remove(id)); }
+        catch (RuntimeException failure) { pushing.remove(id); throw failure; }
         p.setVelocity(new Vector());
     }
 
@@ -289,7 +300,7 @@ final class PlayerRules implements Listener {
         if (d == null && vehicle) d = denier(p, Flag.ENTRY_VEHICLE, l);
         if (d != null && d.name().equals(a.name())) {
             Area target = d;
-            host.later(() -> { if (p.isOnline() && in(target, p.getLocation())) { push(p, target, true); host.message(p, "entry-denied", "area", target.name()); } });
+            host.later(p, () -> { if (p.isOnline() && in(target, p.getLocation())) { push(p, target, true); host.message(p, "entry-denied", "area", target.name()); } });
             return;
         }
         refresh(p);
@@ -300,8 +311,9 @@ final class PlayerRules implements Listener {
             if (to == null) {
                 host.message(p, "target-unavailable", "area", a.name());
                 host.log("Invalid entry target for " + a.name() + ": " + target);
-            } else host.later(() -> {
-                if (p.isOnline() && in(a, p.getLocation())) host.message(p, p.teleport(to) ? "entry-sent" : "target-unavailable", "area", a.name());
+            } else host.later(p, () -> {
+                if (p.isOnline() && in(a, p.getLocation()))
+                    host.teleport(p, to).thenAccept(moved -> host.message(p, moved ? "entry-sent" : "target-unavailable", "area", a.name()));
             });
         }
     }
@@ -327,7 +339,7 @@ final class PlayerRules implements Listener {
     void respawn(org.bukkit.event.player.PlayerRespawnEvent e) {
         // death took the effects, the new spot may be in another area: put everything in line once the player is back
         Player back = e.getPlayer();
-        host.later(() -> { if (back.isOnline()) refresh(back); });
+        host.later(back, () -> { if (back.isOnline()) refresh(back); });
         if (!guard().active() || e.isBedSpawn() || e.isAnchorSpawn()) return;
         Location death = e.getPlayer().getLastDeathLocation();
         String stored = value(death, Rule.RESPAWN);
@@ -347,7 +359,7 @@ final class PlayerRules implements Listener {
         // the area's own rules for this player (Core tells only after the step out)
         boolean exitDenied = guard().deniedIn(p, a, Flag.EXIT) || p.isInsideVehicle() && guard().deniedIn(p, a, Flag.EXIT_VEHICLE);
         if (exitDenied && !in(a, l)) {
-            host.later(() -> { if (p.isOnline() && !in(a, p.getLocation())) { push(p, a, false); host.message(p, "exit-denied", "area", a.name()); } });
+            host.later(p, () -> { if (p.isOnline() && !in(a, p.getLocation())) { push(p, a, false); host.message(p, "exit-denied", "area", a.name()); } });
             return;
         }
         refresh(p);
@@ -468,7 +480,7 @@ final class PlayerRules implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     public void worldChanged(org.bukkit.event.player.PlayerChangedWorldEvent e) {
         Player p = e.getPlayer();
-        host.later(() -> { if (p.isOnline()) refresh(p); });
+        host.later(p, () -> { if (p.isOnline()) refresh(p); });
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
@@ -478,7 +490,14 @@ final class PlayerRules implements Listener {
         // the event cannot be cancelled: stop the launch now and once more on the next tick
         Location start = p.getLocation();
         p.setVelocity(new Vector());
-        host.later(() -> { if (p.isOnline()) { p.setVelocity(new Vector()); pushing.add(p.getUniqueId()); try { p.teleport(start); } finally { pushing.remove(p.getUniqueId()); } } });
+        host.later(p, () -> {
+            if (!p.isOnline()) return;
+            p.setVelocity(new Vector());
+            UUID id = p.getUniqueId();
+            pushing.add(id);
+            try { host.teleport(p, start).whenComplete((moved, failure) -> pushing.remove(id)); }
+            catch (RuntimeException failure) { pushing.remove(id); throw failure; }
+        });
         host.message(p, "protected-move");
     }
 
@@ -513,7 +532,7 @@ final class PlayerRules implements Listener {
         if (!guard().active()) return;
         if (denied(p, Flag.CHAT_SEND, p.getLocation())) {
             e.setCancelled(true);
-            host.later(() -> host.message(p, "chat-denied"));
+            host.later(p, () -> host.message(p, "chat-denied"));
             return;
         }
         try { e.getRecipients().removeIf(r -> r != p && denied(r, Flag.CHAT_RECEIVE, r.getLocation())); }
@@ -557,7 +576,7 @@ final class PlayerRules implements Listener {
     void join(Player p) {
         try { restoreMarked(p); } catch (RuntimeException failure) { host.log("Could not read what an area changed on " + p.getName() + ": " + failure); }
         refresh(p);
-        host.later(40, () -> { if (p.isOnline()) checkFlight(p); });
+        host.later(p, 40, () -> { if (p.isOnline()) checkFlight(p); });
     }
 
     /** {@code on}: the areas apply; off: everything this plugin changed is given back. */

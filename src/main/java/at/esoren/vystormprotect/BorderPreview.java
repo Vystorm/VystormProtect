@@ -97,7 +97,8 @@ final class BorderPreview {
         stop(viewer.getUniqueId());
         int[] left = {seconds * 2};
         UUID id = viewer.getUniqueId();
-        BukkitTask task = core.tasks().of(plugin, "border-" + id).timer(0, 10, () -> {
+        // on the viewer's own thread (Folia: his region), as the particles follow him
+        BukkitTask task = core.tasks().of(plugin, "border-" + id).entityTimer(viewer, 1, 10, () -> {
             Player p = Bukkit.getPlayer(id);
             if (p == null || left[0]-- <= 0 || !p.getWorld().getName().equals(area.world())) { stop(id); return; }
             var l = p.getLocation();

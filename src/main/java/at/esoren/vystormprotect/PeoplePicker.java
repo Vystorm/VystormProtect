@@ -44,7 +44,7 @@ final class PeoplePicker {
                 .onPick((viewer, picks) -> {
                     List<PickedPlayer> chosen = List.copyOf(picks.chosen());
                     if (chosen.size() <= 1) return add(plugin, viewer, area, chosen);
-                    plugin.core().tasks().of(plugin.owner, "batch-access").later(1, () -> batch(plugin, viewer, area, chosen));
+                    plugin.tasks().entityLater(viewer, 1, () -> batch(plugin, viewer, area, chosen));
                     return Result.ok();
                 })
                 .build();

@@ -371,6 +371,7 @@ group:
   creatures: "Animais e aldeões"
   world: "Mundo e natureza"
 flag:
+  end-crystals: "Cristais do End"
   build: "Construir e quebrar"
   crop-trample: "Pisotear plantações"
   vehicles-break: "Quebrar barcos e carrinhos"
@@ -486,6 +487,7 @@ flag:
   coral-death: "Corais morrem"
   block-fade: "Outros blocos desaparecem"
 flag-desc:
+  end-crystals: "Cristais do End explodindo: ninguém pode detonar um aqui, e as explosões não quebram blocos"
   build: "Colocar, quebrar, baldes, placas, pinturas e molduras"
   crop-trample: "Jogadores e mobs pisoteando terra arada e ovos"
   vehicles-break: "Jogadores quebrando barcos e carrinhos"

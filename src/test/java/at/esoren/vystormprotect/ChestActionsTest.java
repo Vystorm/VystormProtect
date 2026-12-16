@@ -44,9 +44,11 @@ class ChestActionsTest {
             when(current.getHolder()).thenReturn(holder);
             return current;
         });
-        var tasks = api.tasks().of(null, "menu");
-        doAnswer(i -> { i.<Runnable>getArgument(1).run(); return null; })
-                .when(tasks).later(eq(1L), any(Runnable.class));
+        // menu clicks run on the clicking player's thread next tick (entity task); here at once
+        var tasks = mock(Vystorm.vystorm_core.schedule.TaskGroup.class);
+        when(plugin.tasks()).thenReturn(tasks);
+        doAnswer(i -> { i.<Runnable>getArgument(2).run(); return null; })
+                .when(tasks).entityLater(any(org.bukkit.entity.Entity.class), eq(1L), any(Runnable.class));
     }
 
     @AfterEach void closeItems() { if (items != null) items.close(); }

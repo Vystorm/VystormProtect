@@ -371,6 +371,7 @@ group:
   creatures: "动物和村民"
   world: "世界和自然"
 flag:
+  end-crystals: "末地水晶"
   build: "建造和破坏"
   crop-trample: "踩踏农作物"
   vehicles-break: "破坏船和矿车"
@@ -486,6 +487,7 @@ flag:
   coral-death: "珊瑚死亡"
   block-fade: "其他方块消退"
 flag-desc:
+  end-crystals: "末地水晶爆炸：这里没人能引爆它，它的爆炸也不会破坏方块"
   build: "放置、破坏、桶、告示牌、画和物品展示框"
   crop-trample: "玩家和生物踩踏耕地和蛋"
   vehicles-break: "玩家破坏船和矿车"

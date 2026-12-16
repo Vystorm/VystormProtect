@@ -79,11 +79,33 @@ public final class ProtectPlugin implements Listener {
     /** May change the flags of other plugins in areas the player manages (default true, like the ordinary flags). */
     static final String PLUGIN_FLAGS = "vystormprotect.flag.plugins";
     /** All areas by name, server thread only; the guard holds the matching index snapshot. */
-    private final Map<String, Area> areas = new LinkedHashMap<>();
+    /** The areas, groups and public regions: read-only snapshots, replaced as a whole (Folia: read by every region thread). */
+    private volatile Map<String, Area> areas = Map.of();
     /** The global groups by name (areas attach them), server thread only. */
-    private final Map<String, Group> groups = new LinkedHashMap<>();
+    private volatile Map<String, Group> groups = Map.of();
     /** The stored public regions by world (0.7.0; only worlds an admin touched), server thread only. */
-    private final Map<String, PublicRegion> publics = new LinkedHashMap<>();
+    private volatile Map<String, PublicRegion> publics = Map.of();
+
+    private static <K, V> Map<K, V> snapshot(Map<K, V> next) { return java.util.Collections.unmodifiableMap(new LinkedHashMap<>(next)); }
+
+    /** One-off work: on a player's or a block's thread (Folia), else the main thread. */
+    private volatile Vystorm.vystorm_core.schedule.TaskGroup tasks;
+
+    Vystorm.vystorm_core.schedule.TaskGroup tasks() {
+        var group = tasks;
+        if (group == null) synchronized (this) {
+            group = tasks;
+            if (group == null) tasks = group = core.tasks().of(owner, "protect");
+        }
+        return group;
+    }
+
+    /** Moves a player: at once on Paper (with its answer), through Folia's asynchronous teleport there. */
+    java.util.concurrent.CompletableFuture<Boolean> move(Player p, Location to) {
+        if (Vystorm.vystorm_core.schedule.TaskGroup.regionThreaded())
+            return Vystorm.vystorm_core.compat.PlatformCompat.teleportAsync(p, to, org.bukkit.event.player.PlayerTeleportEvent.TeleportCause.PLUGIN);
+        return java.util.concurrent.CompletableFuture.completedFuture(p.teleport(to));
+    }
     private PlayerRules rules;
     private volatile Feature.Switches switches;
     private Guard guard;
@@ -131,6 +153,9 @@ public final class ProtectPlugin implements Listener {
             @Override public void raw(Player p, String text, String where) { say(p, text, where); }
             @Override public boolean messagesOn() { return on(Feature.MESSAGES); }
             @Override public void later(long ticks, Runnable task) { core.tasks().of(owner, "rules").later(ticks, task); }
+            @Override public void later(Player p, Runnable task) { tasks().entity(p, task); }
+            @Override public void later(Player p, long ticks, Runnable task) { tasks().entityLater(p, ticks, task); }
+            @Override public java.util.concurrent.CompletableFuture<Boolean> teleport(Player p, Location to) { return move(p, to); }
             @Override public void log(String line) { owner.getLogger().info(line); }
             @Override public boolean logUnexplainedFlight() { return owner.getConfig().getBoolean("repair.log-unexplained-flight", false); }
             @Override public boolean repairFlightOnJoin() { return owner.getConfig().getBoolean("repair.clear-unexplained-flight-on-join", false); }
@@ -140,7 +165,8 @@ public final class ProtectPlugin implements Listener {
         rules.register(owner, core.priority().stages());
         ProtectPanels.MANAGES = guard::manages;
         registerBypassNodes();
-        core.tasks().of(owner, "rules-second").timer(20, 20, () -> rules.second(Bukkit.getOnlinePlayers()));
+        // each player on his own thread (Folia); all at once on the main thread elsewhere
+        core.tasks().of(owner, "rules-second").timer(20, 20, () -> tasks().eachPlayer(p -> rules.second(List.of(p))));
         core.tasks().of(owner, "player-views").timer(100, 100, this::refreshViews);
         core.tasks().of(owner, "access-ends").timer(100, 100, this::checkEnds);
         try { core.runtime().combat().register(owner, new PvpPolicy(guard)); }
@@ -157,7 +183,7 @@ public final class ProtectPlugin implements Listener {
         core.tasks().of(owner, "bypass-reminder").timer(40, 40, this::remindBypass);
         owner.getLogger().info(areas.size() + " protected areas loaded.");
         // players online at enable (reload): what a marker left changed, then their areas
-        for (Player p : Bukkit.getOnlinePlayers()) rules.join(p);
+        tasks().eachPlayer(rules::join);
     }
 
     /** Handle of the edit guard for Core's edit ask (Core 0.71.0 and newer), or null. */
@@ -262,8 +288,12 @@ public final class ProtectPlugin implements Listener {
         if (border != null) border.stopAll();
         // flight, game mode, walk speed and effects from areas are saved with the player: give them back before the save
         if (rules != null) for (Player p : Bukkit.getOnlinePlayers()) {
+            // Folia: a player of another region is not ours to change now; his marker gives it back when he joins next
+            if (!Vystorm.vystorm_core.schedule.TaskGroup.owns(p)) continue;
             try { rules.restore(p); } catch (RuntimeException failure) { owner.getLogger().log(Level.WARNING, "Could not give " + p.getName() + " back what an area changed", failure); }
         }
+        var oneOff = tasks;
+        if (oneOff != null) { oneOff.close(); tasks = null; }
     }
 
     API core() { return core; }
@@ -307,7 +337,7 @@ public final class ProtectPlugin implements Listener {
             try { core.command().refresh(); } catch (RuntimeException ignored) { }
         }
         // protection switched off (or on): what areas give is taken back (or given) at once
-        if (before != null && !before.equals(switches) && rules != null) for (Player p : Bukkit.getOnlinePlayers()) rules.refresh(p);
+        if (before != null && !before.equals(switches) && rules != null) tasks().eachPlayer(rules::refresh);
         if (border != null && !on(Feature.BORDER)) border.stopAll();
     }
 
@@ -361,7 +391,7 @@ public final class ProtectPlugin implements Listener {
     private boolean hasAreaSnapshot;
 
     /** A failed reload keeps the last working snapshot. On first startup only, usable areas still protect their blocks. */
-    void loadAreas(CommandSender reporter) {
+    synchronized void loadAreas(CommandSender reporter) {
         loadPluginRules();
         AreaStore.Loaded loaded = store.load();
         for (String problem : loaded.problems()) owner.getLogger().severe(problem);
@@ -369,13 +399,12 @@ public final class ProtectPlugin implements Listener {
         if (!loaded.problems().isEmpty() && hasAreaSnapshot) {
             owner.getLogger().severe("The areas loaded before stay in use.");
         } else {
-            areas.clear();
-            for (Area a : loaded.areas()) areas.put(a.name(), a);
+            Map<String, Area> read = new LinkedHashMap<>();
+            for (Area a : loaded.areas()) read.put(a.name(), a);
+            areas = snapshot(read);
             hasAreaSnapshot = loaded.problems().isEmpty();
-            groups.clear();
-            groups.putAll(loaded.groups());
-            publics.clear();
-            publics.putAll(loaded.publics());
+            groups = snapshot(loaded.groups());
+            publics = snapshot(loaded.publics());
             stampAreas();
         }
         apply();
@@ -401,7 +430,7 @@ public final class ProtectPlugin implements Listener {
      * Areas without a creation number (files of 0.5.0 and older, or added by hand) get one, in the order that decided
      * for them until now ({@link AreaIndex#stamp}); written to areas.yml at once when the file can be written.
      */
-    private void stampAreas() {
+    private synchronized void stampAreas() {
         List<Area> stamped = AreaIndex.stamp(areas.values());
         Map<String, Area> next = new LinkedHashMap<>();
         boolean changed = false;
@@ -409,8 +438,7 @@ public final class ProtectPlugin implements Listener {
         if (!changed) return;
         if (commit(Bukkit.getConsoleSender(), new LinkedHashMap<>(next))) { owner.getLogger().info("Areas numbered by age once (older wins at equal priority); saved in areas.yml."); return; }
         // not written (areas.yml has problems): the numbers still count in this run, and the next save writes them
-        areas.clear();
-        areas.putAll(next);
+        areas = snapshot(next);
     }
 
     /** The next creation number: one more than the highest in use. */
@@ -442,7 +470,7 @@ public final class ProtectPlugin implements Listener {
     }
 
     /** New index, Core regions, entry messages for players whose areas changed, open menus refreshed. */
-    void apply() {
+    synchronized void apply() {
         long now = System.currentTimeMillis() / 1000;
         guard.index(AreaIndex.of(areas.values(), groups, now, publics));
         nextEnd = nextEnd(areas.values(), groups.values(), now);
@@ -450,7 +478,7 @@ public final class ProtectPlugin implements Listener {
         refreshViews();
         publish();
         reevaluate();
-        if (rules != null) for (Player p : Bukkit.getOnlinePlayers()) rules.refresh(p);
+        if (rules != null) tasks().eachPlayer(rules::refresh);
         if (panels != null) panels.refreshAll();
     }
 
@@ -469,12 +497,13 @@ public final class ProtectPlugin implements Listener {
         long end = nextEnd;
         long now = System.currentTimeMillis() / 1000;
         if (end > 0 && now >= end) {
-            for (Player p : Bukkit.getOnlinePlayers()) {
+            Collection<Area> before = areas.values();
+            tasks().eachPlayer(p -> {
                 Location l = p.getLocation();
-                for (Area a : areas.values()) if (a.world().equals(p.getWorld().getName()) && a.contains(l.getBlockX(), l.getBlockY(), l.getBlockZ()))
+                for (Area a : before) if (a.world().equals(p.getWorld().getName()) && a.contains(l.getBlockX(), l.getBlockY(), l.getBlockZ()))
                     for (Group g : membershipGroups(a)) if (g.until(p.getUniqueId()) >= end && g.until(p.getUniqueId()) <= now)
                         lang.send(p, "grant-ended", "area", a.name(), "group", g.name());
-            }
+            });
             apply();
         }
     }
@@ -537,13 +566,13 @@ public final class ProtectPlugin implements Listener {
     void refreshViews() {
         if (guard == null) return;
         Set<String> nodes = groupNodes();
-        for (Player p : Bukkit.getOnlinePlayers()) {
+        tasks().eachPlayer(p -> {
             PlayerView previous = guard.view(p.getUniqueId());
             PlayerView current = viewOf(p, nodes);
             guard.view(p.getUniqueId(), current);
             if (rules != null && !current.equals(previous)) rules.refresh(p);
             observeLimit(p, false);
-        }
+        });
     }
 
     /** The last {@code vystormprotect.limit.areas.<n>} seen for each player (read every 5 s while online). */
@@ -631,7 +660,7 @@ public final class ProtectPlugin implements Listener {
     static String manageNode(String area) { return "vystormprotect.manage." + area; }
 
     /** Saves the areas with a changed set of global groups. */
-    boolean commitGroups(CommandSender sender, Map<String, Group> next) {
+    synchronized boolean commitGroups(CommandSender sender, Map<String, Group> next) {
         return commit(sender, new LinkedHashMap<>(areas), new LinkedHashMap<>(next));
     }
 
@@ -656,7 +685,7 @@ public final class ProtectPlugin implements Listener {
         return true;
     }
 
-    boolean deleteGroup(CommandSender sender, String name) {
+    synchronized boolean deleteGroup(CommandSender sender, String name) {
         Group g = globalGroup(name);
         if (g == null) { lang.send(sender, "unknown-group", "group", name); return false; }
         Map<String, Group> copy = new LinkedHashMap<>(groups);
@@ -704,7 +733,7 @@ public final class ProtectPlugin implements Listener {
     }
 
     /** With the public regions (0.7.0): their changes are checked too ({@link SetRights#checkPublic}). */
-    boolean commit(CommandSender sender, Map<String, Area> next, Map<String, Group> nextGroups, Map<String, PublicRegion> nextPublics) {
+    synchronized boolean commit(CommandSender sender, Map<String, Area> next, Map<String, Group> nextGroups, Map<String, PublicRegion> nextPublics) {
         SetRights.Denial denied = SetRights.check(sender, areas, next, groups, nextGroups, Limits.radiusCap(sender, maxRadius(), managerRadius()));
         if (denied == null) denied = SetRights.checkPublic(sender, publics, nextPublics);
         if (denied != null) { SetRights.tell(lang, sender, denied); return false; }
@@ -728,12 +757,9 @@ public final class ProtectPlugin implements Listener {
             return false;
         }
         logAreaEdits(sender, next, nextGroups, nextPublics);
-        areas.clear();
-        areas.putAll(next);
-        groups.clear();
-        groups.putAll(nextGroups);
-        publics.clear();
-        publics.putAll(nextPublics);
+        areas = snapshot(next);
+        groups = snapshot(nextGroups);
+        publics = snapshot(nextPublics);
         apply();
         return true;
     }
@@ -788,7 +814,7 @@ public final class ProtectPlugin implements Listener {
     }
 
     /** Changes one area; null from the change leaves everything as it is. */
-    boolean change(CommandSender sender, String name, UnaryOperator<Area> change) {
+    synchronized boolean change(CommandSender sender, String name, UnaryOperator<Area> change) {
         Area a = area(name);
         if (a == null) { lang.send(sender, "unknown-area", "area", name); return false; }
         Area next = change.apply(a);
@@ -809,7 +835,7 @@ public final class ProtectPlugin implements Listener {
     }
 
     /** A new area; it gets the next creation number (it is the newest, so older areas it overlaps win there at equal priority). */
-    boolean add(CommandSender sender, Area a) {
+    synchronized boolean add(CommandSender sender, Area a) {
         Area numbered = a.created() > 0 ? a : a.withCreated(nextCreated());
         Map<String, Area> copy = new LinkedHashMap<>(areas);
         copy.put(numbered.name(), numbered);
@@ -818,7 +844,7 @@ public final class ProtectPlugin implements Listener {
         return true;
     }
 
-    boolean remove(CommandSender sender, String name) {
+    synchronized boolean remove(CommandSender sender, String name) {
         Map<String, Area> copy = new LinkedHashMap<>(areas);
         if (copy.remove(name) == null) { lang.send(sender, "unknown-area", "area", name); return false; }
         return withPluginRules(sender, pluginRules().without(name), () -> commit(sender, copy));
@@ -876,27 +902,27 @@ public final class ProtectPlugin implements Listener {
 
     /** Core sends no enter or leave event when regions change around a player who stands still: we compare ourselves. */
     private void reevaluate() {
-        for (Player p : Bukkit.getOnlinePlayers()) {
+        Collection<Area> all = areas.values();
+        tasks().eachPlayer(p -> {
             Location l = p.getLocation();
             Set<String> now = new HashSet<>();
-            for (Area a : areas.values()) if (a.world().equals(l.getWorld().getName()) && a.contains(l.getBlockX(), l.getBlockY(), l.getBlockZ())) now.add(a.name());
+            for (Area a : all) if (a.world().equals(l.getWorld().getName()) && a.contains(l.getBlockX(), l.getBlockY(), l.getBlockZ())) now.add(a.name());
             Set<String> before = inside.getOrDefault(p.getUniqueId(), Set.of());
             if (!now.equals(before)) queueTransition(p);
             Set<String> set = ConcurrentHashMap.newKeySet();
             set.addAll(now);
             inside.put(p.getUniqueId(), set);
-        }
+        });
     }
 
-    private final Map<UUID, Set<String>> pendingTransition = new HashMap<>();
+    private final Map<UUID, Set<String>> pendingTransition = new ConcurrentHashMap<>();
     private record Transition(Set<String> before, Set<String> after, long time) {}
-    private final Map<UUID, Transition> lastTransition = new HashMap<>();
+    private final Map<UUID, Transition> lastTransition = new ConcurrentHashMap<>();
 
     private void queueTransition(Player p) {
         UUID id = p.getUniqueId();
-        if (pendingTransition.containsKey(id)) return;
-        pendingTransition.put(id, Set.copyOf(inside.getOrDefault(id, Set.of())));
-        core.tasks().of(owner, "area-messages").later(1, () -> {
+        if (pendingTransition.putIfAbsent(id, Set.copyOf(inside.getOrDefault(id, Set.of()))) != null) return;
+        tasks().entityLater(p, 1, () -> {
             Set<String> before = pendingTransition.remove(id);
             if (before == null || !p.isOnline()) return;
             Set<String> after = inside.getOrDefault(id, Set.of());
@@ -916,7 +942,7 @@ public final class ProtectPlugin implements Listener {
         return current.stream().filter(n -> !other.contains(n)).map(this::area).filter(this::showsEntry).min(AreaIndex.ORDER).orElse(null);
     }
 
-    private final Map<UUID, Long> lastReminder = new java.util.HashMap<>();
+    private final Map<UUID, Long> lastReminder = new ConcurrentHashMap<>();
 
     private void remindBypass() {
         long now = System.currentTimeMillis();
@@ -1115,7 +1141,7 @@ public final class ProtectPlugin implements Listener {
     }
 
     /** Gives the area another name (the Core region id changes with it). */
-    boolean rename(CommandSender sender, String from, String to) {
+    synchronized boolean rename(CommandSender sender, String from, String to) {
         Area a = area(from);
         if (a == null) { lang.send(sender, "unknown-area", "area", from); return false; }
         String n = to == null ? "" : to.trim().toLowerCase(Locale.ROOT);
@@ -1610,7 +1636,7 @@ public final class ProtectPlugin implements Listener {
     }
 
     /** Changes the public region of one world; null from the change leaves everything as it is. */
-    boolean changePublic(CommandSender sender, String world, UnaryOperator<PublicRegion> change) {
+    synchronized boolean changePublic(CommandSender sender, String world, UnaryOperator<PublicRegion> change) {
         PublicRegion now = publicRegion(world);
         PublicRegion next = change.apply(now);
         if (next == null) return false;
@@ -1629,7 +1655,7 @@ public final class ProtectPlugin implements Listener {
     }
 
     /** "Copy to all worlds": the flags, groups and lists of this world to every other one; each keeps its own switch. */
-    boolean copyPublic(CommandSender sender, String world) {
+    synchronized boolean copyPublic(CommandSender sender, String world) {
         SetRights.Denial denied = SetRights.publicLock(sender);
         if (denied != null) { SetRights.tell(lang, sender, denied); return false; }
         PublicRegion from = publicRegion(world);
@@ -1898,14 +1924,21 @@ public final class ProtectPlugin implements Listener {
         if (a == null) { lang.send(p, "unknown-area", "area", name); return; }
         World w = Bukkit.getWorld(a.world());
         if (w == null) { lang.send(p, "no-world", "world", a.world()); return; }
+        float yaw = p.getLocation().getYaw(), pitch = p.getLocation().getPitch();
+        // the landing is read where the area lies (Folia: its region's thread), the player is moved on his own
+        Location column = new Location(w, a.x(), w.getMinHeight(), a.z());
+        if (Vystorm.vystorm_core.schedule.TaskGroup.owns(column)) teleport(p, a, w, yaw, pitch);
+        else tasks().region(column, () -> teleport(p, a, w, yaw, pitch));
+    }
+
+    private void teleport(Player p, Area a, World w, float yaw, float pitch) {
         int low = Math.max(w.getMinHeight() + 1, a.heightLimited() ? a.minY() : w.getMinHeight() + 1);
         int high = Math.min(w.getMaxHeight() - 2, a.heightLimited() ? a.maxY() : w.getMaxHeight() - 2);
         int y = Math.min(high, w.getHighestBlockYAt(a.x(), a.z()) + 1);
         while (y >= low && !PlayerRules.safeLanding(w, a.x(), y, a.z())) y--;
         if (y < low) { lang.send(p, "target-unavailable", "area", a.name()); return; }
-        if (p.teleport(new Location(w, a.x() + 0.5, y, a.z() + 0.5, p.getLocation().getYaw(), p.getLocation().getPitch())))
-            lang.send(p, "tp-done", "area", a.name());
-        else lang.send(p, "target-unavailable", "area", a.name());
+        Location to = new Location(w, a.x() + 0.5, y, a.z() + 0.5, yaw, pitch);
+        tasks().runFor(p, () -> move(p, to).thenAccept(moved -> lang.send(p, moved ? "tp-done" : "target-unavailable", "area", a.name())));
     }
 
     void delete(CommandSender sender, String name, boolean confirmed) {
@@ -1980,6 +2013,7 @@ public final class ProtectPlugin implements Listener {
 
     void fixFlight(CommandSender sender, String who) {
         if (rules == null) return;
+        if (Vystorm.vystorm_core.schedule.TaskGroup.regionThreaded()) { fixFlightPerPlayer(sender, who); return; }
         List<Player> targets;
         if (who.equalsIgnoreCase("all-online")) targets = new ArrayList<>(Bukkit.getOnlinePlayers());
         else {
@@ -1987,7 +2021,10 @@ public final class ProtectPlugin implements Listener {
             if (one == null) { lang.send(sender, "fixflight-offline", "player", who); return; }
             targets = List.of(one);
         }
-        PlayerRules.FlightFix fix = rules.fixFlight(targets);
+        reportFix(sender, rules.fixFlight(targets));
+    }
+
+    private void reportFix(CommandSender sender, PlayerRules.FlightFix fix) {
         if (fix.nothing()) { lang.send(sender, "fixflight-none"); return; }
         if (!fix.taken().isEmpty()) {
             lang.send(sender, "fixflight-done", "count", fix.taken().size(), "players", String.join(", ", fix.taken()));
@@ -1997,6 +2034,32 @@ public final class ProtectPlugin implements Listener {
             lang.send(sender, "fixflight-recorded", "count", fix.recorded().size(), "players", String.join(", ", fix.recorded()));
             owner.getLogger().info(sender.getName() + " counted the flight of " + String.join(", ", fix.recorded()) + " as granted by the area they stand in; it ends when they leave (/protect fixflight).");
         }
+    }
+
+    /** Folia: each player's flight is checked on his own thread; the answer counts them all once every one is done. */
+    private void fixFlightPerPlayer(CommandSender sender, String who) {
+        List<Player> targets;
+        if (who.equalsIgnoreCase("all-online")) targets = new ArrayList<>(Bukkit.getOnlinePlayers());
+        else {
+            Player one = Bukkit.getPlayerExact(who);
+            if (one == null) { lang.send(sender, "fixflight-offline", "player", who); return; }
+            targets = List.of(one);
+        }
+        if (targets.isEmpty()) { lang.send(sender, "fixflight-none"); return; }
+        List<String> taken = java.util.Collections.synchronizedList(new ArrayList<>());
+        List<String> recorded = java.util.Collections.synchronizedList(new ArrayList<>());
+        java.util.concurrent.atomic.AtomicInteger left = new java.util.concurrent.atomic.AtomicInteger(targets.size());
+        Runnable done = () -> {
+            if (left.decrementAndGet() != 0) return;
+            tasks().runGlobal(() -> reportFix(sender, new PlayerRules.FlightFix(List.copyOf(taken), List.copyOf(recorded))));
+        };
+        for (Player p : targets) tasks().entityLater(p, 0, () -> {
+            try {
+                PlayerRules.FlightFix fix = rules.fixFlight(List.of(p));
+                taken.addAll(fix.taken());
+                recorded.addAll(fix.recorded());
+            } finally { done.run(); }
+        }, done);
     }
 
     void reload(CommandSender sender) {

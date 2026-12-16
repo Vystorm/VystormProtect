@@ -265,7 +265,11 @@ final class ProtectHandlers {
         String cause = name(e.getCause());
         Flag flag;
         if (player != null) flag = Flag.BUILD;
-        else if (cause.equals("EXPLOSION")) flag = Flag.EXPLOSIONS_BLOCKS;
+        else if (cause.equals("EXPLOSION")) {
+            // the exploding thing decides (creeper, TNT, end crystal ...); explosions-blocks always counts too
+            if (explosionDenied(remover == null ? Flag.EXPLOSIONS_BLOCKS : explosionFlag(remover), e.getEntity())) e.setCancelled(true);
+            return;
+        }
         else if (remover != null) flag = Flag.ENTITY_GRIEF;
         else return;   // physics, obstruction: vanilla
         if (denied(player, flag, e.getEntity())) { e.setCancelled(true); tell(player); }
@@ -377,7 +381,9 @@ final class ProtectHandlers {
         String state = name(e.getState());
         boolean deny = switch (state) {
             case "FISHING" -> denied(p, Flag.FISHING, p) || denied(p, Flag.FISHING, e.getHook());
-            case "CAUGHT_ENTITY" -> e.getCaught() != null && denied(p, Flag.FISHING, e.getCaught());
+            // pulling an item frame, painting or armour stand off its place is changing it, not fishing (0.10.0)
+            case "CAUGHT_ENTITY" -> e.getCaught() != null && (denied(p, Flag.FISHING, e.getCaught())
+                    || decoration(e.getCaught()) && denied(p, Flag.FRAMES_STANDS, e.getCaught()));
             default -> false;
         };
         if (deny) { e.setCancelled(true); tell(p); }
@@ -404,9 +410,17 @@ final class ProtectHandlers {
             return;
         }
         if (victim instanceof ItemFrame || victim instanceof ArmorStand) {
-            Flag flag = attacker != null ? Flag.FRAMES_STANDS : name(e.getCause()).contains("EXPLOSION") ? Flag.EXPLOSIONS_BLOCKS
-                    : damager != null ? Flag.ENTITY_GRIEF : null;
+            if (attacker == null && name(e.getCause()).contains("EXPLOSION")) {
+                if (explosionDenied(damager == null ? Flag.EXPLOSIONS_BLOCKS : explosionFlag(damager), victim)) e.setCancelled(true);
+                return;
+            }
+            Flag flag = attacker != null ? Flag.FRAMES_STANDS : damager != null ? Flag.ENTITY_GRIEF : null;
             if (flag != null && denied(attacker, flag, victim)) { e.setCancelled(true); tell(attacker); }
+            return;
+        }
+        if (isCrystal(victim)) {
+            // an end crystal explodes when hit: a stranger, an arrow or a nearby blast may not set it off here (0.10.0)
+            if (denied(attacker, Flag.END_CRYSTALS, victim) && !guard.bypasses(attacker)) { e.setCancelled(true); tell(attacker); }
             return;
         }
         if (attacker == null) return;
@@ -521,11 +535,23 @@ final class ProtectHandlers {
         return switch (type(source)) {
             case "CREEPER" -> Flag.CREEPER_BLOCKS;
             case "TNT", "TNT_MINECART" -> Flag.TNT;
+            case "END_CRYSTAL", "ENDER_CRYSTAL" -> Flag.END_CRYSTALS;
             case "WITHER", "WITHER_SKULL" -> Flag.WITHER_BLOCKS;
             case "ENDER_DRAGON" -> Flag.DRAGON_BLOCKS;
-            default -> source instanceof Fireball ball && ball.getShooter() instanceof Ghast ? Flag.GHAST_BLOCKS : Flag.EXPLOSIONS_BLOCKS;
+            default -> isCrystal(source) ? Flag.END_CRYSTALS
+                    : source instanceof Fireball ball && ball.getShooter() instanceof Ghast ? Flag.GHAST_BLOCKS : Flag.EXPLOSIONS_BLOCKS;
         };
     }
+
+    /** An explosion's own flag, and explosions-blocks too when that flag belongs to the mob griefing family. */
+    private boolean explosionDenied(Flag own, Entity at) {
+        return denied(null, own, at) || own.parent() == Flag.ENTITY_GRIEF && denied(null, Flag.EXPLOSIONS_BLOCKS, at);
+    }
+
+    static boolean isCrystal(Entity e) { return e instanceof org.bukkit.entity.EnderCrystal; }
+
+    /** Item frames, paintings and armour stands. */
+    static boolean decoration(Entity e) { return e instanceof org.bukkit.entity.Hanging || e instanceof ArmorStand; }
 
     private void filter(List<Block> blocks, Flag own) {
         if (!guard.active()) return;

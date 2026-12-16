@@ -133,7 +133,9 @@ enum Flag {
     MUSHROOM_SPREAD("mushroom-spread", Group.WORLD, false, false, null),
     CROP_GROWTH("crop-growth", Group.WORLD, false, false, null),
     CORAL_DEATH("coral-death", Group.WORLD, false, false, null),
-    BLOCK_FADE("block-fade", Group.WORLD, false, false, null);
+    BLOCK_FADE("block-fade", Group.WORLD, false, false, null),
+    // ---- 0.10.0: end crystals (WorldGuard users asked for this for years) ----
+    END_CRYSTALS("end-crystals", Group.ENVIRONMENT, false, false, "explosions-blocks");
 
     /** Flags where ALLOW switches something on for the player (they deny nothing). */
     static final java.util.Set<Flag> TURNS_ON = java.util.EnumSet.of(INVINCIBLE, KEEP_INVENTORY, KEEP_XP, FLIGHT);

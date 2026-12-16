@@ -371,6 +371,7 @@ group:
   creatures: "Animals and villagers"
   world: "World and nature"
 flag:
+  end-crystals: "End crystals"
   build: "Build and break"
   crop-trample: "Trample crops"
   vehicles-break: "Break boats and minecarts"
@@ -486,6 +487,7 @@ flag:
   coral-death: "Coral dies"
   block-fade: "Other blocks fade"
 flag-desc:
+  end-crystals: "End crystals exploding: nobody can set one off here, and their blasts break no blocks"
   build: "Placing, breaking, buckets, signs, paintings and item frames"
   crop-trample: "Players and mobs trampling farmland and eggs"
   vehicles-break: "Players breaking boats and minecarts"

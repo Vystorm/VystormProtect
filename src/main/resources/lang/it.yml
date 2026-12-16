@@ -371,6 +371,7 @@ group:
   creatures: "Animali e abitanti"
   world: "Mondo e natura"
 flag:
+  end-crystals: "Cristalli dell'End"
   build: "Costruire e rompere"
   crop-trample: "Calpestare i raccolti"
   vehicles-break: "Rompere barche e carrelli"
@@ -486,6 +487,7 @@ flag:
   coral-death: "I coralli muoiono"
   block-fade: "Gli altri blocchi svaniscono"
 flag-desc:
+  end-crystals: "Esplosioni dei cristalli dell'End: qui nessuno può farne esplodere uno e le loro esplosioni non rompono blocchi"
   build: "Piazzare, rompere, secchi, cartelli, quadri e cornici"
   crop-trample: "Giocatori e mob che calpestano i campi coltivati e le uova"
   vehicles-break: "Giocatori che rompono barche e carrelli"

@@ -1,6 +1,6 @@
 # Vystorm Protect
 
-Free spawn and area protection for Paper 1.20.6 to 26.x, Java 21 or newer (the build compiles it against the Paper 1.20.6 API). Checked on Purpur 26.3, Paper 1.20.6 and Spigot 26.2. It needs [Vystorm Core](https://www.spigotmc.org/resources/139848/) 0.71.0 or newer (free); with an older Core it stays off and says so in one console line.
+Free spawn and area protection for Paper 1.20.6 to 26.x, Java 21 or newer (the build compiles it against the Paper 1.20.6 API). Checked on Purpur 26.3, Paper 1.20.6 and Spigot 26.2; it also runs on Folia. It needs [Vystorm Core](https://www.spigotmc.org/resources/139848/) 0.88.0 or newer (free); with an older Core it stays off and says so in one console line.
 
 Everything is done in one menu: type `/protect`.
 
@@ -148,7 +148,7 @@ Parent permissions (default false; granting or negating one grants or negates al
 | `vystormprotect.flag.category.creatures` | Every flag of the menu group creatures except the admin-grade ones: `villager-trading`, `shearing`, `milking`, `leash`, `name-tag` |
 | `vystormprotect.flag.category.combat` | Every flag of the menu group combat except the admin-grade ones: `pvp`, `damage`, `animals-hurt`, `hunger`, `hurt-villagers`, `hurt-monsters`, `hurt-golems` |
 | `vystormprotect.flag.category.mobs` | Every flag of the menu group mobs except the admin-grade ones: `monster-spawn`, `entity-grief`, `phantom-spawn`, `patrol-spawn`, `animal-spawn`, `trader-spawn`, `raids`, `creeper-blocks`, `enderman-pickup`, `wither-blocks`, `ghast-blocks`, `dragon-blocks`, `ravager-blocks`, `zombie-doors`, `silverfish-blocks`, `snow-golem-trail`, `mob-pickup`, `villager-farming`, `sheep-eat-grass` |
-| `vystormprotect.flag.category.environment` | Every flag of the menu group environment except the admin-grade ones: `explosions-blocks`, `fire`, `fluid-inflow`, `pistons-cross`, `dispense-in`, `hopper-out`, `portals-create`, `leaf-decay`, `winter`, `tnt`, `lava-fire`, `lightning-fire`, `lightning`, `portal-use`, `falling-blocks-in`, `growth-in`, `sponges-in`, `dragon-egg` |
+| `vystormprotect.flag.category.environment` | Every flag of the menu group environment except the admin-grade ones: `explosions-blocks`, `fire`, `fluid-inflow`, `pistons-cross`, `dispense-in`, `hopper-out`, `portals-create`, `leaf-decay`, `winter`, `tnt`, `lava-fire`, `lightning-fire`, `lightning`, `portal-use`, `falling-blocks-in`, `growth-in`, `sponges-in`, `dragon-egg`, `end-crystals` |
 | `vystormprotect.flag.category.world` | Every flag of the menu group world except the admin-grade ones: `ice-form`, `ice-melt`, `snow-form`, `snow-melt`, `frost-walker`, `grass-spread`, `mycelium-spread`, `vine-spread`, `sculk-spread`, `mushroom-spread`, `crop-growth`, `coral-death`, `block-fade` |
 | `vystormprotect.flag.category.movement` | Every flag of the menu group movement except the admin-grade ones: `elytra`, `pearls`, `entry`, `exit`, `entry-vehicle`, `exit-vehicle`, `entry-teleport`, `exit-teleport`, `chorus-fruit`, `riptide`, `vehicle-place`, `mount` |
 | `vystormprotect.flag.category.player` | Every flag of the menu group player except the admin-grade ones: `fall-damage`, `chat-send`, `chat-receive` |
@@ -353,6 +353,7 @@ Added in 0.4.0:
 | `villager-farming` | `entity-grief` | Farmer villagers harvesting and planting |
 | `sheep-eat-grass` | `entity-grief` | Sheep turning grass into dirt |
 | `tnt` | `explosions-blocks` | TNT and TNT minecarts breaking blocks; TNT cannot be lit inside |
+| `end-crystals` | `explosions-blocks` | End crystals exploding: nobody can set one off here (hits, arrows, other blasts), and their blasts break no blocks, item frames or armour stands |
 | `lava-fire` | `fire` | Lava setting the blocks next to it on fire |
 | `lightning-fire` | `fire` | Fire where lightning strikes |
 | `lightning` |  | Lightning from storms and channeling tridents; `/summon` and plugins still strike |

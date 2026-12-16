@@ -188,10 +188,11 @@ final class AreaChest implements InventoryHolder {
         if (action != null) actions.put(slot, action);
     }
 
-    private static void later(ProtectPlugin plugin, Runnable task) { plugin.core().tasks().of(plugin.owner, "menu").later(1, task); }
+    /** Next tick on the viewer's own thread (Folia: his region; else the main thread). */
+    private static void later(ProtectPlugin plugin, Player viewer, Runnable task) { plugin.tasks().entityLater(viewer, 1, task); }
 
     /** Reopens the one menu (the screen if the client can show it now, else this chest). */
-    private static void again(ProtectPlugin plugin, Player p) { later(plugin, () -> plugin.panels().open(p)); }
+    private static void again(ProtectPlugin plugin, Player p) { later(plugin, p, () -> plugin.panels().open(p)); }
 
     /** The one menu as a chest: the selected area's page, or the list when nothing is selected. */
     static void open(ProtectPlugin plugin, Player p) {
@@ -266,7 +267,7 @@ final class AreaChest implements InventoryHolder {
                 case "hint-spawn" -> chest.put(s.index(), item(plugin, Material.BEACON, lang.component(p, "hint.spawn", "radius", plugin.defaultRadius()), List.of(lang.component(p, "hint.spawn-hover"))),
                         (v, c) -> { if (ProtectPanels.admin(v)) { plugin.protectSpawn(v, plugin.defaultRadius()); state.select(v.getUniqueId(), plugin.spawnName(v.getWorld().getName())); } again(plugin, v); });
                 case "hint-choose" -> chest.put(s.index(), item(plugin, Material.COMPASS, lang.component(p, "hint.choose"), List.of(lang.component(p, "hint.choose-hover"))),
-                        (v, c) -> later(plugin, () -> { v.closeInventory(); if (ProtectPanels.admin(v)) plugin.askSpawnRadius(v); }));
+                        (v, c) -> later(plugin, v, () -> { v.closeInventory(); if (ProtectPanels.admin(v)) plugin.askSpawnRadius(v); }));
                 case "hint-later" -> chest.put(s.index(), item(plugin, Material.GRAY_DYE, lang.component(p, "hint.later"), List.of(lang.component(p, "hint.later-hover"))),
                         (v, c) -> { plugin.dismissHint(v); again(plugin, v); });
                 case "bypass" -> {
@@ -276,17 +277,17 @@ final class AreaChest implements InventoryHolder {
                             (v, c) -> { plugin.bypass(v); again(plugin, v); });
                 }
                 case "new" -> chest.put(s.index(), item(plugin, Material.NAME_TAG, lang.component(p, "menu.new"), List.of(lang.component(p, "menu.new-desc", "radius", plugin.defaultRadius()))),
-                        (v, c) -> later(plugin, () -> { v.closeInventory(); plugin.newAreaHere(v); }));
+                        (v, c) -> later(plugin, v, () -> { v.closeInventory(); plugin.newAreaHere(v); }));
                 case "spawn" -> chest.put(s.index(), item(plugin, Material.BEACON, lang.component(p, "menu.spawn"), List.of(lang.component(p, "hint.spawn-hover"))),
                         (v, c) -> { if (ProtectPanels.admin(v)) { plugin.protectSpawn(v, plugin.defaultRadius()); state.select(v.getUniqueId(), plugin.spawnName(v.getWorld().getName())); } again(plugin, v); });
-                case "close" -> chest.put(s.index(), item(plugin, Material.BARRIER, lang.component(p, "menu.close"), null), (v, c) -> later(plugin, v::closeInventory));
+                case "close" -> chest.put(s.index(), item(plugin, Material.BARRIER, lang.component(p, "menu.close"), null), (v, c) -> later(plugin, v, v::closeInventory));
                 default -> {
                     if (s.action().startsWith("switch.")) {
                         Feature f = Feature.valueOf(s.action().substring(7).toUpperCase(java.util.Locale.ROOT));
                         boolean on = plugin.saved(f);
                         chest.put(s.index(), item(plugin, on ? Material.LIME_DYE : Material.GRAY_DYE, lang.component(p, f.label()),
                                 List.of(lang.component(p, on ? "menu.is-on" : "menu.is-off"), lang.component(p, f != Feature.PROTECTION && !plugin.on(Feature.PROTECTION) ? "qol.requires-protection" : f.description()))),
-                                (v, c) -> later(plugin, () -> plugin.menuFeature(v, f, !on)));
+                                (v, c) -> later(plugin, v, () -> plugin.menuFeature(v, f, !on)));
                     }
                 }
             }
@@ -295,14 +296,14 @@ final class AreaChest implements InventoryHolder {
     }
 
     private void button(ProtectPlugin plugin, Player p, int slot, Material icon, String label, Runnable run) {
-        put(slot, item(plugin, icon, plugin.lang().component(p, label), null), (v, click) -> later(plugin, run));
+        put(slot, item(plugin, icon, plugin.lang().component(p, label), null), (v, click) -> later(plugin, v, run));
     }
 
     private void pageControls(ProtectPlugin plugin, Player p, ChestPage page, int slot, String label, Runnable draw) {
         if (page.index > 0) button(plugin, p, slot, Material.ARROW, "qol.previous", () -> { page.index--; draw.run(); });
         Component title = plugin.lang().component(p, "qol.search", "list", plugin.lang().plain(p, label));
         put(slot + 1, item(plugin, Material.SPYGLASS, title, List.of(Component.text((page.index + 1) + "/" + page.pages + " " + page.search))),
-                (v, click) -> later(plugin, () -> plugin.core().dialogs().prompt(plugin.owner, v, plugin.lang().ref(label), plugin.lang().ref("menu.filter-hint"), page.search,
+                (v, click) -> later(plugin, v, () -> plugin.core().dialogs().prompt(plugin.owner, v, plugin.lang().ref(label), plugin.lang().ref("menu.filter-hint"), page.search,
                         value -> { page.search(value); draw.run(); }, draw, Player::isOnline)));
         if (page.index + 1 < page.pages) button(plugin, p, slot + 2, Material.ARROW, "qol.next", () -> { page.index++; draw.run(); });
     }
@@ -315,7 +316,7 @@ final class AreaChest implements InventoryHolder {
         ChestPage page = plugin.panels().state().chestPage(p.getUniqueId(), id);
         int slot = 0;
         for (Choice row : page.slice(choices, NAV, Choice::name))
-            chest.put(slot++, item(plugin, row.icon(), Component.text(row.name()), null), (v, c) -> later(plugin, row.pick()));
+            chest.put(slot++, item(plugin, row.icon(), Component.text(row.name()), null), (v, c) -> later(plugin, v, row.pick()));
         chest.pageControls(plugin, p, page, 48, label, draw);
         chest.button(plugin, p, NAV, Material.ARROW, "qol.back", back);
         if (add != null) chest.button(plugin, p, 53, Material.EMERALD, addLabel, add);
@@ -481,7 +482,7 @@ final class AreaChest implements InventoryHolder {
             switch (s.action()) {
                 case "rename" -> { adminOnly = true;
                     icon = item(plugin, Material.NAME_TAG, lang.component(p, "menu.rename"), List.of(Component.text(name), Component.text(ProtectPlugin.renameNodes(lang, p, a)), lang.component(p, "menu.click-type")));
-                    guarded = (v, c) -> later(plugin, () -> { v.closeInventory();
+                    guarded = (v, c) -> later(plugin, v, () -> { v.closeInventory();
                         prompt(plugin, v, name, "menu.rename", name, text -> {
                             String n = text == null ? "" : text.trim().toLowerCase(java.util.Locale.ROOT);
                             if (n.equals(name)) return null;
@@ -498,7 +499,7 @@ final class AreaChest implements InventoryHolder {
                     guarded = (v, c) -> { plugin.change(v, name, x -> x.withRadius(step(x.radius(), c, SetRights.radiusMax(x, plugin.maxRadius(), Limits.radiusCap(v, plugin.maxRadius(), plugin.managerRadius()))))); refresh.run(); }; }
                 case "radius-exact" -> { icon = item(plugin, Material.OAK_SIGN, lang.component(p, "menu.radius-exact"),
                         withLock(List.of(Component.text(String.valueOf(a.radius())), lang.component(p, "menu.click-type")), locked));
-                    guarded = (v, c) -> later(plugin, () -> { v.closeInventory();
+                    guarded = (v, c) -> later(plugin, v, () -> { v.closeInventory();
                         promptNumber(plugin, v, name, "prompt.radius", a.radius(), 0, SetRights.radiusMax(plugin.area(name), plugin.maxRadius(), Limits.radiusCap(v, plugin.maxRadius(), plugin.managerRadius())), r -> x -> x.withRadius(r)); }); }
                 case "centre" -> { icon = item(plugin, Material.COMPASS, lang.component(p, "menu.centre"), withLock(List.of(lang.component(p, "menu.centre-now", "x", a.x(), "z", a.z(), "world", a.world())), locked));
                     guarded = (v, c) -> { Location l = v.getLocation(); plugin.change(v, name, x -> x.withCentre(l.getWorld().getName(), l.getBlockX(), l.getBlockZ())); refresh.run(); }; }
@@ -506,9 +507,9 @@ final class AreaChest implements InventoryHolder {
                         withLock(List.of(a.heightLimited() ? Component.text(a.minY() + " .. " + a.maxY()) : lang.component(p, "height-none"), lang.component(p, "menu.click-switch")), locked));
                     guarded = (v, c) -> { int y = v.getLocation().getBlockY(); plugin.change(v, name, x -> x.heightLimited() ? x.withoutHeight() : x.withHeight(y - 8, y + 32)); refresh.run(); }; }
                 case "min-y" -> { icon = item(plugin, Material.STONE_SLAB, lang.component(p, "menu.min-y"), withLock(List.of(Component.text(String.valueOf(a.minY())), lang.component(p, "menu.click-type")), locked));
-                    guarded = (v, c) -> later(plugin, () -> { v.closeInventory(); promptNumber(plugin, v, name, "menu.min-y", a.minY(), -2048, 4095, y -> x -> x.withHeight(y, x.maxY())); }); }
+                    guarded = (v, c) -> later(plugin, v, () -> { v.closeInventory(); promptNumber(plugin, v, name, "menu.min-y", a.minY(), -2048, 4095, y -> x -> x.withHeight(y, x.maxY())); }); }
                 case "max-y" -> { icon = item(plugin, Material.SMOOTH_STONE_SLAB, lang.component(p, "menu.max-y"), withLock(List.of(Component.text(String.valueOf(a.maxY())), lang.component(p, "menu.click-type")), locked));
-                    guarded = (v, c) -> later(plugin, () -> { v.closeInventory(); promptNumber(plugin, v, name, "menu.max-y", a.maxY(), -2048, 4095, y -> x -> x.withHeight(x.minY(), y)); }); }
+                    guarded = (v, c) -> later(plugin, v, () -> { v.closeInventory(); promptNumber(plugin, v, name, "menu.max-y", a.maxY(), -2048, 4095, y -> x -> x.withHeight(x.minY(), y)); }); }
                 case "kind" -> { adminOnly = true; icon = item(plugin, Material.BEACON, lang.component(p, "menu.kind"),
                         List.of(lang.component(p, "kind." + a.kind()), lang.component(p, "menu.kind-desc"), lang.component(p, "menu.click-switch")));
                     guarded = (v, c) -> { plugin.change(v, name, x -> x.withKind(x.kind().equals("spawn") ? "safe" : "spawn")); refresh.run(); }; }
@@ -518,7 +519,7 @@ final class AreaChest implements InventoryHolder {
                         if (c != null && c.isRightClick()) {
                             plugin.change(v, name, x -> x.withPriority(Area.defaultPriority(x.kind())));
                             refresh.run();
-                        } else later(plugin, () -> { v.closeInventory(); promptNumber(plugin, v, name, "menu.priority", a.priority(), 0, Area.MAX_PRIORITY, n -> x -> x.withPriority(n)); });
+                        } else later(plugin, v, () -> { v.closeInventory(); promptNumber(plugin, v, name, "menu.priority", a.priority(), 0, Area.MAX_PRIORITY, n -> x -> x.withPriority(n)); });
                     }; }
                 case "yield-estate" -> { boolean on = a.yieldTo().contains("estate");
                     icon = item(plugin, on ? Material.LIME_DYE : Material.GRAY_DYE, lang.component(p, "menu.yield"), withLock(List.of(lang.component(p, on ? "menu.is-on" : "menu.is-off"), lang.component(p, "menu.yield-desc")), locked));
@@ -529,7 +530,7 @@ final class AreaChest implements InventoryHolder {
                     }); refresh.run(); }; }
                 case "difficulty" -> { icon = item(plugin, Material.IRON_SWORD, lang.component(p, "menu.difficulty"),
                         withLock(List.of(Component.text(a.difficulty().isEmpty() ? "-" : a.difficulty()), lang.component(p, "menu.click-type")), locked));
-                    guarded = (v, c) -> later(plugin, () -> { v.closeInventory(); prompt(plugin, v, name, "menu.difficulty-hint", a.difficulty(), text -> {
+                    guarded = (v, c) -> later(plugin, v, () -> { v.closeInventory(); prompt(plugin, v, name, "menu.difficulty-hint", a.difficulty(), text -> {
                         String d = text == null ? "" : text.trim();
                         if (d.length() > 48) return lang.plain(v, "difficulty-long");
                         plugin.change(v, name, x -> x.withDifficulty(d));
@@ -584,7 +585,7 @@ final class AreaChest implements InventoryHolder {
                         if (c != null && c.isShiftClick() && c.isRightClick() && own && !Group.builtIn(g)) {
                             SetRights.Denial no = SetRights.editLock(v, SetRights.Edit.GROUPS);
                             if (no != null) { SetRights.tell(lang, v, no); return; }
-                            later(plugin, () -> { v.closeInventory();
+                            later(plugin, v, () -> { v.closeInventory();
                                 plugin.core().dialogs().confirm(plugin.owner, v, lang.ref("menu.group-delete"), lang.plain(v, "menu.group-delete-question", "group", gk),
                                         () -> { plugin.change(v, name, x -> x.withoutGroup(gk)); again(plugin, v); }, () -> again(plugin, v),
                                         viewer -> ProtectPanels.allowed(viewer, plugin.area(name), false)); });
@@ -594,7 +595,7 @@ final class AreaChest implements InventoryHolder {
                             if (!own && !ProtectPanels.admin(v)) return;
                             SetRights.Denial no = own ? SetRights.editLock(v, Group.builtIn(g) ? SetRights.Edit.PEOPLE : SetRights.Edit.GROUPS) : null;
                             if (no != null) { SetRights.tell(lang, v, no); return; }
-                            later(plugin, () -> { v.closeInventory(); plugin.askGroupPlayer(v, own ? name : null, gk); });
+                            later(plugin, v, () -> { v.closeInventory(); plugin.askGroupPlayer(v, own ? name : null, gk); });
                             return;
                         }
                         state.subject(v.getUniqueId(), own ? Subject.own(gk) : Subject.global(gk));
@@ -603,7 +604,7 @@ final class AreaChest implements InventoryHolder {
                     };
                 }
                 case "group-new" -> { icon = item(plugin, Material.LOOM, lang.component(p, "menu.group-new"), withLock(List.of(lang.component(p, "menu.group-new-desc")), locked));
-                    guarded = (v, c) -> later(plugin, () -> { v.closeInventory(); plugin.askGroupName(v, name); }); }
+                    guarded = (v, c) -> later(plugin, v, () -> { v.closeInventory(); plugin.askGroupName(v, name); }); }
                 case "rule" -> {
                     Rule r = Rule.byKey(s.key());
                     String now = a.value(r);
@@ -619,11 +620,11 @@ final class AreaChest implements InventoryHolder {
                                     () -> { plugin.change(v, name, x -> x.withValue(r, value)); refresh.run(); })).toList();
                             Runnable[] draw = new Runnable[1];
                             draw[0] = () -> choose(plugin, v, "values/" + r.key, "rule." + r.key, choices, draw[0], refresh, null, null);
-                            later(plugin, draw[0]);
+                            later(plugin, v, draw[0]);
                             return;
                         }
                         if (place) { String here = ProtectPlugin.here(v); if (here == null) { lang.send(v, "location-invalid"); return; } plugin.change(v, name, x -> x.withValue(r, here)); refresh.run(); return; }
-                        later(plugin, () -> { v.closeInventory(); prompt(plugin, v, name, "rule." + r.key, now, text -> {
+                        later(plugin, v, () -> { v.closeInventory(); prompt(plugin, v, name, "rule." + r.key, now, text -> {
                             String norm = r.normalise(text);
                             if (norm == null) return lang.plain(v, r.type == Rule.Type.TEXT ? "rule-long" : "rule-range", "rule", r.key, "allowed", r.type == Rule.Type.LOCATION ? lang.plain(v, "location-example") : r.problem());
                             plugin.change(v, name, x -> x.withValue(r, norm));
@@ -642,7 +643,7 @@ final class AreaChest implements InventoryHolder {
                     icon = item(plugin, Material.CHEST, lang.component(p, "list." + r.key), withLock(lore, locked));
                     guarded = (v, c) -> {
                         if (c != null && c.isShiftClick() && r.moded) { plugin.change(v, name, x -> x.withList(r, x.list(r).withAllow(!x.list(r).allow()))); refresh.run(); return; }
-                        later(plugin, () -> entries(plugin, v, name, false, r));
+                        later(plugin, v, () -> entries(plugin, v, name, false, r));
                     };
                 }
                 case "flag" -> { Flag f = s.flag(); FlagState st = plugin.panels().stateFor(area, who, f);
@@ -674,7 +675,7 @@ final class AreaChest implements InventoryHolder {
                             return;
                         }
                         if (c != null && c.isRightClick()) {
-                            later(plugin, () -> { v.closeInventory();
+                            later(plugin, v, () -> { v.closeInventory();
                                 plugin.core().dialogs().confirm(plugin.owner, v, lang.ref("menu.remove-title"), lang.plain(v, "menu.remove-question", "player", m.name(), "area", name),
                                         () -> { plugin.change(v, name, x -> x.withoutMember(id)); again(plugin, v); }, () -> again(plugin, v),
                                         viewer -> ProtectPanels.allowed(viewer, plugin.area(name), false)); });
@@ -689,30 +690,30 @@ final class AreaChest implements InventoryHolder {
                     guarded = (v, c) -> { plugin.addMember(v, name, id, online, Member.Role.BUILDER); refresh.run(); }; }
                 case "add-name" -> { icon = picker ? item(plugin, Material.PLAYER_HEAD, lang.component(p, "menu.add-pick"), withLock(List.of(lang.component(p, "menu.add-pick-desc")), locked))
                         : item(plugin, Material.WRITABLE_BOOK, lang.component(p, "menu.add-name"), withLock(List.of(lang.component(p, "menu.add-name-desc")), locked));
-                    guarded = (v, c) -> later(plugin, () -> { v.closeInventory(); plugin.addPlayers(v, name); }); }
+                    guarded = (v, c) -> later(plugin, v, () -> { v.closeInventory(); plugin.addPlayers(v, name); }); }
                 case "preset" -> { String chosen = state.preset(me);
                     icon = item(plugin, Material.BOOK, lang.component(p, "menu.preset"), List.of(lang.component(p, "preset." + chosen), lang.component(p, "menu.click-switch")));
                     guarded = (v, c) -> { state.nextPreset(v.getUniqueId()); refresh.run(); }; }
                 case "preset-apply" -> { String chosen = state.preset(me);
                     icon = item(plugin, Material.WRITABLE_BOOK, lang.component(p, "menu.preset-apply", "preset", lang.plain(p, "preset." + chosen)), withLock(null, locked));
-                    guarded = (v, c) -> later(plugin, () -> { v.closeInventory();
+                    guarded = (v, c) -> later(plugin, v, () -> { v.closeInventory();
                         plugin.core().dialogs().confirm(plugin.owner, v, lang.ref("menu.preset-confirm-title"),
                                 ProtectPlugin.presetConfirmation(lang, v, name, chosen),
                                 () -> { plugin.change(v, name, x -> x.withFlags(Presets.of(chosen))); again(plugin, v); },
                                 () -> again(plugin, v), viewer -> ProtectPanels.allowed(viewer, plugin.area(name), false)); }); }
                 case "show" -> { icon = item(plugin, Material.GLOWSTONE_DUST, lang.component(p, "menu.show"), null);
-                    guarded = (v, c) -> later(plugin, () -> { v.closeInventory(); plugin.show(v, name); }); }
+                    guarded = (v, c) -> later(plugin, v, () -> { v.closeInventory(); plugin.show(v, name); }); }
                 case "tp" -> { adminOnly = true; icon = item(plugin, Material.ENDER_PEARL, lang.component(p, "menu.tp"), null);
-                    guarded = (v, c) -> later(plugin, () -> { v.closeInventory(); plugin.teleport(v, name); }); }
+                    guarded = (v, c) -> later(plugin, v, () -> { v.closeInventory(); plugin.teleport(v, name); }); }
                 case "delete" -> { adminOnly = true; icon = item(plugin, Material.TNT, lang.component(p, "menu.delete"), null);
-                    guarded = (v, c) -> later(plugin, () -> { v.closeInventory();
+                    guarded = (v, c) -> later(plugin, v, () -> { v.closeInventory();
                         plugin.core().dialogs().confirm(plugin.owner, v, lang.ref("delete.title"), lang.plain(v, "delete.question", "area", name),
                                 () -> { if (plugin.remove(v, name)) state.select(v.getUniqueId(), null); again(plugin, v); },
                                 () -> again(plugin, v), ProtectPanels::admin); }); }
                 case "list" -> { icon = item(plugin, Material.ARROW, lang.component(p, "menu.areas"), null);
-                    guarded = (v, c) -> { state.select(v.getUniqueId(), null); later(plugin, () -> openList(plugin, v)); }; }
+                    guarded = (v, c) -> { state.select(v.getUniqueId(), null); later(plugin, v, () -> openList(plugin, v)); }; }
                 case "close" -> { icon = item(plugin, Material.BARRIER, lang.component(p, "menu.close"), null);
-                    guarded = (v, c) -> later(plugin, v::closeInventory); }
+                    guarded = (v, c) -> later(plugin, v, v::closeInventory); }
                 default -> {
                     if (s.action().startsWith("page.")) {
                         MenuState.Page target = MenuState.Page.parse(s.action().substring(5));
@@ -819,7 +820,7 @@ final class AreaChest implements InventoryHolder {
                         String stamp = plugin.panels().pub(world).blockingStamp();
                         if (blocking.isEmpty()) { plugin.changePublic(v, world, x -> x.withActive(true)); refresh.run(); return; }
                         // asks once, with the list of what it blocks for players everywhere outside the areas
-                        later(plugin, () -> { v.closeInventory();
+                        later(plugin, v, () -> { v.closeInventory();
                             plugin.core().dialogs().confirm(plugin.owner, v, lang.ref("menu.public.confirm-title"),
                                     lang.plain(v, "menu.public.confirm", "world", world, "flags", String.join(", ", blocking)),
                                     () -> {
@@ -831,13 +832,13 @@ final class AreaChest implements InventoryHolder {
                 }
                 case "pcopy" -> {
                     icon = item(plugin, Material.MAP, lang.component(p, "menu.public.copy"), withLock(List.of(lang.component(p, "menu.public.copy-desc")), locked));
-                    run = (v, c) -> later(plugin, () -> { v.closeInventory();
+                    run = (v, c) -> later(plugin, v, () -> { v.closeInventory();
                         plugin.core().dialogs().confirm(plugin.owner, v, lang.ref("menu.public.copy"), lang.plain(v, "menu.public.copy-question", "world", world),
                                 () -> { plugin.copyPublic(v, world); again(plugin, v); }, () -> again(plugin, v), viewer -> SetRights.may(viewer, SetRights.Edit.PUBLIC.node())); });
                 }
                 case "pclear" -> {
                     icon = item(plugin, Material.TNT, lang.component(p, "menu.public.reset"), withLock(List.of(lang.component(p, "menu.public.reset-question", "world", world)), locked));
-                    run = (v, c) -> later(plugin, () -> { v.closeInventory();
+                    run = (v, c) -> later(plugin, v, () -> { v.closeInventory();
                         plugin.core().dialogs().confirm(plugin.owner, v, lang.ref("menu.public.reset"), lang.plain(v, "menu.public.reset-question", "world", world),
                                 () -> { plugin.resetPublic(v, world); again(plugin, v); }, () -> again(plugin, v),
                                 viewer -> SetRights.may(viewer, SetRights.Edit.PUBLIC.node())); });
@@ -897,7 +898,7 @@ final class AreaChest implements InventoryHolder {
                     lore.add(lang.component(p, "menu.click-open"));
                     icon = item(plugin, Material.CHEST, lang.component(p, "list." + l.key), withLock(lore, lockLines(plugin, p, tileLock)));
                     run = (v, c) -> {
-                        later(plugin, () -> entries(plugin, v, world, true, l));
+                        later(plugin, v, () -> entries(plugin, v, world, true, l));
                     };
                 }
                 case "pgroup" -> {
@@ -909,14 +910,14 @@ final class AreaChest implements InventoryHolder {
                             lang.component(p, "menu.public.click-group")), locked));
                     run = (v, c) -> {
                         if (c != null && c.isShiftClick() && c.isRightClick()) {
-                            later(plugin, () -> { v.closeInventory();
+                            later(plugin, v, () -> { v.closeInventory();
                                 plugin.core().dialogs().confirm(plugin.owner, v, lang.ref("menu.group-delete"), lang.plain(v, "menu.group-delete-question", "group", gk),
                                         () -> { plugin.changePublic(v, world, x -> x.withoutGroup(gk)); again(plugin, v); }, () -> again(plugin, v),
                                         viewer -> SetRights.may(viewer, SetRights.Edit.PUBLIC.node())); });
                             return;
                         }
                         if (c != null && c.isRightClick()) {
-                            later(plugin, () -> { v.closeInventory(); plugin.askPublic(v, "menu.group-permission", g.permission(), text -> {
+                            later(plugin, v, () -> { v.closeInventory(); plugin.askPublic(v, "menu.group-permission", g.permission(), text -> {
                                 String node = text == null ? "" : text.trim();
                                 if (!node.isEmpty() && !node.matches("[A-Za-z0-9_.*-]{1,96}")) return lang.plain(v, "bad-node");
                                 plugin.changePublic(v, world, x -> x.groups().containsKey(gk) ? x.withGroup(x.groups().get(gk).withPermission(node)) : null);
@@ -933,12 +934,12 @@ final class AreaChest implements InventoryHolder {
                 }
                 case "pgroup-new" -> {
                     icon = item(plugin, Material.LOOM, lang.component(p, "menu.group-new"), withLock(List.of(lang.component(p, "menu.public.groups-desc")), locked));
-                    run = (v, c) -> later(plugin, () -> { v.closeInventory(); plugin.askPublicGroupName(v, world); });
+                    run = (v, c) -> later(plugin, v, () -> { v.closeInventory(); plugin.askPublicGroupName(v, world); });
                 }
                 case "list" -> { tileLock = null; icon = item(plugin, Material.ARROW, lang.component(p, "menu.areas"), null);
-                    run = (v, c) -> { state.select(v.getUniqueId(), null); later(plugin, () -> openList(plugin, v)); }; }
+                    run = (v, c) -> { state.select(v.getUniqueId(), null); later(plugin, v, () -> openList(plugin, v)); }; }
                 case "close" -> { tileLock = null; icon = item(plugin, Material.BARRIER, lang.component(p, "menu.close"), null);
-                    run = (v, c) -> later(plugin, v::closeInventory); }
+                    run = (v, c) -> later(plugin, v, v::closeInventory); }
                 default -> { }
             }
             if (icon == null) continue;

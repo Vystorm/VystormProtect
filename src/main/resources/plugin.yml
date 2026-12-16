@@ -2,6 +2,7 @@ name: VystormProtect
 version: '${version}'
 main: at.esoren.vystormprotect.ProtectBootstrap
 api-version: '1.20.6'
+folia-supported: true
 author: Esoren
 depend: [vystorm_core]
 website: https://vystorm.net
@@ -377,6 +378,9 @@ permissions:
   vystormprotect.flag.set.block-fade:
     description: "Change the flag block-fade in areas the player manages"
     default: true
+  vystormprotect.flag.set.end-crystals:
+    description: "Change the flag end-crystals in areas the player manages"
+    default: true
   vystormprotect.value.set.greeting:
     description: "Change the value greeting in areas the player manages"
     default: true
@@ -597,6 +601,7 @@ permissions:
       vystormprotect.flag.set.growth-in: true
       vystormprotect.flag.set.sponges-in: true
       vystormprotect.flag.set.dragon-egg: true
+      vystormprotect.flag.set.end-crystals: true
   vystormprotect.flag.category.world:
     description: "Every flag of the menu group world except the admin-grade ones"
     default: false

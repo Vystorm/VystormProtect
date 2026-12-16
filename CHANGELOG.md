@@ -1,3 +1,10 @@
+## 0.10.0 — 2026-12-16
+
+- Runs on Folia. Area rules, flight, healing and the menus work on each player's own thread there; `/protect tp` reads the landing where the area lies and then moves the player.
+- Requires Vystorm Core 0.88.0 or newer.
+- New flag `end-crystals` (under `explosions-blocks`, which it follows until you set it): inside an area where it is denied nobody can set off an end crystal (hits, arrows, another blast), and crystal blasts break no blocks, item frames or armour stands there. Existing areas that deny explosions keep crystals safe at once.
+- Item frames, paintings and armour stands: a blast now asks the flag of what exploded (creeper, TNT, end crystal ...) and `explosions-blocks` as well, and pulling a frame or stand with a fishing rod counts as changing it (`frames-stands`), even where fishing is allowed.
+
 ## 0.9.2 — 2026-12-09
 
 - Personal time, weather, game mode and walk speed from an area now end however a player leaves it: by teleport, on foot, by world change, through death and respawn, or because the value or the whole area was removed while the player stood inside. Before, a player who teleported out of an area that had been created around them while they stood still kept the area's locked time (night stayed night). The same check also applies an area's lock when a player teleports into it.

@@ -371,6 +371,7 @@ group:
   creatures: "Tiere und Dorfbewohner"
   world: "Welt und Natur"
 flag:
+  end-crystals: "Endkristalle"
   build: "Bauen und abbauen"
   crop-trample: "Felder zertrampeln"
   vehicles-break: "Boote und Loren zerstören"
@@ -486,6 +487,7 @@ flag:
   coral-death: "Korallen sterben"
   block-fade: "Andere Blöcke vergehen"
 flag-desc:
+  end-crystals: "Explodierende Endkristalle: niemand kann hier einen zünden, und ihre Explosion zerstört keine Blöcke"
   build: "Setzen, Abbauen, Eimer, Schilder, Gemälde und Rahmen"
   crop-trample: "Spieler und Mobs zertrampeln Ackerland und Eier"
   vehicles-break: "Spieler zerstören Boote und Loren"

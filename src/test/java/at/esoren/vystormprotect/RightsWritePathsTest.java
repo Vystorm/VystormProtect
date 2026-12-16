@@ -73,12 +73,13 @@ class RightsWritePathsTest {
 
     @Test void theLiveAreasAndGroupsChangeOnlyInCommitAndLoad() throws IOException {
         String plugin = source("ProtectPlugin.java");
-        Pattern writes = Pattern.compile("(?<![\\w.])(areas|groups|publics)\\.(put|putAll|clear|remove|replaceAll|compute\\w*|merge)\\(");
+        // 1.x Folia: the live maps are read-only snapshots, replaced as a whole ("areas = snapshot(...)"); edits in place count too
+        Pattern writes = Pattern.compile("(?<![\\w.])(areas|groups|publics)\\.(put|putAll|clear|remove|replaceAll|compute\\w*|merge)\\(|(?<![\\w.])(areas|groups|publics) = ");
         List<String> where = methodsWith(plugin, writes);
         // stampAreas: only the creation numbers of a freshly loaded file, kept in memory when areas.yml cannot be written
         assertEquals(List.of("loadAreas(CommandSender reporter)", "stampAreas()", "commit(CommandSender sender, Map<String, Area> next, Map<String, Group> nextGroups, Map<String, PublicRegion> nextPublics)"), where);
-        String stamp = body(plugin, "private void stampAreas()");
-        assertTrue(stamp.contains("AreaIndex.stamp(areas.values())") && stamp.indexOf("commit(") < stamp.indexOf("areas.putAll("), "write through commit first");
+        String stamp = body(plugin, "private synchronized void stampAreas()");
+        assertTrue(stamp.contains("AreaIndex.stamp(areas.values())") && stamp.indexOf("commit(") < stamp.indexOf("areas = snapshot("), "write through commit first");
         // no other class holds the store or the maps
         try (Stream<Path> files = Files.list(MAIN)) {
             for (Path f : files.filter(x -> x.toString().endsWith(".java") && !x.getFileName().toString().equals("ProtectPlugin.java")).toList()) {

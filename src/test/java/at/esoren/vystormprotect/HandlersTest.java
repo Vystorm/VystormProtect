@@ -189,6 +189,38 @@ class HandlersTest {
         assertFalse(fire(new PlayerInteractEntityEvent(p, entity(Cow.class, 2, 64, 2))).isCancelled(), "other entities are not frames or stands");
     }
 
+    @Test void endCrystalsCannotBeSetOffInsideAndTheirBlastBreaksNothingThere() {
+        Player p = player(0, 64, 0);
+        org.bukkit.entity.EnderCrystal inside = entity(org.bukkit.entity.EnderCrystal.class, 2, 64, 2), outside = entity(org.bukkit.entity.EnderCrystal.class, 32, 64, 2);
+        assertTrue(fire(new EntityDamageByEntityEvent(p, inside, EntityDamageEvent.DamageCause.ENTITY_ATTACK, SOURCE, 1)).isCancelled(), "hit by a player");
+        assertFalse(fire(new EntityDamageByEntityEvent(p, outside, EntityDamageEvent.DamageCause.ENTITY_ATTACK, SOURCE, 1)).isCancelled(), "control outside");
+        assertTrue(fire(new EntityDamageEvent(inside, EntityDamageEvent.DamageCause.BLOCK_EXPLOSION, SOURCE, 1)).isCancelled(), "set off by another blast");
+        List<Block> blocks = new ArrayList<>(List.of(block(Material.STONE, 9, 64, 0), block(Material.STONE, 12, 64, 0)));
+        fire(new EntityExplodeEvent(entity(org.bukkit.entity.EnderCrystal.class, 11, 64, 0), new Location(WORLD, 11, 64, 0), blocks, 1f, ExplosionResult.DESTROY));
+        assertEquals(List.of(12), blocks.stream().map(Block::getX).toList());
+        assertEquals(Flag.END_CRYSTALS, ProtectHandlers.explosionFlag(inside));
+        assertEquals(Flag.EXPLOSIONS_BLOCKS, Flag.END_CRYSTALS.parent(), "follows explosions-blocks until set");
+    }
+
+    @Test void blastsAndFishingRodsLeaveFramesAndStandsInside() {
+        Player p = player(0, 64, 0);
+        // a creeper blast: creeper-blocks follows entity-grief, explosions-blocks counts as well
+        assertTrue(fire(new EntityDamageByEntityEvent(entity(Creeper.class, 3, 64, 3), entity(ItemFrame.class, 2, 64, 2),
+                EntityDamageEvent.DamageCause.ENTITY_EXPLOSION, SOURCE, 1)).isCancelled());
+        assertFalse(fire(new EntityDamageByEntityEvent(entity(Creeper.class, 33, 64, 3), entity(ItemFrame.class, 32, 64, 2),
+                EntityDamageEvent.DamageCause.ENTITY_EXPLOSION, SOURCE, 1)).isCancelled());
+        assertTrue(fire(new EntityDamageByEntityEvent(entity(org.bukkit.entity.EnderCrystal.class, 3, 64, 3), entity(ArmorStand.class, 2, 64, 2),
+                EntityDamageEvent.DamageCause.ENTITY_EXPLOSION, SOURCE, 1)).isCancelled());
+        // fishing is allowed in the spawn preset, pulling a stand off its place is not
+        org.bukkit.entity.FishHook hook = entity(org.bukkit.entity.FishHook.class, 2, 64, 2);
+        assertTrue(fire(new org.bukkit.event.player.PlayerFishEvent(p, entity(ArmorStand.class, 2, 64, 2), hook,
+                org.bukkit.event.player.PlayerFishEvent.State.CAUGHT_ENTITY)).isCancelled());
+        assertFalse(fire(new org.bukkit.event.player.PlayerFishEvent(p, entity(Cow.class, 2, 64, 2), hook,
+                org.bukkit.event.player.PlayerFishEvent.State.CAUGHT_ENTITY)).isCancelled(), "a cow on the line stays fishing");
+        assertFalse(fire(new org.bukkit.event.player.PlayerFishEvent(p, entity(ArmorStand.class, 32, 64, 2), hook,
+                org.bukkit.event.player.PlayerFishEvent.State.CAUGHT_ENTITY)).isCancelled(), "outside");
+    }
+
     @Test void droppingIsAllowedInTheSpawnPresetAndDeniedWhenSet() {
         Player p = player(0, 64, 0);
         Item item = entity(Item.class, 0, 64, 0);

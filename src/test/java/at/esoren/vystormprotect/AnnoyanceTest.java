@@ -265,7 +265,9 @@ class AnnoyanceTest {
         try {
             var f = ProtectPlugin.class.getDeclaredField("areas");
             f.setAccessible(true);
-            @SuppressWarnings("unchecked") var map = (java.util.Map<String, Area>) f.get(plugin);
+            // the live map is a read-only snapshot: the test puts a map of its own in place
+            var map = new java.util.LinkedHashMap<String, Area>();
+            f.set(plugin, map);
             map.put("spawn", Fakes.spawn().withKind("safe"));
             map.put("spawn-world", Fakes.spawn().withKind("safe").withName("spawn-world"));
             assertEquals("spawn-world-2", plugin.spawnName("world"));

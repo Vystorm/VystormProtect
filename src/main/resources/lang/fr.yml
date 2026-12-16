@@ -371,6 +371,7 @@ group:
   creatures: "Animaux et villageois"
   world: "Monde et nature"
 flag:
+  end-crystals: "Cristaux de l'End"
   build: "Construire et casser"
   crop-trample: "Piétiner les cultures"
   vehicles-break: "Casser bateaux et wagonnets"
@@ -486,6 +487,7 @@ flag:
   coral-death: "Les coraux meurent"
   block-fade: "Les autres blocs disparaissent"
 flag-desc:
+  end-crystals: "Explosions de cristaux de l'End : personne ne peut en faire exploser ici, et leurs explosions ne cassent aucun bloc"
   build: "Poser, casser, seaux, panneaux, tableaux et cadres"
   crop-trample: "Joueurs et mobs qui piétinent les terres agricoles et les œufs"
   vehicles-break: "Joueurs qui cassent bateaux et wagonnets"
