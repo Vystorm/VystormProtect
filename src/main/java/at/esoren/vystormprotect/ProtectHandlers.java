@@ -102,10 +102,10 @@ final class ProtectHandlers {
     }
 
     private static final Set<String> OWN_SPAWNS = Set.of("COMMAND", "CUSTOM", "SPAWNER_EGG");
-    private static final Set<String> NATURAL = Set.of("NATURAL", "CHUNK_GEN");
+    static final Set<String> NATURAL = Set.of("NATURAL", "CHUNK_GEN");
     private static final Set<String> THROWN = Set.of("SNOWBALL", "EGG", "POTION", "SPLASH_POTION", "LINGERING_POTION", "TRIDENT",
             "EXPERIENCE_BOTTLE", "WIND_CHARGE");
-    private static final Set<String> GOLEMS = Set.of("IRON_GOLEM", "SNOW_GOLEM", "COPPER_GOLEM");
+    static final Set<String> GOLEMS = Set.of("IRON_GOLEM", "SNOW_GOLEM", "COPPER_GOLEM");
     /** Where a falling block started (x, y, z), written when it appears; read when it lands. */
     static final NamespacedKey FALL_FROM = NamespacedKey.fromString("vystormprotect:fall-from");
 
@@ -187,24 +187,11 @@ final class ProtectHandlers {
 
     private void tell(Player player) { if (player != null && notice != null) notice.denied(player); }
 
-    /** The player behind a hit: the attacker itself, the shooter of a projectile, the igniter of TNT. */
-    static Player playerOf(Entity damager) {
-        if (damager instanceof Player p) return p;
-        if (damager instanceof Projectile projectile) {
-            ProjectileSource shooter = projectile.getShooter();
-            if (shooter instanceof Player p) return p;
-        }
-        if (damager instanceof TNTPrimed tnt && tnt.getSource() instanceof Player p) return p;
-        return null;
-    }
 
-    static boolean passive(Entity e) {
-        return e instanceof Animals || e instanceof AbstractVillager || e instanceof WaterMob || e instanceof Ambient;
-    }
 
-    private static String name(Enum<?> value) { return value == null ? "" : value.name(); }
+    static String name(Enum<?> value) { return value == null ? "" : value.name(); }
 
-    private static String type(Entity e) { return e == null ? "" : name(e.getType()); }
+    static String type(Entity e) { return e == null ? "" : name(e.getType()); }
 
     // ---- building -----------------------------------------------------------------------------------------------
 
@@ -261,13 +248,13 @@ final class ProtectHandlers {
 
     void hangingBreak(HangingBreakEvent e) {
         Entity remover = e instanceof HangingBreakByEntityEvent by ? by.getRemover() : null;
-        Player player = playerOf(remover);
+        Player player = FlagRules.playerOf(remover);
         String cause = name(e.getCause());
         Flag flag;
         if (player != null) flag = Flag.BUILD;
         else if (cause.equals("EXPLOSION")) {
             // the exploding thing decides (creeper, TNT, end crystal ...); explosions-blocks always counts too
-            if (explosionDenied(remover == null ? Flag.EXPLOSIONS_BLOCKS : explosionFlag(remover), e.getEntity())) e.setCancelled(true);
+            if (explosionDenied(remover == null ? Flag.EXPLOSIONS_BLOCKS : FlagRules.explosionFlag(remover), e.getEntity())) e.setCancelled(true);
             return;
         }
         else if (remover != null) flag = Flag.ENTITY_GRIEF;
@@ -281,12 +268,6 @@ final class ProtectHandlers {
 
     // ---- interaction --------------------------------------------------------------------------------------------
 
-    /** The flag of a right click with the item, or null: fireworks, then the risky items (fire, bone meal, eggs ...). */
-    static Flag itemFlag(Material hand) {
-        if (hand == null) return null;
-        if (hand.name().equals("FIREWORK_ROCKET")) return Flag.FIREWORKS;
-        return Blocks.item(hand);
-    }
 
     void interact(PlayerInteractEvent e) {
         Player p = e.getPlayer();
@@ -321,7 +302,7 @@ final class ProtectHandlers {
                 told = true;
             }
         }
-        Flag itemFlag = action == Action.RIGHT_CLICK_BLOCK || action == Action.RIGHT_CLICK_AIR ? itemFlag(hand) : null;
+        Flag itemFlag = action == Action.RIGHT_CLICK_BLOCK || action == Action.RIGHT_CLICK_AIR ? FlagRules.itemFlag(hand) : null;
         if (itemFlag != null && e.useItemInHand() != Event.Result.DENY) {
             Block target = b == null ? null : b.getRelative(e.getBlockFace() == null ? BlockFace.SELF : e.getBlockFace());
             boolean deny = target != null ? denied(p, itemFlag, target) || denied(p, itemFlag, b) : denied(p, itemFlag, p);
@@ -391,19 +372,11 @@ final class ProtectHandlers {
 
     // ---- combat -------------------------------------------------------------------------------------------------
 
-    /** The flag of a player hurting this mob, or null (players: PvP through Core). */
-    static Flag hurtFlag(Entity victim) {
-        if (victim instanceof AbstractVillager) return Flag.HURT_VILLAGERS;
-        if (passive(victim)) return Flag.ANIMALS_HURT;
-        if (GOLEMS.contains(type(victim))) return Flag.HURT_GOLEMS;
-        if (victim instanceof Enemy) return Flag.HURT_MONSTERS;
-        return null;
-    }
 
     void damage(EntityDamageEvent e) {
         Entity victim = e.getEntity();
         Entity damager = e instanceof EntityDamageByEntityEvent by ? by.getDamager() : null;
-        Player attacker = playerOf(damager);
+        Player attacker = FlagRules.playerOf(damager);
         if (victim instanceof Player) {
             if (attacker != null && attacker != victim) return;   // PvP: Core's CombatRegistry asks our policy
             if (denied(null, Flag.DAMAGE, victim)) e.setCancelled(true);
@@ -411,44 +384,35 @@ final class ProtectHandlers {
         }
         if (victim instanceof ItemFrame || victim instanceof ArmorStand) {
             if (attacker == null && name(e.getCause()).contains("EXPLOSION")) {
-                if (explosionDenied(damager == null ? Flag.EXPLOSIONS_BLOCKS : explosionFlag(damager), victim)) e.setCancelled(true);
+                if (explosionDenied(damager == null ? Flag.EXPLOSIONS_BLOCKS : FlagRules.explosionFlag(damager), victim)) e.setCancelled(true);
                 return;
             }
             Flag flag = attacker != null ? Flag.FRAMES_STANDS : damager != null ? Flag.ENTITY_GRIEF : null;
             if (flag != null && denied(attacker, flag, victim)) { e.setCancelled(true); tell(attacker); }
             return;
         }
-        if (isCrystal(victim)) {
+        if (FlagRules.isCrystal(victim)) {
             // an end crystal explodes when hit: a stranger, an arrow or a nearby blast may not set it off here (0.10.0)
             if (denied(attacker, Flag.END_CRYSTALS, victim) && !guard.bypasses(attacker)) { e.setCancelled(true); tell(attacker); }
             return;
         }
         if (attacker == null) return;
-        Flag flag = hurtFlag(victim);
+        Flag flag = FlagRules.hurtFlag(victim);
         if (flag != null && denied(attacker, flag, victim)) { e.setCancelled(true); tell(attacker); }
     }
 
     void vehicleDamage(VehicleDamageEvent e) {
-        Player p = playerOf(e.getAttacker());
+        Player p = FlagRules.playerOf(e.getAttacker());
         if (p != null && denied(p, Flag.VEHICLES_BREAK, e.getVehicle())) { e.setCancelled(true); tell(p); }
     }
 
     void vehicleDestroy(VehicleDestroyEvent e) {
-        Player p = playerOf(e.getAttacker());
+        Player p = FlagRules.playerOf(e.getAttacker());
         if (p != null && denied(p, Flag.VEHICLES_BREAK, e.getVehicle())) { e.setCancelled(true); tell(p); }
     }
 
     // ---- mobs ---------------------------------------------------------------------------------------------------
 
-    /** The flag of a natural spawn, or null when no flag is about it. */
-    static Flag spawnFlag(Entity entity, String type, String reason) {
-        if (reason.equals("PATROL")) return Flag.PATROL_SPAWN;
-        if (type.equals("PHANTOM") && reason.equals("NATURAL")) return Flag.PHANTOM_SPAWN;
-        if ((type.equals("WANDERING_TRADER") || type.equals("TRADER_LLAMA")) && reason.equals("NATURAL")) return Flag.TRADER_SPAWN;
-        if (entity instanceof Enemy) return Flag.MONSTER_SPAWN;
-        if (entity instanceof Animals && NATURAL.contains(reason)) return Flag.ANIMAL_SPAWN;
-        return null;
-    }
 
     /**
      * Commands, plugins and spawn eggs are never refused here. The lists decide first (deny list: never; allow list:
@@ -465,7 +429,7 @@ final class ProtectHandlers {
         if (byType != null) { if (byType) e.setCancelled(true); return; }
         Boolean byReason = guard.list(null, ListRule.SPAWN_REASONS, reason, l.getWorld(), l.getBlockX(), l.getBlockY(), l.getBlockZ());
         if (byReason != null) { if (byReason) e.setCancelled(true); return; }
-        Flag flag = spawnFlag(entity, type, reason);
+        Flag flag = FlagRules.spawnFlag(entity, type, reason);
         if (flag != null && denied(null, flag, l)) e.setCancelled(true);
     }
 
@@ -474,19 +438,6 @@ final class ProtectHandlers {
         if (denied(null, Flag.RAIDS, at) || denied(null, Flag.RAIDS, e.getPlayer())) e.setCancelled(true);
     }
 
-    /** The flag of a mob changing a block (trampling aside). */
-    static Flag griefFlag(EntityChangeBlockEvent e, Entity entity) {
-        if (e instanceof EntityBreakDoorEvent) return Flag.ZOMBIE_DOORS;
-        return switch (type(entity)) {
-            case "ENDERMAN" -> Flag.ENDERMAN_PICKUP;
-            case "WITHER" -> Flag.WITHER_BLOCKS;
-            case "RAVAGER" -> Flag.RAVAGER_BLOCKS;
-            case "SILVERFISH" -> Flag.SILVERFISH_BLOCKS;
-            case "SHEEP" -> Flag.SHEEP_EAT_GRASS;
-            case "VILLAGER" -> Flag.VILLAGER_FARMING;
-            default -> Flag.ENTITY_GRIEF;
-        };
-    }
 
     void entityChange(EntityChangeBlockEvent e) {
         Entity entity = e.getEntity();
@@ -498,7 +449,7 @@ final class ProtectHandlers {
             return;
         }
         if (entity instanceof FallingBlock falling) { landing(e, falling, b); return; }
-        Flag flag = Blocks.use(b.getType()) == Blocks.Use.TRAMPLE ? Flag.CROP_TRAMPLE : griefFlag(e, entity);
+        Flag flag = Blocks.use(b.getType()) == Blocks.Use.TRAMPLE ? Flag.CROP_TRAMPLE : FlagRules.griefFlag(e, entity);
         if (denied(null, flag, b)) e.setCancelled(true);
     }
 
@@ -530,25 +481,12 @@ final class ProtectHandlers {
 
     // ---- environment --------------------------------------------------------------------------------------------
 
-    /** The flag about the blocks an exploding entity breaks; creepers, withers, ghasts and the dragon also obey explosions-blocks. */
-    static Flag explosionFlag(Entity source) {
-        return switch (type(source)) {
-            case "CREEPER" -> Flag.CREEPER_BLOCKS;
-            case "TNT", "TNT_MINECART" -> Flag.TNT;
-            case "END_CRYSTAL", "ENDER_CRYSTAL" -> Flag.END_CRYSTALS;
-            case "WITHER", "WITHER_SKULL" -> Flag.WITHER_BLOCKS;
-            case "ENDER_DRAGON" -> Flag.DRAGON_BLOCKS;
-            default -> isCrystal(source) ? Flag.END_CRYSTALS
-                    : source instanceof Fireball ball && ball.getShooter() instanceof Ghast ? Flag.GHAST_BLOCKS : Flag.EXPLOSIONS_BLOCKS;
-        };
-    }
 
     /** An explosion's own flag, and explosions-blocks too when that flag belongs to the mob griefing family. */
     private boolean explosionDenied(Flag own, Entity at) {
         return denied(null, own, at) || own.parent() == Flag.ENTITY_GRIEF && denied(null, Flag.EXPLOSIONS_BLOCKS, at);
     }
 
-    static boolean isCrystal(Entity e) { return e instanceof org.bukkit.entity.EnderCrystal; }
 
     /** Item frames, paintings and armour stands. */
     static boolean decoration(Entity e) { return e instanceof org.bukkit.entity.Hanging || e instanceof ArmorStand; }
@@ -559,7 +497,7 @@ final class ProtectHandlers {
         blocks.removeIf(b -> denied(null, own, b) || both && denied(null, Flag.EXPLOSIONS_BLOCKS, b));
     }
 
-    void entityExplode(EntityExplodeEvent e) { filter(e.blockList(), explosionFlag(e.getEntity())); }
+    void entityExplode(EntityExplodeEvent e) { filter(e.blockList(), FlagRules.explosionFlag(e.getEntity())); }
 
     void blockExplode(BlockExplodeEvent e) { filter(e.blockList(), Flag.EXPLOSIONS_BLOCKS); }
 
@@ -577,24 +515,10 @@ final class ProtectHandlers {
 
     void burn(BlockBurnEvent e) { if (denied(null, Flag.FIRE, e.getBlock())) e.setCancelled(true); }
 
-    /** The flag of a block spreading into the block, by what it becomes. */
-    static Flag spreadFlag(Material next) {
-        if (next == null) return null;
-        return switch (next.name()) {
-            case "FIRE", "SOUL_FIRE" -> Flag.FIRE;
-            case "GRASS_BLOCK" -> Flag.GRASS_SPREAD;
-            case "MYCELIUM" -> Flag.MYCELIUM_SPREAD;
-            case "VINE", "CAVE_VINES", "WEEPING_VINES", "TWISTING_VINES", "GLOW_LICHEN" -> Flag.VINE_SPREAD;
-            case "SCULK", "SCULK_VEIN", "SCULK_SENSOR", "SCULK_SHRIEKER" -> Flag.SCULK_SPREAD;
-            case "BROWN_MUSHROOM", "RED_MUSHROOM" -> Flag.MUSHROOM_SPREAD;
-            case "KELP", "BAMBOO", "CHORUS_FLOWER", "CHORUS_PLANT" -> Flag.CROP_GROWTH;
-            default -> null;
-        };
-    }
 
     void spread(BlockSpreadEvent e) {
         BlockState next = e.getNewState();
-        Flag flag = next == null ? null : spreadFlag(next.getType());
+        Flag flag = next == null ? null : FlagRules.spreadFlag(next.getType());
         if (flag != null && denied(null, flag, e.getBlock())) e.setCancelled(true);
     }
 
@@ -614,21 +538,10 @@ final class ProtectHandlers {
         if (flag != null && denied(null, flag, b)) e.setCancelled(true);
     }
 
-    /** The flag of a block fading, by what it is; null for fire and frost walker ice, which always go. */
-    static Flag fadeFlag(Material type) {
-        if (type == null) return null;
-        String n = type.name();
-        return switch (n) {
-            case "ICE" -> Flag.ICE_MELT;
-            case "SNOW" -> Flag.SNOW_MELT;
-            case "FIRE", "SOUL_FIRE", "FROSTED_ICE" -> null;
-            default -> n.contains("CORAL") && !n.startsWith("DEAD_") ? Flag.CORAL_DEATH : Flag.BLOCK_FADE;
-        };
-    }
 
     void fade(BlockFadeEvent e) {
         Block b = e.getBlock();
-        Flag flag = b == null ? null : fadeFlag(b.getType());
+        Flag flag = b == null ? null : FlagRules.fadeFlag(b.getType());
         if (flag != null && denied(null, flag, b)) e.setCancelled(true);
     }
 

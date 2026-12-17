@@ -46,7 +46,7 @@ final class ProtectCommands {
     }
 
     private static Arg<String> newName(ProtectPlugin p, String id) {
-        return Arg.word(id).suggests(forConsole(ctx -> List.of(ProtectPlugin.nextName(p.names())), true));
+        return Arg.word(id).suggests(forConsole(ctx -> List.of(ProtectInputs.nextName(p.names())), true));
     }
 
     private static Arg<String> worldOrConfirm(ProtectPlugin p) {

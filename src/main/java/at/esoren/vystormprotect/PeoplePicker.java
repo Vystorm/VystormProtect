@@ -55,7 +55,7 @@ final class PeoplePicker {
         Lang lang = plugin.lang();
         Area a = plugin.area(area);
         if (a == null) return Result.ok(lang.plain(viewer, "unknown-area", "area", area));
-        if (!plugin.isEnabled() || !ProtectPanels.allowed(viewer, a, false)) return Result.ok(lang.plain(viewer, "no-permission"));
+        if (!plugin.isEnabled() || !PanelAccess.allowed(viewer, a, false)) return Result.ok(lang.plain(viewer, "no-permission"));
         MenuState state = plugin.panels().state();
         state.select(viewer.getUniqueId(), area);
         state.page(viewer.getUniqueId(), MenuState.Page.PEOPLE);
@@ -73,12 +73,12 @@ final class PeoplePicker {
     }
 
     private static void batch(ProtectPlugin plugin, Player viewer, String name, List<PickedPlayer> chosen) {
-        if (!viewer.isOnline() || !ProtectPanels.allowed(viewer, plugin.area(name), false)) return;
+        if (!viewer.isOnline() || !PanelAccess.allowed(viewer, plugin.area(name), false)) return;
         var lang = plugin.lang();
         plugin.core().dialogs().prompt(plugin.owner, viewer, lang.ref("menu.add-pick-title"), lang.ref("batch-grant-input"), "builder forever", input -> {
             String[] parts = input.trim().split("\\s+", 2);
             Member.Role role = Member.Role.parse(parts[0]);
-            long duration = parts.length == 2 ? ProtectPlugin.length(parts[1]) : -1;
+            long duration = parts.length == 2 ? ProtectInputs.length(parts[1]) : -1;
             if (role == null || duration < 0) { lang.send(viewer, "batch-grant-input"); return; }
             long now = System.currentTimeMillis() / 1000;
             long end = duration == 0 ? 0 : now + duration;
@@ -92,7 +92,7 @@ final class PeoplePicker {
                 return area;
             })) plugin.panels().open(viewer, name, MenuState.Page.PEOPLE);
         }, () -> plugin.panels().open(viewer, name, MenuState.Page.PEOPLE),
-                p -> p.isOnline() && ProtectPanels.allowed(p, plugin.area(name), false));
+                p -> p.isOnline() && PanelAccess.allowed(p, plugin.area(name), false));
     }
 
     /** From the screen menu (a panel button): Core opens the picker and comes back to this panel. */

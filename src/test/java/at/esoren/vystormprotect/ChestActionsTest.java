@@ -71,7 +71,7 @@ class ChestActionsTest {
         click(38);
         click(1);
         var state = panels.state();
-        assertEquals(ProtectPanels.visible(areas, player).get(35).name(), state.selected(player.getUniqueId()));
+        assertEquals(PanelAccess.visible(areas, player).get(35).name(), state.selected(player.getUniqueId()));
         click(45);
         assertEquals(1, state.chestPage(player.getUniqueId(), "areas").index);
         click(37);

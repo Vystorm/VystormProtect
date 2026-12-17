@@ -84,10 +84,10 @@ class Access4Test {
         assertEquals(NOW + 86_400, AreaChest.nextUntil(NOW + 3600, NOW));
         assertEquals(NOW + 7 * 86_400, AreaChest.nextUntil(NOW + 86_400, NOW));
         assertEquals(0, AreaChest.nextUntil(NOW + 7 * 86_400, NOW));
-        assertEquals(3600, ProtectPlugin.length("1h"));
-        assertEquals(7 * 86_400, ProtectPlugin.length("7d"));
-        assertEquals(0, ProtectPlugin.length("forever"));
-        assertEquals(-1, ProtectPlugin.length("2y"));
+        assertEquals(3600, ProtectInputs.length("1h"));
+        assertEquals(7 * 86_400, ProtectInputs.length("7d"));
+        assertEquals(0, ProtectInputs.length("forever"));
+        assertEquals(-1, ProtectInputs.length("2y"));
     }
 
     @Test void placesAreStoredAsWorldCoordinatesAndView() {

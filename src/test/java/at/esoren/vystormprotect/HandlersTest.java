@@ -198,7 +198,7 @@ class HandlersTest {
         List<Block> blocks = new ArrayList<>(List.of(block(Material.STONE, 9, 64, 0), block(Material.STONE, 12, 64, 0)));
         fire(new EntityExplodeEvent(entity(org.bukkit.entity.EnderCrystal.class, 11, 64, 0), new Location(WORLD, 11, 64, 0), blocks, 1f, ExplosionResult.DESTROY));
         assertEquals(List.of(12), blocks.stream().map(Block::getX).toList());
-        assertEquals(Flag.END_CRYSTALS, ProtectHandlers.explosionFlag(inside));
+        assertEquals(Flag.END_CRYSTALS, FlagRules.explosionFlag(inside));
         assertEquals(Flag.EXPLOSIONS_BLOCKS, Flag.END_CRYSTALS.parent(), "follows explosions-blocks until set");
     }
 

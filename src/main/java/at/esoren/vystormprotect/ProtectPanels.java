@@ -56,55 +56,22 @@ final class ProtectPanels {
                 .render(this::render).build();
     }
 
-    static boolean admin(Player p) { return p != null && p.hasPermission(ProtectPlugin.ADMIN); }
 
     /** Admins, and managers of at least one area. */
-    boolean access(Player p) { return plugin.isEnabled() && (admin(p) || managesAny(plugin.areas(), p)); }
+    boolean access(Player p) { return plugin.isEnabled() && (PanelAccess.admin(p) || PanelAccess.managesAny(plugin.areas(), p)); }
 
-    static boolean managesAny(Collection<Area> areas, Player p) {
-        if (p == null) return false;
-        for (Area a : areas) if (manager(p, a)) return true;
-        return false;
-    }
 
     /** Groups with the menu right, set by the plugin (they need the guard's player views). */
     static volatile java.util.function.BiPredicate<Player, Area> MANAGES = (p, a) -> false;
 
-    /** In the built-in manager group, holding {@code vystormprotect.manage.<area>}, or in a group of the area with the menu right. */
-    static boolean manager(Player p, Area a) {
-        return p != null && a != null && (a.managedBy(p.getUniqueId()) || p.hasPermission(ProtectPlugin.manageNode(a.name())) || MANAGES.test(p, a));
-    }
 
-    /** Admins may do everything; managers what is not {@code adminOnly}, in their own areas. */
-    static boolean allowed(Player p, Area a, boolean adminOnly) {
-        return a != null && (admin(p) || !adminOnly && manager(p, a));
-    }
 
-    /** The areas the viewer may open, in decision order. */
-    static List<Area> visible(Collection<Area> all, Player p) {
-        List<Area> out = new ArrayList<>();
-        for (Area a : AreaIndex.of(all).areas()) if (allowed(p, a, false)) out.add(a);
-        return out;
-    }
 
-    /** The first of the areas that contains the viewer, or null. */
-    static Area standing(List<Area> areas, Player p) {
-        Location l = p == null ? null : p.getLocation();
-        if (l == null || l.getWorld() == null) return null;
-        for (Area a : areas) if (a.world().equals(l.getWorld().getName()) && a.contains(l.getBlockX(), l.getBlockY(), l.getBlockZ())) return a;
-        return null;
-    }
 
-    /** The remembered area when the viewer may still open it, else the one they stand in, else the first. */
-    static Area chosen(List<Area> areas, String remembered, Area here) {
-        for (Area a : areas) if (a.name().equals(remembered)) return a;
-        if (here != null) return here;
-        return areas.isEmpty() ? null : areas.getFirst();
-    }
 
     Area selectedFor(Player p) {
-        List<Area> visible = visible(plugin.areas(), p);
-        return chosen(visible, state.selected(p.getUniqueId()), standing(visible, p));
+        List<Area> visible = PanelAccess.visible(plugin.areas(), p);
+        return PanelAccess.chosen(visible, state.selected(p.getUniqueId()), PanelAccess.standing(visible, p));
     }
 
     /** Opens the one menu; the chest fallback when no screen can open. */
@@ -133,7 +100,7 @@ final class ProtectPanels {
         Player v = a.player();
         Area x = plugin.area(name);
         if (x == null) return Result.error(plugin.lang().plain(v, "unknown-area", "area", name));
-        if (!plugin.isEnabled() || !allowed(v, x, adminOnly)) return Result.error(plugin.lang().plain(v, "no-permission"));
+        if (!plugin.isEnabled() || !PanelAccess.allowed(v, x, adminOnly)) return Result.error(plugin.lang().plain(v, "no-permission"));
         // the same check commit makes, here so that the screen shows the reason in place of "see the chat"
         Area next = change.apply(x);
         SetRights.Denial denied = next == null ? null : SetRights.check(v, x, next, plugin.groups(), Limits.radiusCap(v, plugin.maxRadius(), plugin.managerRadius()));
@@ -161,7 +128,7 @@ final class ProtectPanels {
     }
 
     private Result adminOnly(PanelAction a, Runnable run) {
-        if (!plugin.isEnabled() || !admin(a.player())) return Result.error(plugin.lang().plain(a.player(), "no-permission"));
+        if (!plugin.isEnabled() || !PanelAccess.admin(a.player())) return Result.error(plugin.lang().plain(a.player(), "no-permission"));
         run.run();
         a.refresh();
         return Result.ok();
@@ -170,13 +137,13 @@ final class ProtectPanels {
     Panel render(PanelContext ctx) {
         Lang lang = plugin.lang();
         Player p = ctx.player();
-        boolean admin = admin(p);
-        List<Area> visible = visible(plugin.areas(), p);
+        boolean admin = PanelAccess.admin(p);
+        List<Area> visible = PanelAccess.visible(plugin.areas(), p);
         if (!admin && visible.isEmpty() && p != null && p.hasPermission(ProtectPlugin.BYPASS))
             return Panel.page(lang.ref("menu.title")).child(pluginPart(ctx, p));
-        Area here = standing(visible, p);
+        Area here = PanelAccess.standing(visible, p);
         boolean publicSelected = p != null && PUBLIC_KEY.equals(state.selected(p.getUniqueId()));
-        Area sel = publicSelected ? null : chosen(visible, p == null ? null : state.selected(p.getUniqueId()), here);
+        Area sel = publicSelected ? null : PanelAccess.chosen(visible, p == null ? null : state.selected(p.getUniqueId()), here);
         List<Ui.Element<?>> top = new ArrayList<>();
         String notice = p == null ? null : state.notice(p.getUniqueId());
         if (notice != null) top.add(Ui.text(notice).style(Ui.TextStyle.WARN).id("notice"));
@@ -196,7 +163,7 @@ final class ProtectPanels {
         Ui.Section tools = Ui.section(lang.ref("menu.tools")).list();
         if (admin) {
             tools.child(Ui.button("new").label(lang.ref("menu.new")).primary().tooltip(ctx.text("menu.new-desc", "radius", plugin.defaultRadius()))
-                    .onClick(a -> { if (!admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission")); a.closeAndThen(plugin::newAreaHere); return Result.ok(); }));
+                    .onClick(a -> { if (!PanelAccess.admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission")); a.closeAndThen(plugin::newAreaHere); return Result.ok(); }));
             String world = p == null || p.getWorld() == null ? null : p.getWorld().getName();
             if (world != null && ProtectPlugin.spawnIn(plugin.areas(), world) == null)
                 tools.child(Ui.button("spawn").label(lang.ref("menu.spawn")).tooltip(lang.ref("hint.spawn-hover")).onClick(a -> adminOnly(a, () -> {
@@ -204,7 +171,7 @@ final class ProtectPanels {
                     state.select(a.player().getUniqueId(), plugin.spawnName(a.player().getWorld().getName()));
                 })));
             tools.child(Ui.button("flight-repair").label(lang.ref("qol.flight")).onClick(a -> {
-                if (!admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
+                if (!PanelAccess.admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
                 a.closeAndThen(v -> AreaChest.flightPicker(plugin, v));
                 return Result.ok();
             }));
@@ -241,7 +208,7 @@ final class ProtectPanels {
                         .cell(ctx.text("menu.area-short", "shape", ctx.text("shape." + a.shape().key()), "radius", a.radius(), "world", a.world(), "kind", a.kind()))
                         .cell(Ui.buttons(Ui.button("add").label(lang.ref("menu.add-quick-label")).icon(Ui.item(Material.PLAYER_HEAD)).tooltip(lang.ref("menu.add-quick"))
                                 .onClick(c -> {
-                                    if (!allowed(c.player(), plugin.area(a.name()), false)) return Result.error(lang.plain(c.player(), "no-permission"));
+                                    if (!PanelAccess.allowed(c.player(), plugin.area(a.name()), false)) return Result.error(lang.plain(c.player(), "no-permission"));
                                     SetRights.Denial no = SetRights.editLock(c.player(), SetRights.Edit.PEOPLE);
                                     if (no != null) return Result.error(SetRights.reason(lang, c.player(), no));
                                     String n = a.name();
@@ -259,7 +226,7 @@ final class ProtectPanels {
                         return Result.ok();
                     }
                     Area x = plugin.area(v);
-                    if (!allowed(a.player(), x, false)) return Result.error(lang.plain(a.player(), "no-permission"));
+                    if (!PanelAccess.allowed(a.player(), x, false)) return Result.error(lang.plain(a.player(), "no-permission"));
                     state.select(a.player().getUniqueId(), x.name());
                     a.refresh();
                     return Result.ok();
@@ -269,7 +236,7 @@ final class ProtectPanels {
     /** Bypass (with its permission) and the three switches (admins); null when the viewer may use neither. */
     private Ui.Section pluginPart(PanelContext ctx, Player p) {
         Lang lang = plugin.lang();
-        boolean bypass = p != null && p.hasPermission(ProtectPlugin.BYPASS), admin = admin(p);
+        boolean bypass = p != null && p.hasPermission(ProtectPlugin.BYPASS), admin = PanelAccess.admin(p);
         if (!bypass && !admin) return null;
         Ui.Section s = Ui.section(lang.ref("menu.plugin")).list();
         if (admin && plugin.coreWithoutFlags != null) s.child(Ui.text(ctx.text("legacy-flags", "version", plugin.coreWithoutFlags)));
@@ -280,7 +247,7 @@ final class ProtectPanels {
             for (Feature f : Feature.values())
                 s.child(Ui.toggle("switch." + f.id(), lang.ref(f.label())).description(lang.ref(f != Feature.PROTECTION && !plugin.on(Feature.PROTECTION) ? "qol.requires-protection" : f.description())).value(plugin.saved(f))
                         .onChange((a, v) -> {
-                            if (!admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
+                            if (!PanelAccess.admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
                             a.closeAndThen(player -> plugin.menuFeature(player, f, v));
                             return Result.ok();
                         }));
@@ -392,8 +359,8 @@ final class ProtectPanels {
 
     private Result rename(PanelAction a, String from, String to) {
         Player v = a.player();
-        if (!plugin.isEnabled() || !admin(v)) return Result.error(plugin.lang().plain(v, "no-permission"));
-        String error = ProtectPlugin.nameProblem(to, plugin.names());
+        if (!plugin.isEnabled() || !PanelAccess.admin(v)) return Result.error(plugin.lang().plain(v, "no-permission"));
+        String error = ProtectInputs.nameProblem(to, plugin.names());
         if (to != null && to.trim().equalsIgnoreCase(from)) return Result.ok();
         if (error != null) return Result.error(plugin.lang().plain(v, error, ProtectPlugin.AREA, to == null ? "" : to.trim().toLowerCase(java.util.Locale.ROOT)));
         String next = to.trim().toLowerCase(java.util.Locale.ROOT);
@@ -466,11 +433,11 @@ final class ProtectPanels {
                 s.child(Ui.select("flag." + f.key, label(ctx, f))
                         .tooltip(lock == null ? new Object[]{tooltip(ctx, f, now)} : SetRights.tooltip(lang, viewer, tooltip(ctx, f, now), lock))
                         .option("deny", lang.ref("state.deny")).option("allow", lang.ref("state.allow")).option("inherit", lang.ref("state.inherit"))
-                        .value(now.key()).disabled(globalSubject && !admin(viewer) || lock != null)
+                        .value(now.key()).disabled(globalSubject && !PanelAccess.admin(viewer) || lock != null)
                         .onChange((a, v) -> {
                             FlagState st = FlagState.parse(v);
                             if (Subject.isGlobal(subject)) {
-                                if (!admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
+                                if (!PanelAccess.admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
                                 Group gr = plugin.groups().get(Subject.group(subject));
                                 SetRights.Denial no = gr == null ? null : SetRights.flagLock(a.player(), f, gr.rights());
                                 if (no != null) return Result.error(SetRights.reason(lang, a.player(), no));
@@ -491,7 +458,7 @@ final class ProtectPanels {
         pluginSections(ctx, out, PluginRules.area(n), subject, filter, "state.inherit", p -> {
             Area x = plugin.area(n);
             if (x == null) return lang.plain(p, "unknown-area", "area", n);
-            if (!plugin.isEnabled() || !allowed(p, x, false) || globalSubject && !admin(p)) return lang.plain(p, "no-permission");
+            if (!plugin.isEnabled() || !PanelAccess.allowed(p, x, false) || globalSubject && !PanelAccess.admin(p)) return lang.plain(p, "no-permission");
             return null;
         });
         return out.toArray(Ui.Element[]::new);
@@ -705,7 +672,7 @@ final class ProtectPanels {
         }
         add.child(locked(Ui.button("add-name").label(lang.ref("menu.add-name")).tooltip(lang.ref("menu.add-name-desc"))
                 .onClick(a -> {
-                    if (!allowed(a.player(), plugin.area(n), false)) return Result.error(lang.plain(a.player(), "no-permission"));
+                    if (!PanelAccess.allowed(a.player(), plugin.area(n), false)) return Result.error(lang.plain(a.player(), "no-permission"));
                     SetRights.Denial no = SetRights.editLock(a.player(), SetRights.Edit.PEOPLE);
                     if (no != null) return Result.error(SetRights.reason(lang, a.player(), no));
                     a.closeAndThen(v -> plugin.askMemberName(v, n));
@@ -717,7 +684,7 @@ final class ProtectPanels {
     /** "Add player" through Core's player picker; the pick comes back to this area's People tab. */
     private Result pickPeople(PanelAction a, String n) {
         Area x = plugin.area(n);
-        if (!plugin.isEnabled() || !allowed(a.player(), x, false)) return Result.error(plugin.lang().plain(a.player(), "no-permission"));
+        if (!plugin.isEnabled() || !PanelAccess.allowed(a.player(), x, false)) return Result.error(plugin.lang().plain(a.player(), "no-permission"));
         SetRights.Denial no = SetRights.editLock(a.player(), SetRights.Edit.PEOPLE);
         if (no != null) return Result.error(SetRights.reason(plugin.lang(), a.player(), no));
         if (x.withoutExpired(System.currentTimeMillis() / 1000).members().size() >= Area.MAX_MEMBERS) return Result.error(plugin.lang().plain(a.player(), "members-full", "max", Area.MAX_MEMBERS));
@@ -738,7 +705,7 @@ final class ProtectPanels {
         if (lock != null) more.child(Ui.text(SetRights.reason(lang, viewer, lock)).style(Ui.TextStyle.WARN).id("lock.groups"));
         more.child(locked(Ui.button("gnew").label(lang.ref("menu.group-new")).tooltip(lang.ref("menu.group-new-desc"))
                 .onClick(a -> {
-                    if (!allowed(a.player(), plugin.area(n), false)) return Result.error(lang.plain(a.player(), "no-permission"));
+                    if (!PanelAccess.allowed(a.player(), plugin.area(n), false)) return Result.error(lang.plain(a.player(), "no-permission"));
                     SetRights.Denial no = SetRights.editLock(a.player(), SetRights.Edit.GROUPS);
                     if (no != null) return Result.error(SetRights.reason(lang, a.player(), no));
                     a.closeAndThen(v -> plugin.askGroupName(v, n));
@@ -796,7 +763,7 @@ final class ProtectPanels {
         s.child(locked(presetSelect(Ui.select("gpreset:" + k, lang.ref("menu.group-preset")), g)
                 .onChange((a, v) -> !Group.PRESETS.contains(v) ? Result.ok() : act(a, n, false, x -> x.withGroup(x.group(k).withPreset(v)))), viewer, null, lock));
         s.child(locked(Ui.button("gadd:" + k).label(lang.ref("menu.group-add")).onClick(a -> {
-            if (!allowed(a.player(), plugin.area(n), false)) return Result.error(lang.plain(a.player(), "no-permission"));
+            if (!PanelAccess.allowed(a.player(), plugin.area(n), false)) return Result.error(lang.plain(a.player(), "no-permission"));
             SetRights.Denial no = SetRights.editLock(a.player(), Group.builtIn(g) ? SetRights.Edit.PEOPLE : SetRights.Edit.GROUPS);
             if (no != null) return Result.error(SetRights.reason(lang, a.player(), no));
             a.closeAndThen(v -> plugin.askGroupPlayer(v, n, k));
@@ -819,7 +786,7 @@ final class ProtectPanels {
         Ui.Section s = Ui.section(lang.ref("menu.groups-global")).list();
         s.child(Ui.text(lang.ref("menu.groups-global-desc")).style(Ui.TextStyle.MUTED));
         s.child(Ui.button("gg-new").label(lang.ref("menu.group-new")).onClick(a -> {
-            if (!admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
+            if (!PanelAccess.admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
             a.closeAndThen(v -> plugin.askGroupName(v, null));
             return Result.ok();
         }));
@@ -836,7 +803,7 @@ final class ProtectPanels {
             s.child(presetSelect(Ui.select("ggpreset:" + k, ctx.text("menu.global-preset", "group", k)), g)
                     .onChange((a, v) -> !Group.PRESETS.contains(v) ? Result.ok() : globalAct(a, k, x -> x.withPreset(v))));
             s.child(Ui.button("ggadd:" + k).label(ctx.text("menu.global-add", "group", k, "count", g.players().size())).onClick(a -> {
-                if (!admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
+                if (!PanelAccess.admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
                 a.closeAndThen(v -> plugin.askGroupPlayer(v, null, k));
                 return Result.ok();
             }));
@@ -847,7 +814,7 @@ final class ProtectPanels {
             }
             s.child(Ui.button("ggdel:" + k).label(ctx.text("menu.global-delete", "group", k)).danger().confirm(lang.ref("menu.group-delete"), ctx.text("menu.group-delete-question", "group", k))
                     .onClick(a -> {
-                        if (!admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
+                        if (!PanelAccess.admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
                         if (!plugin.deleteGroup(a.player(), k)) return Result.error(lang.plain(a.player(), "menu.not-saved"));
                         a.refresh();
                         return Result.ok();
@@ -857,7 +824,7 @@ final class ProtectPanels {
     }
 
     private Result globalAct(PanelAction a, String group, UnaryOperator<Group> change) {
-        if (!plugin.isEnabled() || !admin(a.player())) return Result.error(plugin.lang().plain(a.player(), "no-permission"));
+        if (!plugin.isEnabled() || !PanelAccess.admin(a.player())) return Result.error(plugin.lang().plain(a.player(), "no-permission"));
         if (!plugin.changeGroup(a.player(), group, change)) return Result.error(plugin.lang().plain(a.player(), "menu.not-saved"));
         a.refresh();
         return Result.ok();
@@ -1123,20 +1090,20 @@ final class ProtectPanels {
                         }), viewer, null, presetLock(viewer, area, chosen)));
         if (plugin.on(Feature.BORDER))
             actions.child(Ui.button("show").label(lang.ref("menu.show")).onClick(a -> {
-                if (!allowed(a.player(), plugin.area(n), false)) return Result.error(lang.plain(a.player(), "no-permission"));
+                if (!PanelAccess.allowed(a.player(), plugin.area(n), false)) return Result.error(lang.plain(a.player(), "no-permission"));
                 a.closeAndThen(v -> plugin.show(v, n));
                 return Result.ok();
             }));
         if (admin) {
             actions.child(Ui.button("tp").label(lang.ref("menu.tp")).onClick(a -> {
-                if (!admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
+                if (!PanelAccess.admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
                 a.closeAndThen(v -> plugin.teleport(v, n));
                 return Result.ok();
             }));
             actions.child(Ui.button("delete").label(lang.ref("menu.delete")).danger()
                     .confirm(lang.ref("delete.title"), ctx.text("delete.question", "area", n))
                     .onClick(a -> {
-                        if (!admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
+                        if (!PanelAccess.admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
                         if (!plugin.remove(a.player(), n)) return Result.error(lang.plain(a.player(), "menu.not-saved"));
                         state.select(a.player().getUniqueId(), null);
                         a.refresh();

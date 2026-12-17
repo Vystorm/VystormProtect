@@ -114,10 +114,10 @@ class AnnoyanceTest {
     }
 
     @Test void durationAcceptsWeekendPassesAndRejectsJunk() {
-        assertEquals(2 * 86400, ProtectPlugin.length("2d"));
-        assertEquals(1800, ProtectPlugin.length("30m"));
-        assertEquals(0, ProtectPlugin.length("forever"));
-        assertEquals(-1, ProtectPlugin.length("-3d"));
+        assertEquals(2 * 86400, ProtectInputs.length("2d"));
+        assertEquals(1800, ProtectInputs.length("30m"));
+        assertEquals(0, ProtectInputs.length("forever"));
+        assertEquals(-1, ProtectInputs.length("-3d"));
     }
 
     @Test void newPresetsLeaveFlightAndGrowthToUnderlyingRules() {

@@ -1,3 +1,9 @@
+## 0.11.0 — 2026-12-17
+
+- The people of an area are known to other Vystorm plugins (Vystorm Core 0.88.2): Vystorm Paddock lets them handle the manager's animals there. Access with an end date stops on time. Switch it off in Paddock (`region-members.enabled`).
+- Inside: the code is split into smaller parts by feature, the way Vystorm Core is. Apart from the points above, commands, permissions, configs and saved data stay the same.
+- Requires Vystorm Core 0.88.0 or newer.
+
 ## 0.10.0 — 2026-12-16
 
 - Runs on Folia. Area rules, flight, healing and the menus work on each player's own thread there; `/protect tp` reads the landing where the area lies and then moves the player.

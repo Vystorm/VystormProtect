@@ -148,17 +148,17 @@ class MenusTest {
         assertTrue(PanelTesting.find(doc, "kind").get("disabled").getAsBoolean(), "kind shown but locked");
         assertTrue(PanelTesting.find(doc, "priority").get("disabled").getAsBoolean());
         for (String id : List.of("radius", "shape", "add-name", "preset-apply", "flag.build")) assertTrue(ids.contains(id), id);
-        assertTrue(ProtectPanels.allowed(manager, market, false));
-        assertFalse(ProtectPanels.allowed(manager, market, true), "delete, kind, priority");
-        assertFalse(ProtectPanels.allowed(manager, Fakes.spawn(), false), "another area");
+        assertTrue(PanelAccess.allowed(manager, market, false));
+        assertFalse(PanelAccess.allowed(manager, market, true), "delete, kind, priority");
+        assertFalse(PanelAccess.allowed(manager, Fakes.spawn(), false), "another area");
     }
 
     @Test void theCreateFlowNamesSelectsAndExplainsRefusals() {
-        assertEquals("area-1", ProtectPlugin.nextName(List.of("spawn")));
-        assertEquals("area-3", ProtectPlugin.nextName(List.of("area-1", "area-2")));
-        assertNull(ProtectPlugin.nameProblem(" Area-3 ", List.of("area-1")));
-        assertEquals("exists", ProtectPlugin.nameProblem("area-1", List.of("area-1")));
-        assertEquals("bad-name", ProtectPlugin.nameProblem("a b", List.of()));
+        assertEquals("area-1", ProtectInputs.nextName(List.of("spawn")));
+        assertEquals("area-3", ProtectInputs.nextName(List.of("area-1", "area-2")));
+        assertNull(ProtectInputs.nameProblem(" Area-3 ", List.of("area-1")));
+        assertEquals("exists", ProtectInputs.nameProblem("area-1", List.of("area-1")));
+        assertEquals("bad-name", ProtectInputs.nameProblem("a b", List.of()));
         // after "New area here" the plugin selects the new area and opens the menu: it shows that area's settings
         Area made = AreaTest.circle("area-1", 300, 300, ProtectPanels.NEW_RADIUS).withFlags(Presets.of("safe"));
         ProtectPlugin plugin = plugin(List.of(Fakes.spawn(), made), false);
@@ -233,11 +233,11 @@ class MenusTest {
     }
 
     @Test void theFirstRunHintShowsOnlyWhileNothingIsProtected() {
-        assertTrue(ProtectPlugin.showHint(true, 0, true, false));
-        assertFalse(ProtectPlugin.showHint(true, 1, true, false), "an area exists");
-        assertFalse(ProtectPlugin.showHint(true, 0, false, false), "not an admin");
-        assertFalse(ProtectPlugin.showHint(true, 0, true, true), "Not now");
-        assertFalse(ProtectPlugin.showHint(false, 0, true, false), "switched off in config.yml");
+        assertTrue(ProtectInputs.showHint(true, 0, true, false));
+        assertFalse(ProtectInputs.showHint(true, 1, true, false), "an area exists");
+        assertFalse(ProtectInputs.showHint(true, 0, false, false), "not an admin");
+        assertFalse(ProtectInputs.showHint(true, 0, true, true), "Not now");
+        assertFalse(ProtectInputs.showHint(false, 0, true, false), "switched off in config.yml");
     }
 
     @Test void everyTabAndRoleHasItsText() {

@@ -198,9 +198,9 @@ class MenuFixesTest {
     // ---- 4: small ones --------------------------------------------------------------------------------------------------
 
     @Test void timedAccessNamesItsLength() {
-        assertEquals("day", Member.durationKey(ProtectPlugin.length("1d")));
-        assertEquals("hour", Member.durationKey(ProtectPlugin.length("1h")));
-        assertEquals("week", Member.durationKey(ProtectPlugin.length("7d")));
+        assertEquals("day", Member.durationKey(ProtectInputs.length("1d")));
+        assertEquals("hour", Member.durationKey(ProtectInputs.length("1h")));
+        assertEquals("week", Member.durationKey(ProtectInputs.length("7d")));
         assertEquals("for 1 day", Fakes.lang().plain((org.bukkit.command.CommandSender) null, "access." + Member.durationKey(86_400)));
     }
 
