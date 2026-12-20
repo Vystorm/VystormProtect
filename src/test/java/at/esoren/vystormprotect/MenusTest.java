@@ -63,10 +63,11 @@ class MenusTest {
         ProtectPanels panels = new ProtectPanels(plugin, null);
         JsonObject doc = render(panels, plugin, admin());
         List<String> ids = PanelTesting.ids(doc);
-        assertTrue(ids.containsAll(List.of("hint-spawn", "hint-choose", "hint-later", "areas", "new", "spawn", "bypass",
+        assertTrue(ids.containsAll(List.of("hint-spawn", "hint-choose", "hint-later", "areas", "new", "bypass",
                 "switch.protection", "switch.messages", "switch.border", "flight-repair", "navigation")), ids.toString());
         assertNull(PanelTesting.find(doc, "page"), "nothing to select: no area part");
         assertTrue(doc.toString().contains("menu.pick-new"));
+        assertNull(PanelTesting.find(doc, "spawn"), "0.12.0: the offer is the one way in while it is shown");
     }
 
     @Test void theAreaTheAdminStandsInIsSelectedAndMarked() {
@@ -90,6 +91,7 @@ class MenusTest {
         panels.state().select(viewer.getUniqueId(), "spawn");
         // the hint banner is shown in the list state; for the enumeration render once with and once without it
         List<String> ids = new ArrayList<>(PanelTesting.ids(render(panels, plugin, viewer)));
+        ids.addAll(PanelTesting.ids(render(new ProtectPanels(plugin(List.of(), false), null), plugin(List.of(), false), viewer))); // 0.12.0: the spawn button once the offer is gone
         ids.addAll(PanelTesting.ids(render(new ProtectPanels(plugin(List.of(), true), null), plugin(List.of(), true), viewer)));
         for (String id : OLD_ACTIONS) assertTrue(ids.contains(id), "old action " + id + " reachable in " + ids);
         for (String id : NEW_ACTIONS) assertTrue(ids.contains(id), "new action " + id);

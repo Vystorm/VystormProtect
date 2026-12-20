@@ -1,3 +1,13 @@
+## 0.12.0 — 2026-12-20
+
+- Menu (/protect) is simpler. The first-start offer no longer prints "Vystorm Protect: nothing is protected yet." under its own heading, and its three buttons have no brackets ("Protect spawn, radius 32", "Choose radius", "Not now"). Each button explains itself on hover.
+- While that offer is shown, the "Protect the spawn" tool button is hidden, so there is only one way in. It comes back once you dismiss the offer or an area exists.
+- The two top tabs are now short ("Areas" and "Hub"), and the area tab "Values and lists" is now called "Rules", so they are no longer cut off on screen menus.
+- Settings tab: the line about who wins where areas overlap only appears when the area really overlaps another one.
+- People tab: "Add player" is the first button of the tab, and the extra "Add a player" heading around it is gone.
+- More tab: "Show the border" and "Teleport to the centre" come first, then the preset, and "Delete area" is last.
+- New "Reload" button in the Plugin part for admins. It does the same as /protect reload after you edit config.yml or areas.yml by hand.
+
 ## 0.11.0 — 2026-12-17
 
 - The people of an area are known to other Vystorm plugins (Vystorm Core 0.88.2): Vystorm Paddock lets them handle the manager's animals there. Access with an end date stops on time. Switch it off in Paddock (`region-members.enabled`).

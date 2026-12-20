@@ -147,15 +147,16 @@ final class ProtectPanels {
         List<Ui.Element<?>> top = new ArrayList<>();
         String notice = p == null ? null : state.notice(p.getUniqueId());
         if (notice != null) top.add(Ui.text(notice).style(Ui.TextStyle.WARN).id("notice"));
-        if (admin && plugin.hintFor(p)) {
+        boolean offer = admin && plugin.hintFor(p);
+        if (offer) {
+            // 0.12.0: the heading says it; the chat line "Vystorm Protect: nothing is protected yet." is not repeated here
             top.add(Ui.section(lang.ref("hint.title")).list()
-                    .child(Ui.text(lang.ref("hint.text")))
-                    .child(Ui.button("hint-spawn").label(ctx.text("hint.spawn", "radius", plugin.defaultRadius())).primary().onClick(a -> adminOnly(a, () -> {
+                    .child(Ui.button("hint-spawn").label(ctx.text("menu.hint-spawn", "radius", plugin.defaultRadius())).tooltip(lang.ref("hint.spawn-hover")).primary().onClick(a -> adminOnly(a, () -> {
                         plugin.protectSpawn(a.player(), plugin.defaultRadius());
                         state.select(a.player().getUniqueId(), plugin.spawnName(a.player().getWorld().getName()));
                     })))
-                    .child(Ui.button("hint-choose").label(lang.ref("hint.choose")).onClick(a -> { a.closeAndThen(plugin::askSpawnRadius); return Result.ok(); }))
-                    .child(Ui.button("hint-later").label(lang.ref("hint.later")).ghost().onClick(a -> { plugin.dismissHint(a.player()); a.refresh(); return Result.ok(); })));
+                    .child(Ui.button("hint-choose").label(lang.ref("menu.hint-choose")).tooltip(lang.ref("hint.choose-hover")).onClick(a -> { a.closeAndThen(plugin::askSpawnRadius); return Result.ok(); }))
+                    .child(Ui.button("hint-later").label(lang.ref("menu.hint-later")).tooltip(lang.ref("hint.later-hover")).ghost().onClick(a -> { plugin.dismissHint(a.player()); a.refresh(); return Result.ok(); })));
         }
         Ui.Box left = Ui.col().gap(6);
         left.grow(2);
@@ -165,7 +166,8 @@ final class ProtectPanels {
             tools.child(Ui.button("new").label(lang.ref("menu.new")).primary().tooltip(ctx.text("menu.new-desc", "radius", plugin.defaultRadius()))
                     .onClick(a -> { if (!PanelAccess.admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission")); a.closeAndThen(plugin::newAreaHere); return Result.ok(); }));
             String world = p == null || p.getWorld() == null ? null : p.getWorld().getName();
-            if (world != null && ProtectPlugin.spawnIn(plugin.areas(), world) == null)
+            // 0.12.0: while the start offer is shown it is the one way to protect the spawn; the button comes back after
+            if (!offer && world != null && ProtectPlugin.spawnIn(plugin.areas(), world) == null)
                 tools.child(Ui.button("spawn").label(lang.ref("menu.spawn")).tooltip(lang.ref("hint.spawn-hover")).onClick(a -> adminOnly(a, () -> {
                     plugin.protectSpawn(a.player(), plugin.defaultRadius());
                     state.select(a.player().getUniqueId(), plugin.spawnName(a.player().getWorld().getName()));
@@ -185,8 +187,9 @@ final class ProtectPanels {
         if (publicSelected) publicPage(ctx, right);
         else if (sel == null) right.child(Ui.text(lang.ref(admin ? "menu.pick-new" : "menu.pick")).style(Ui.TextStyle.MUTED));
         else area(ctx, right, sel, admin);
-        top.add(Ui.tabs("navigation").tab("protect", lang.ref("menu.title"), Ui.row().gap(8).children(left, right))
-                .lazyTab("hub", lang.ref("qol.hub")).select("protect").onTab((a, tab) -> {
+        // short tab captions (Core screens cut long tab labels); the page title still says "Protected areas"
+        top.add(Ui.tabs("navigation").tab("protect", lang.ref("menu.areas"), Ui.row().gap(8).children(left, right))
+                .lazyTab("hub", lang.ref("menu.tab.hub")).select("protect").onTab((a, tab) -> {
                     if ("hub".equals(tab)) a.closeAndThen(v -> v.performCommand("vmenu"));
                     return Result.ok();
                 }));
@@ -251,6 +254,13 @@ final class ProtectPanels {
                             a.closeAndThen(player -> plugin.menuFeature(player, f, v));
                             return Result.ok();
                         }));
+        // 0.12.0: /protect reload as a button (after editing config.yml or areas.yml by hand); the result goes to the chat
+        if (admin)
+            s.child(Ui.button("reload").label(lang.ref("menu.reload")).tooltip(lang.ref("menu.reload-desc")).onClick(a -> {
+                if (!plugin.isEnabled() || !PanelAccess.admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
+                a.closeAndThen(plugin::reload);
+                return Result.ok();
+            }));
         return s;
     }
 
@@ -331,7 +341,9 @@ final class ProtectPanels {
         for (AreaIndex.Overlap o : ov)
             overlaps.child(Ui.text(ctx.text(o.wins() ? "menu.overlap-wins" : "menu.overlap-loses", "area", o.other().name(),
                     "reason", ProtectPlugin.overlapReason(lang, viewer, area, o))).style(o.wins() ? Ui.TextStyle.MUTED : Ui.TextStyle.WARN).id("overlap." + o.other().name()));
-        overlaps.child(Ui.text(lang.ref(admin ? "menu.overlaps-admin" : "menu.overlaps-rule")).style(Ui.TextStyle.MUTED).id("overlap-rule"));
+        // the rule only where it decides something (0.12.0: not under "This area overlaps no other area.")
+        if (!ov.isEmpty())
+            overlaps.child(Ui.text(lang.ref(admin ? "menu.overlaps-admin" : "menu.overlaps-rule")).style(Ui.TextStyle.MUTED).id("overlap-rule"));
         // 0.7.0: what this area leaves on inherit that the public region of its world sets (while that is on)
         List<String> through = pub(area.world()).fallThrough(area);
         if (!through.isEmpty())
@@ -631,6 +643,11 @@ final class ProtectPanels {
         SetRights.Denial lock = SetRights.editLock(viewer, SetRights.Edit.PEOPLE);
         Ui.Section list = Ui.section(ctx.text("menu.people", "count", area.members().size())).list();
         if (lock != null) list.child(Ui.text(SetRights.reason(lang, viewer, lock)).style(Ui.TextStyle.WARN).id("lock.people"));
+        if (plugin.picker()) {
+            // 0.12.0: the main action of the tab first, without its own "Add a player" section around one "Add player" button
+            list.child(locked(Ui.button("add-pick").label(lang.ref("menu.add-pick")).primary().tooltip(lang.ref("menu.add-pick-desc")).onClick(a -> pickPeople(a, n)),
+                    viewer, lang.ref("menu.add-pick-desc"), lock));
+        }
         if (area.members().isEmpty()) list.child(Ui.text(lang.ref("menu.people-none")).style(Ui.TextStyle.MUTED));
         for (Member m : members(area)) {
             UUID id = m.id();
@@ -656,13 +673,9 @@ final class ProtectPanels {
                     .confirm(lang.ref("menu.remove-title"), ctx.text("menu.remove-question", "player", m.name(), "area", n))
                     .onClick(a -> act(a, n, false, x -> x.withoutMember(id))), viewer, null, lock));
         }
+        // Core's player picker (online, nearby, recent, search) replaces the online rows and the typed name: its button is above
+        if (plugin.picker()) return peopleParts(ctx, area, list, null);
         Ui.Section add = Ui.section(lang.ref("menu.add")).list();
-        if (plugin.picker()) {
-            // Core's player picker (online, nearby, recent, search) instead of the online rows and the typed name
-            add.child(locked(Ui.button("add-pick").label(lang.ref("menu.add-pick")).primary().tooltip(lang.ref("menu.add-pick-desc")).onClick(a -> pickPeople(a, n)),
-                    viewer, lang.ref("menu.add-pick-desc"), lock));
-            return peopleParts(ctx, area, list, add);
-        }
         for (Player o : addable(plugin.online(), area)) {
             UUID id = o.getUniqueId();
             String name = o.getName();
@@ -697,7 +710,7 @@ final class ProtectPanels {
     private Ui.Element<?>[] peopleParts(PanelContext ctx, Area area, Ui.Section list, Ui.Section add) {
         Lang lang = plugin.lang();
         String n = area.name();
-        List<Ui.Element<?>> out = new ArrayList<>(List.of(list, add));
+        List<Ui.Element<?>> out = new ArrayList<>(add == null ? List.of(list) : List.of(list, add));
         Player viewer = ctx.player();
         SetRights.Denial lock = SetRights.editLock(viewer, SetRights.Edit.GROUPS), people = SetRights.editLock(viewer, SetRights.Edit.PEOPLE);
         for (Group g : area.groups()) out.add(groupPart(ctx, g, n, lock, Group.builtIn(g) ? people : lock));
@@ -1078,8 +1091,21 @@ final class ProtectPanels {
         String n = area.name();
         Player viewer = ctx.player();
         String chosen = viewer == null ? "spawn" : state.preset(viewer.getUniqueId());
-        Ui.Section actions = Ui.section(lang.ref("menu.actions")).list()
-                .child(Ui.select("preset", lang.ref("menu.preset")).option("spawn", lang.ref("preset.spawn")).option("safe", lang.ref("preset.safe"))
+        // 0.12.0: the everyday actions (border, teleport) first, then the preset, delete last
+        Ui.Section actions = Ui.section(lang.ref("menu.actions")).list();
+        if (plugin.on(Feature.BORDER))
+            actions.child(Ui.button("show").label(lang.ref("menu.show")).onClick(a -> {
+                if (!PanelAccess.allowed(a.player(), plugin.area(n), false)) return Result.error(lang.plain(a.player(), "no-permission"));
+                a.closeAndThen(v -> plugin.show(v, n));
+                return Result.ok();
+            }));
+        if (admin)
+            actions.child(Ui.button("tp").label(lang.ref("menu.tp")).onClick(a -> {
+                if (!PanelAccess.admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
+                a.closeAndThen(v -> plugin.teleport(v, n));
+                return Result.ok();
+            }));
+        actions.child(Ui.select("preset", lang.ref("menu.preset")).option("spawn", lang.ref("preset.spawn")).option("safe", lang.ref("preset.safe"))
                         .option("market", lang.ref("preset.market")).option("arena", lang.ref("preset.arena")).option(Presets.LIVING, lang.ref("preset.safe-growth")).value(chosen)
                         .onChange((a, v) -> { state.preset(a.player().getUniqueId(), v); a.refresh(); return Result.ok(); }))
                 .child(locked(Ui.button("preset-apply").label(ctx.text("menu.preset-apply", "preset", ctx.text("preset." + chosen)))
@@ -1088,18 +1114,7 @@ final class ProtectPanels {
                             var flags = Presets.of(state.preset(a.player().getUniqueId()));
                             return flags == null ? Result.error("?") : act(a, n, false, x -> x.withFlags(flags));
                         }), viewer, null, presetLock(viewer, area, chosen)));
-        if (plugin.on(Feature.BORDER))
-            actions.child(Ui.button("show").label(lang.ref("menu.show")).onClick(a -> {
-                if (!PanelAccess.allowed(a.player(), plugin.area(n), false)) return Result.error(lang.plain(a.player(), "no-permission"));
-                a.closeAndThen(v -> plugin.show(v, n));
-                return Result.ok();
-            }));
         if (admin) {
-            actions.child(Ui.button("tp").label(lang.ref("menu.tp")).onClick(a -> {
-                if (!PanelAccess.admin(a.player())) return Result.error(lang.plain(a.player(), "no-permission"));
-                a.closeAndThen(v -> plugin.teleport(v, n));
-                return Result.ok();
-            }));
             actions.child(Ui.button("delete").label(lang.ref("menu.delete")).danger()
                     .confirm(lang.ref("delete.title"), ctx.text("delete.question", "area", n))
                     .onClick(a -> {

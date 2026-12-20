@@ -51,7 +51,8 @@ final class AreaChest implements InventoryHolder {
         List<Slot> out = new ArrayList<>();
         out.add(new Slot(0, "public"));
         for (int i = 0; i < Math.min(areas, MAX_AREAS - 1); i++) out.add(new Slot(i + 1, "area", null, null, null, String.valueOf(i)));
-        if (hint && areas == 0) {
+        boolean offer = hint && areas == 0;
+        if (offer) {
             out.add(new Slot(20, "hint-spawn"));
             out.add(new Slot(22, "hint-choose"));
             out.add(new Slot(24, "hint-later"));
@@ -61,7 +62,7 @@ final class AreaChest implements InventoryHolder {
             int s = 46;
             for (Feature f : Feature.values()) out.add(new Slot(s++, "switch." + f.id()));
             out.add(new Slot(49, "new"));
-            if (spawnMissing) out.add(new Slot(50, "spawn"));
+            if (spawnMissing && !offer) out.add(new Slot(50, "spawn")); // 0.12.0: the offer above already covers it
         }
         out.add(new Slot(53, "close"));
         return out;
@@ -264,11 +265,11 @@ final class AreaChest implements InventoryHolder {
                     chest.put(s.index(), item(plugin, a.kind().equals("spawn") ? Material.BEACON : Material.SHIELD, Component.text(a.name()), lore),
                             (v, c) -> { state.select(v.getUniqueId(), a.name()); again(plugin, v); });
                 }
-                case "hint-spawn" -> chest.put(s.index(), item(plugin, Material.BEACON, lang.component(p, "hint.spawn", "radius", plugin.defaultRadius()), List.of(lang.component(p, "hint.spawn-hover"))),
+                case "hint-spawn" -> chest.put(s.index(), item(plugin, Material.BEACON, lang.component(p, "menu.hint-spawn", "radius", plugin.defaultRadius()), List.of(lang.component(p, "hint.spawn-hover"))),
                         (v, c) -> { if (PanelAccess.admin(v)) { plugin.protectSpawn(v, plugin.defaultRadius()); state.select(v.getUniqueId(), plugin.spawnName(v.getWorld().getName())); } again(plugin, v); });
-                case "hint-choose" -> chest.put(s.index(), item(plugin, Material.COMPASS, lang.component(p, "hint.choose"), List.of(lang.component(p, "hint.choose-hover"))),
+                case "hint-choose" -> chest.put(s.index(), item(plugin, Material.COMPASS, lang.component(p, "menu.hint-choose"), List.of(lang.component(p, "hint.choose-hover"))),
                         (v, c) -> later(plugin, v, () -> { v.closeInventory(); if (PanelAccess.admin(v)) plugin.askSpawnRadius(v); }));
-                case "hint-later" -> chest.put(s.index(), item(plugin, Material.GRAY_DYE, lang.component(p, "hint.later"), List.of(lang.component(p, "hint.later-hover"))),
+                case "hint-later" -> chest.put(s.index(), item(plugin, Material.GRAY_DYE, lang.component(p, "menu.hint-later"), List.of(lang.component(p, "hint.later-hover"))),
                         (v, c) -> { plugin.dismissHint(v); again(plugin, v); });
                 case "bypass" -> {
                     boolean on = plugin.guard().bypassOn(p.getUniqueId());
