@@ -1,3 +1,7 @@
+## 0.12.1 — 2026-12-22
+
+- config.yml: every setting now has a short explanation in plain English, which the config editor (/vadmin config) shows as well. No setting, default or behaviour changed, and an existing config.yml is kept as it is.
+
 ## 0.12.0 — 2026-12-20
 
 - Menu (/protect) is simpler. The first-start offer no longer prints "Vystorm Protect: nothing is protected yet." under its own heading, and its three buttons have no brackets ("Protect spawn, radius 32", "Choose radius", "Not now"). Each button explains itself on hover.

@@ -40,6 +40,7 @@ flight:
   fall-grace-seconds: 5
 
 repair:
+  # Names players in the console who can fly although no area gave it to them. Nothing is changed.
   log-unexplained-flight: false
   # Protect 0.4.x and 0.5.x could leave flight from an area on a player for good after a quit or a server restart
   # inside the area. Enable log-unexplained-flight to list them once per start; /protect fixflight <player|all-online> takes the flight
