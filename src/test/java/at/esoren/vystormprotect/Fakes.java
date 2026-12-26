@@ -22,7 +22,7 @@ import org.bukkit.entity.Player;
 
 /** Mocked worlds, blocks and players at plain coordinates, and the real language files. */
 final class Fakes {
-    static final String[] LANGUAGES = {"de", "en", "fr", "it", "pt_br", "ru", "zh_cn"};
+    static final String[] LANGUAGES = {"de", "en", "fr", "es", "it", "pt_br", "ru", "zh_cn"};
     static final World WORLD = world("world");
 
     private Fakes() {}

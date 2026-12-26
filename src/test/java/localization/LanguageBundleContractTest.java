@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 
 /** Checks packaged translations using the same YAML loader as the server. */
 class LanguageBundleContractTest {
-    private static final List<String> LANGUAGES = List.of("de", "fr", "pt_br", "it", "ru", "zh_cn");
+    private static final List<String> LANGUAGES = List.of("de", "fr", "es", "pt_br", "it", "ru", "zh_cn");
     private static final Pattern TOKENS = Pattern.compile("\\{[^{}\\n]+}|%[A-Za-z_][A-Za-z0-9_:.]*%|(?<![0-9])%(?:\\d+\\$)?[-+0#]*(?:\\d+)?(?:\\.\\d+)?[dsf](?!\\p{L})|<[^>\\n]+>|[&§][0-9a-fk-orA-FK-OR]");
 
     private static Map<String, String> load(String path) throws Exception {

@@ -195,7 +195,7 @@ class PublicRegionTest {
         Path file = dir.resolve("areas.yml");
         golden(file);
         byte[] before = Files.readAllBytes(file);
-        AreaStore store = new AreaStore(file, AtomicFilesInterface.DEFAULT::write);
+        AreaStore store = new AreaStore(file, AtomicFilesInterface.DEFAULT::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         AreaStore.Loaded loaded = store.load();
         assertEquals(List.of(), loaded.problems());
         assertEquals(Map.of(), loaded.publics(), "no public region until an admin sets one");
@@ -229,7 +229,7 @@ class PublicRegionTest {
         Path file = dir.resolve("areas.yml");
         golden(file);
         byte[] golden = Files.readAllBytes(file);
-        AreaStore store = new AreaStore(file, AtomicFilesInterface.DEFAULT::write);
+        AreaStore store = new AreaStore(file, AtomicFilesInterface.DEFAULT::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         AreaStore.Loaded loaded = store.load();
         store.save(loaded.areas(), loaded.groups(), List.of());
         assertArrayEquals(golden, Files.readAllBytes(file), "saving the same areas writes the same bytes as 0.6.0");
@@ -241,7 +241,7 @@ class PublicRegionTest {
         assertTrue(text.contains("version: 5"), "a file with public regions is version 5 (0.6.0 refuses to overwrite it)");
         assertTrue(text.contains("public:") && text.contains("active: false") && text.contains("pvp: deny"));
         assertArrayEquals(golden, Files.readAllBytes(dir.resolve("areas.yml.before-v5")), "the file as 0.6.0 knew it is kept once");
-        AreaStore.Loaded back = new AreaStore(file, AtomicFilesInterface.DEFAULT::write).load();
+        AreaStore.Loaded back = new AreaStore(file, AtomicFilesInterface.DEFAULT::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT).load();
         assertEquals(List.of(), back.problems());
         assertEquals(pvp, back.publics().get("world"));
         store.save(loaded.areas(), loaded.groups(), List.of());
@@ -253,10 +253,10 @@ class PublicRegionTest {
         PublicRegion a = new PublicRegion("world", true, Map.of(Flag.PVP, FlagState.DENY, Flag.CREEPER_BLOCKS, FlagState.DENY), Map.of("miners", g),
                 Map.of(ListRule.BLOCK_BREAK, new ListRule.Value(true, List.of("STONE")), ListRule.SPAWN_TYPES, new ListRule.Value(false, List.of("PHANTOM"))));
         PublicRegion b = region("My World.2", false, Flag.FIRE, FlagState.DENY);
-        AreaStore store = new AreaStore(dir.resolve("areas.yml"), AtomicFilesInterface.DEFAULT::write);
+        AreaStore store = new AreaStore(dir.resolve("areas.yml"), AtomicFilesInterface.DEFAULT::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         store.load();
         store.save(List.of(Fakes.spawn()), Map.of(), List.of(a, b));
-        AreaStore.Loaded back = new AreaStore(dir.resolve("areas.yml"), AtomicFilesInterface.DEFAULT::write).load();
+        AreaStore.Loaded back = new AreaStore(dir.resolve("areas.yml"), AtomicFilesInterface.DEFAULT::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT).load();
         assertEquals(List.of(), back.problems());
         assertEquals(a, back.publics().get("world"));
         assertEquals(b, back.publics().get("My World.2"));

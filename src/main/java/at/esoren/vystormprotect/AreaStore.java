@@ -1,5 +1,6 @@
 package at.esoren.vystormprotect;
 
+import Vystorm.vystorm_core.config.YamlFilesInterface;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -53,9 +54,13 @@ final class AreaStore {
     /** Version of the file as last read (0: no file); an older one is copied to {@link #backup()} before the first write. */
     private int readVersion;
 
-    AreaStore(Path file, Writer files) {
+    /** Core's YAML part ({@code api.data().yaml()}): names the position of a YAML error. */
+    private final YamlFilesInterface yaml;
+
+    AreaStore(Path file, Writer files, YamlFilesInterface yaml) {
         this.file = file;
         this.files = files;
+        this.yaml = yaml;
     }
 
     Path file() { return file; }
@@ -72,9 +77,11 @@ final class AreaStore {
         catch (IOException unreadable) { blocked = "areas.yml cannot be read: " + unreadable.getMessage(); return new Loaded(List.of(), List.of(blocked)); }
         known = bytes;
         YamlConfiguration yaml = new YamlConfiguration();
-        try { yaml.loadFromString(new String(bytes, StandardCharsets.UTF_8)); }
+        String text = new String(bytes, StandardCharsets.UTF_8);
+        try { yaml.loadFromString(text); }
         catch (InvalidConfigurationException invalid) {
-            blocked = "areas.yml has a YAML error at " + YamlCheck.describe(invalid.getMessage());
+            String problem = this.yaml.problemInText(text);
+            blocked = "areas.yml has a YAML error at " + (problem != null ? problem : invalid.getMessage());
             return new Loaded(List.of(), List.of(blocked));
         }
         List<String> problems = new ArrayList<>();
@@ -452,7 +459,7 @@ final class AreaStore {
         if (blocked != null) throw new Refused(blocked);
         byte[] onDisk = Files.isRegularFile(file) ? Files.readAllBytes(file) : null;
         if (!Arrays.equals(onDisk, known)) {
-            String problem = onDisk == null ? null : YamlCheck.describeText(new String(onDisk, StandardCharsets.UTF_8));
+            String problem = onDisk == null ? null : yaml.problemInText(new String(onDisk, StandardCharsets.UTF_8));
             throw new Refused(problem != null ? "areas.yml has a YAML error at " + problem
                     : onDisk == null ? "areas.yml was removed since it was read; use /protect reload"
                     : "areas.yml was changed by hand since it was read; use /protect reload first");

@@ -73,7 +73,7 @@ class MembersTest {
         String v1 = String.join("\n", "version: 1", "areas:",
                 "  spawn: {world: world, shape: circle, x: 0, z: 0, radius: 10, kind: spawn, flags: {build: deny}}", "");
         Files.writeString(file, v1, StandardCharsets.UTF_8);
-        AreaStore s = new AreaStore(file, AtomicFilesInterface.DEFAULT::write);
+        AreaStore s = new AreaStore(file, AtomicFilesInterface.DEFAULT::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         AreaStore.Loaded loaded = s.load();
         assertEquals(List.of(), loaded.problems());
         UUID id = UUID.fromString("00000000-0000-0000-0000-00000000000a");
@@ -83,7 +83,7 @@ class MembersTest {
         String written = Files.readString(file);
         assertTrue(written.contains("version: " + AreaStore.VERSION), written);
         assertTrue(written.contains("manager:") && written.contains("Alex"), written);
-        Area back = new AreaStore(file, AtomicFilesInterface.DEFAULT::write).load().areas().getFirst();
+        Area back = new AreaStore(file, AtomicFilesInterface.DEFAULT::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT).load().areas().getFirst();
         assertEquals(changed, back);
         assertEquals("Alex", back.members().get(id).name());
         Files.writeString(dir.resolve("areas.yml.before-v" + AreaStore.VERSION), "kept");
@@ -96,7 +96,7 @@ class MembersTest {
         Files.writeString(file, String.join("\n", "version: 2", "areas:",
                 "  a: {world: world, x: 0, z: 0, radius: 5, kind: safe, members: {not-a-uuid: {name: x, role: builder}}}",
                 "  b: {world: world, x: 0, z: 0, radius: 5, kind: safe, members: {00000000-0000-0000-0000-000000000001: {name: y, role: boss}}}", ""));
-        AreaStore s = new AreaStore(file, AtomicFilesInterface.DEFAULT::write);
+        AreaStore s = new AreaStore(file, AtomicFilesInterface.DEFAULT::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         AreaStore.Loaded loaded = s.load();
         assertEquals(2, loaded.problems().size(), loaded.problems().toString());
         assertThrows(AreaStore.Refused.class, () -> s.save(List.of()));

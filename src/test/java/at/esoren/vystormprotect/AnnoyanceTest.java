@@ -20,7 +20,7 @@ class AnnoyanceTest {
 
     @Test void externalFlagEditsSurviveInGameWrites() throws Exception {
         Path path = dir.resolve("plugin-flags.yml");
-        PluginRuleStore store = new PluginRuleStore(path, AtomicFilesInterface.DEFAULT);
+        PluginRuleStore store = new PluginRuleStore(path, AtomicFilesInterface.DEFAULT, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         store.load();
         Files.writeString(path, "# edited\nversion: 1\n");
         assertThrows(java.io.IOException.class, () -> store.save(PluginRules.EMPTY));
@@ -48,7 +48,7 @@ class AnnoyanceTest {
         assertEquals(world, Rule.Place.parse(stored).world());
         assertEquals(stored, Rule.RESPAWN.normalise(stored));
         Area named = Fakes.spawn().withValue(Rule.DISPLAY_NAME, "Plaza Central");
-        AreaStore store = new AreaStore(dir.resolve("areas.yml"), Files::write);
+        AreaStore store = new AreaStore(dir.resolve("areas.yml"), Files::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         store.save(List.of(named));
         Area loaded = store.load().areas().getFirst();
         assertEquals("Plaza Central", loaded.displayName());
@@ -59,7 +59,7 @@ class AnnoyanceTest {
         String commands = String.join(", ", java.util.stream.IntStream.range(0, 66).mapToObj(i -> "cmd" + i).toList());
         Path file = dir.resolve("areas.yml");
         Files.writeString(file, "areas:\n  town:\n    world: world\n    x: 0\n    z: 0\n    radius: 5\n    lists:\n      commands-blocked:\n        items: [" + commands + "]\n");
-        AreaStore store = new AreaStore(file, Files::write);
+        AreaStore store = new AreaStore(file, Files::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         assertTrue(store.load().problems().stream().anyMatch(x -> x.contains("commands-blocked") && x.contains("by 2")));
         assertThrows(AreaStore.Refused.class, () -> store.save(List.of()));
     }
@@ -137,7 +137,7 @@ class AnnoyanceTest {
 
     @Test void rollbackRestoresFlagFileIncludingCommentsAndMissingFile() throws Exception {
         Path file = dir.resolve("plugin-flags.yml");
-        PluginRuleStore store = new PluginRuleStore(file, AtomicFilesInterface.DEFAULT);
+        PluginRuleStore store = new PluginRuleStore(file, AtomicFilesInterface.DEFAULT, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         PluginRules rules = PluginRules.EMPTY.with("hub", Subject.EVERYONE, "test.jump", FlagState.DENY);
         store.load();
         String missing = store.snapshot();
@@ -210,9 +210,9 @@ class AnnoyanceTest {
         ProtectPlugin plugin = spy(new ProtectPlugin(owner));
         doNothing().when(plugin).apply();
         Path areas = dir.resolve("areas.yml");
-        var store = new AreaStore(areas, Files::write);
+        var store = new AreaStore(areas, Files::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         field(plugin, "store", store);
-        field(plugin, "pluginStore", new PluginRuleStore(dir.resolve("plugin-flags.yml"), AtomicFilesInterface.DEFAULT));
+        field(plugin, "pluginStore", new PluginRuleStore(dir.resolve("plugin-flags.yml"), AtomicFilesInterface.DEFAULT, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT));
         field(plugin, "pluginFlags", new PluginFlagGuard(Fakes.guard(List.of(), null, null)));
         Area spawn = Fakes.spawn().withCreated(1);
         store.save(List.of(spawn));
@@ -231,8 +231,8 @@ class AnnoyanceTest {
         ProtectPlugin plugin = spy(new ProtectPlugin(owner));
         doNothing().when(plugin).apply();
         Path areas = dir.resolve("areas.yml"), flags = dir.resolve("plugin-flags.yml");
-        AreaStore store = new AreaStore(areas, Files::write);
-        PluginRuleStore pluginStore = new PluginRuleStore(flags, AtomicFilesInterface.DEFAULT);
+        AreaStore store = new AreaStore(areas, Files::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
+        PluginRuleStore pluginStore = new PluginRuleStore(flags, AtomicFilesInterface.DEFAULT, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         field(plugin, "store", store);
         field(plugin, "pluginStore", pluginStore);
         field(plugin, "pluginFlags", new PluginFlagGuard(Fakes.guard(List.of(), null, null)));
@@ -283,8 +283,8 @@ class AnnoyanceTest {
         var plugin = spy(new ProtectPlugin(owner));
         doNothing().when(plugin).apply();
         doReturn(List.of("src", "dst", "active")).when(plugin).publicWorlds();
-        AreaStore store = new AreaStore(dir.resolve("areas.yml"), Files::write);
-        PluginRuleStore pluginStore = new PluginRuleStore(dir.resolve("plugin-flags.yml"), AtomicFilesInterface.DEFAULT);
+        AreaStore store = new AreaStore(dir.resolve("areas.yml"), Files::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
+        PluginRuleStore pluginStore = new PluginRuleStore(dir.resolve("plugin-flags.yml"), AtomicFilesInterface.DEFAULT, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         field(plugin, "store", store);
         field(plugin, "pluginStore", pluginStore);
         field(plugin, "pluginFlags", new PluginFlagGuard(Fakes.guard(List.of(), null, null)));

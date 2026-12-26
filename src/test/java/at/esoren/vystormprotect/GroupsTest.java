@@ -187,7 +187,7 @@ class GroupsTest {
                 "  spawn: {world: world, shape: circle, x: 0, z: 0, radius: 10, kind: spawn, flags: {build: deny},",
                 "    members: {00000000-0000-0000-0000-00000000000b: {name: Bea, role: builder}}}", "");
         Files.writeString(file, v2, StandardCharsets.UTF_8);
-        AreaStore s = new AreaStore(file, AtomicFilesInterface.DEFAULT::write);
+        AreaStore s = new AreaStore(file, AtomicFilesInterface.DEFAULT::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         AreaStore.Loaded loaded = s.load();
         assertEquals(List.of(), loaded.problems());
         Area a = loaded.areas().getFirst();
@@ -200,7 +200,7 @@ class GroupsTest {
                 .withList(ListRule.BLOCK_PLACE, new ListRule.Value(true, List.of("TORCH"))).withList(ListRule.COMMANDS_BLOCKED, new ListRule.Value(false, List.of("home")));
         s.save(List.of(full), Map.of("staff", staff));
         assertEquals(v2, Files.readString(dir.resolve("areas.yml.before-v" + AreaStore.VERSION)));
-        AreaStore.Loaded back = new AreaStore(file, AtomicFilesInterface.DEFAULT::write).load();
+        AreaStore.Loaded back = new AreaStore(file, AtomicFilesInterface.DEFAULT::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT).load();
         assertEquals(List.of(), back.problems(), Files.readString(file));
         assertEquals(full, back.areas().getFirst());
         assertEquals(staff, back.groups().get("staff"));
@@ -212,7 +212,7 @@ class GroupsTest {
                 "  a: {world: world, x: 0, z: 0, radius: 5, kind: safe, values: {heal-amount: 99}}",
                 "  b: {world: world, x: 0, z: 0, radius: 5, kind: safe, lists: {block-place: {mode: maybe, items: [stone]}}}",
                 "  c: {world: world, x: 0, z: 0, radius: 5, kind: safe, groups: {x: {rights: {fly: allow}}}}", ""));
-        AreaStore s = new AreaStore(file, AtomicFilesInterface.DEFAULT::write);
+        AreaStore s = new AreaStore(file, AtomicFilesInterface.DEFAULT::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         AreaStore.Loaded loaded = s.load();
         assertEquals(3, loaded.problems().size(), loaded.problems().toString());
         assertThrows(AreaStore.Refused.class, () -> s.save(List.of()));

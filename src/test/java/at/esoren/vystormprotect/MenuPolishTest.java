@@ -114,7 +114,7 @@ class MenuPolishTest {
     }
 
     @Test void theNewKeysExistInEveryLanguage() throws Exception {
-        for (String code : List.of("en", "de", "fr", "it", "pt_br", "ru", "zh_cn")) {
+        for (String code : List.of("en", "de", "fr", "es", "it", "pt_br", "ru", "zh_cn")) {
             YamlConfiguration c = new YamlConfiguration();
             try (var in = getClass().getResourceAsStream("/lang/" + code + ".yml")) {
                 c.loadFromString(new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8));

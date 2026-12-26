@@ -78,7 +78,7 @@ class PluginFlagsTest {
                 .with(PluginRules.GLOBAL, Subject.global("staff"), FARES, FlagState.ALLOW)
                 .with(PluginRules.publicScope("world_nether"), Subject.EVERYONE, BOOST, FlagState.DENY);
         assertEquals(r, PluginRuleStore.parse(PluginRuleStore.write(r)));
-        PluginRuleStore store = new PluginRuleStore(dir.resolve("plugin-flags.yml"), AtomicFilesInterface.DEFAULT);
+        PluginRuleStore store = new PluginRuleStore(dir.resolve("plugin-flags.yml"), AtomicFilesInterface.DEFAULT, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         assertEquals(PluginRules.EMPTY, store.load(), "no file, no rules");
         store.save(PluginRules.EMPTY);
         assertFalse(Files.exists(store.file()), "nothing set writes no file");

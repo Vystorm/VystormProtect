@@ -1,5 +1,6 @@
 package at.esoren.vystormprotect;
 
+import Vystorm.vystorm_core.config.YamlFilesInterface;
 import Vystorm.vystorm_core._coreMethods.dataStorage.AtomicFilesInterface;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -25,9 +26,13 @@ final class PluginRuleStore {
     private String blocked;
     private String known;
 
-    PluginRuleStore(Path file, AtomicFilesInterface files) {
+    /** Core's YAML part ({@code api.data().yaml()}): names the position of a YAML error. */
+    private final YamlFilesInterface yaml;
+
+    PluginRuleStore(Path file, AtomicFilesInterface files, YamlFilesInterface yaml) {
         this.file = file;
         this.files = files;
+        this.yaml = yaml;
     }
 
     Path file() { return file; }
@@ -42,7 +47,8 @@ final class PluginRuleStore {
         catch (IOException unreadable) { blocked = "plugin-flags.yml cannot be read: " + unreadable.getMessage(); return PluginRules.EMPTY; }
         try { PluginRules rules = parse(text); known = text; return rules; }
         catch (InvalidConfigurationException invalid) {
-            blocked = "plugin-flags.yml has a YAML error at " + YamlCheck.describe(invalid.getMessage());
+            String problem = yaml.problemInText(text);
+            blocked = "plugin-flags.yml has a YAML error at " + (problem != null ? problem : invalid.getMessage());
             return PluginRules.EMPTY;
         }
     }

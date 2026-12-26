@@ -1,3 +1,13 @@
+## 0.13.0 — 2026-12-26
+
+- Needs Vystorm Core 0.91.0 or newer.
+- YAML error handling now comes from Vystorm Core: config.yml, areas.yml and plugin-flags.yml with a typo are still left as they are and reported with line and column, the same as before.
+
+## 0.12.2 — 2026-12-26
+
+- `commands-blocked` and `commands-allowed` now catch a command under every name the server knows it by: with `tp` blocked, `/teleport`, `/tele`, `/essentials:tp` and the other aliases of the same command are blocked too. Vanilla's short forms count as one command (`tp`/`teleport`, `msg`/`tell`/`w`, `xp`/`experience`, `tm`/`teammsg`). An allowed command works under its aliases as well.
+- The `chat-send` and `chat-receive` flags no longer read player positions on the chat thread; they use the block each player was last seen on, which moves, teleports, joins and a check every second keep current. This is safe on Folia.
+
 ## 0.12.1 — 2026-12-22
 
 - config.yml: every setting now has a short explanation in plain English, which the config editor (/vadmin config) shows as well. No setting, default or behaviour changed, and an existing config.yml is kept as it is.

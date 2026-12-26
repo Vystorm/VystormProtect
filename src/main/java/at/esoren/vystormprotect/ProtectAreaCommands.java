@@ -270,7 +270,7 @@ final class ProtectAreaCommands {
 
     /** A feature switch from the menu: written to config.yml (never over a file with a YAML error) and applied at once. */
     void setFeature(CommandSender sender, Feature feature, boolean on) {
-        String problem = YamlCheck.problem(new java.io.File(pp.owner.getDataFolder(), "config.yml"));
+        String problem = ProtectPlugin.core(pp).data().yaml().problem(new java.io.File(pp.owner.getDataFolder(), "config.yml"));
         if (problem != null) { ProtectPlugin.lang(pp).send(sender, "config-broken", "where", problem); return; }
         pp.owner.getConfig().set(feature.path, on);
         pp.owner.saveConfig();

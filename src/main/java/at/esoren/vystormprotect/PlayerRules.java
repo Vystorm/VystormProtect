@@ -2,6 +2,7 @@ package at.esoren.vystormprotect;
 
 import Vystorm.vystorm_core._coreMethods.eventRegulator.EventStage;
 import Vystorm.vystorm_core._coreMethods.eventRegulator.EventStages;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -74,6 +75,8 @@ final class PlayerRules implements Listener {
         default java.util.concurrent.CompletableFuture<Boolean> teleport(Player p, Location to) {
             return java.util.concurrent.CompletableFuture.completedFuture(p.teleport(to));
         }
+        /** The command the server runs for this label (its command map), or null when none is known. */
+        default org.bukkit.command.Command command(String label) { return null; }
         /** A line for the server log. */
         default void log(String line) { }
         /** {@code repair.clear-unexplained-flight-on-join} in config.yml. */
@@ -202,16 +205,36 @@ final class PlayerRules implements Listener {
 
     private final Map<UUID, Location> lastSafe = new ConcurrentHashMap<>();
 
+    /** Where a player stands, by block. Written on the player's own thread, read by the chat filter on the chat thread. */
+    record Spot(World world, int x, int y, int z) {}
+    private final Map<UUID, Spot> spots = new ConcurrentHashMap<>();
+
+    /** Notes the player's block for the chat filter; call on the player's own thread. */
+    void remember(Player p, Location at) {
+        if (at == null || at.getWorld() == null) return;
+        spots.put(p.getUniqueId(), new Spot(at.getWorld(), at.getBlockX(), at.getBlockY(), at.getBlockZ()));
+    }
+
+    /** The player's last noted block, or null before the first note. */
+    Spot spot(UUID id) { return spots.get(id); }
+
+    private boolean deniedAt(Player p, Flag f, Spot s) {
+        return s != null && guard().denied(p, f, s.world(), s.x(), s.y(), s.z());
+    }
+
     void rememberCrossing(org.bukkit.event.player.PlayerMoveEvent event) {
         Location from = event.getFrom(), to = event.getTo();
-        if (event.isCancelled() || event instanceof PlayerTeleportEvent || to == null || !guard().active()) return;
+        if (event.isCancelled() || event instanceof PlayerTeleportEvent || to == null) return;
         if (from.getBlockX() == to.getBlockX() && from.getBlockY() == to.getBlockY() && from.getBlockZ() == to.getBlockZ()) return;
+        remember(event.getPlayer(), to);
+        if (!guard().active()) return;
         AreaIndex idx = guard().index();
         if (!crossed(idx, from, to) && !crossed(idx, to, from)) return;
         Player player = event.getPlayer();
         if (safeLanding(from.getWorld(), from.getBlockX(), from.getBlockY(), from.getBlockZ())) lastSafe.put(player.getUniqueId(), from.clone());
         Area entered = denier(player, Flag.ENTRY, to);
         if (entered != null && !in(entered, from)) {
+            remember(player, from);
             event.setTo(from);
             host.message(player, "entry-denied", "area", entered.displayName());
             return;
@@ -220,6 +243,7 @@ final class PlayerRules implements Listener {
         if (previous != null) for (AreaIndex.Entry entry : previous) {
             Area left = entry.area();
             if (in(left, from) && !in(left, to) && guard().deniedIn(player, left, Flag.EXIT)) {
+                remember(player, from);
                 event.setTo(from);
                 host.message(player, "exit-denied", "area", left.displayName());
                 return;
@@ -237,7 +261,7 @@ final class PlayerRules implements Listener {
      */
     void teleported(PlayerTeleportEvent e) {
         Player p = e.getPlayer();
-        if (e.getTo() != null) settleNextTick(p);
+        if (e.getTo() != null) { remember(p, e.getTo()); settleNextTick(p); }
     }
 
     /**
@@ -505,10 +529,52 @@ final class PlayerRules implements Listener {
 
     /** The command of a chat line is refused here: the blocked list has it, or an allowed list exists without it. */
     static boolean commandRefused(String command, ListRule.Value blocked, ListRule.Value allowed) {
-        if (command == null) return false;
-        if (command.equals("protect") || command.equals("vprotect")) return false;
-        if (blocked != null && blocked.contains(command)) return true;
-        return allowed != null && !allowed.items().isEmpty() && !allowed.contains(command);
+        return command != null && commandRefused(Set.of(command), blocked, allowed);
+    }
+
+    /**
+     * The same for a command known by several names (its label, aliases, short forms): refused when the blocked list
+     * has any of them, or an allowed list exists with none of them. The protect menu always works.
+     */
+    static boolean commandRefused(Set<String> names, ListRule.Value blocked, ListRule.Value allowed) {
+        if (names.isEmpty() || names.contains("protect") || names.contains("vprotect")) return false;
+        if (blocked != null && names.stream().anyMatch(blocked::contains)) return true;
+        return allowed != null && !allowed.items().isEmpty() && names.stream().noneMatch(allowed::contains);
+    }
+
+    /** Vanilla's short forms that are separate commands on the server and not aliases of the long ones. */
+    static final List<Set<String>> VANILLA_SHORT_FORMS = List.of(Set.of("teleport", "tp"), Set.of("msg", "tell", "w"),
+            Set.of("experience", "xp"), Set.of("teammsg", "tm"));
+
+    /**
+     * Every name of the command a chat line runs, so a list entry catches it however it is typed: what was typed
+     * ({@code /essentials:tele} = {@code tele}), the name, label and aliases of the command the server runs for it
+     * ({@code tp}, {@code teleport}, ...), and vanilla's short forms ({@code tp} and {@code teleport}).
+     */
+    static Set<String> commandNames(String typed, org.bukkit.command.Command resolved) {
+        Set<String> names = new java.util.LinkedHashSet<>();
+        if (typed == null) return names;
+        names.add(typed);
+        if (resolved != null) {
+            List<String> all = new ArrayList<>(List.of(resolved.getName(), resolved.getLabel()));
+            all.addAll(resolved.getAliases());
+            for (String name : all) {
+                String plain = name == null ? null : ListRule.COMMANDS_BLOCKED.normalise(name);
+                if (plain != null) names.add(plain);
+            }
+        }
+        for (Set<String> forms : VANILLA_SHORT_FORMS) if (names.stream().anyMatch(forms::contains)) names.addAll(forms);
+        return names;
+    }
+
+    /** The command the server runs for a chat line: by the label as typed (with its namespace), else without it. */
+    private org.bukkit.command.Command resolve(String message, String typed) {
+        String label = message.trim().split("\\s+", 2)[0].toLowerCase(java.util.Locale.ROOT);
+        if (label.startsWith("/")) label = label.substring(1);
+        try {
+            org.bukkit.command.Command found = label.isEmpty() ? null : host.command(label);
+            return found != null || typed == null ? found : host.command(typed);
+        } catch (RuntimeException unknown) { return null; }
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
@@ -522,7 +588,8 @@ final class PlayerRules implements Listener {
         ListRule.Value allowed = index.list(world, l.getBlockX(), l.getBlockY(), l.getBlockZ(), ListRule.COMMANDS_ALLOWED);
         if (blocked == null && allowed == null) return;
         String cmd = ListRule.command(e.getMessage());
-        if (commandRefused(cmd, blocked, allowed)) { e.setCancelled(true); host.message(p, "command-blocked", "command", cmd); }
+        if (cmd == null) return;
+        if (commandRefused(commandNames(cmd, resolve(e.getMessage(), cmd)), blocked, allowed)) { e.setCancelled(true); host.message(p, "command-blocked", "command", cmd); }
     }
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
@@ -530,12 +597,14 @@ final class PlayerRules implements Listener {
     public void chat(AsyncPlayerChatEvent e) {
         Player p = e.getPlayer();
         if (!guard().active()) return;
-        if (denied(p, Flag.CHAT_SEND, p.getLocation())) {
+        // the chat thread may not read where players stand (Folia: their regions own that): the blocks noted on their
+        // own threads are used instead (moves, teleports, joins and the once-a-second check keep them current)
+        if (deniedAt(p, Flag.CHAT_SEND, spots.get(p.getUniqueId()))) {
             e.setCancelled(true);
             host.later(p, () -> host.message(p, "chat-denied"));
             return;
         }
-        try { e.getRecipients().removeIf(r -> r != p && denied(r, Flag.CHAT_RECEIVE, r.getLocation())); }
+        try { e.getRecipients().removeIf(r -> r != p && deniedAt(r, Flag.CHAT_RECEIVE, spots.get(r.getUniqueId()))); }
         catch (UnsupportedOperationException fixed) { /* another plugin froze the recipients */ }
     }
 
@@ -574,6 +643,7 @@ final class PlayerRules implements Listener {
      * by force), then the areas at the spot as usual, then the check for flight nobody can explain.
      */
     void join(Player p) {
+        remember(p, p.getLocation());
         try { restoreMarked(p); } catch (RuntimeException failure) { host.log("Could not read what an area changed on " + p.getName() + ": " + failure); }
         refresh(p);
         host.later(p, 40, () -> { if (p.isOnline()) checkFlight(p); });
@@ -819,6 +889,7 @@ final class PlayerRules implements Listener {
     void second(Iterable<? extends Player> online) {
         // the net under every way in or out without a region event (vehicles, pushes, an area made around a player
         // standing still, a respawn): flight from an area ends, time, weather, game mode and speed follow the spot
+        for (Player p : online) remember(p, p.getLocation());
         for (Player p : online) if (flightOutside(p, p.getLocation()) || stale(p)) refresh(p);
         if (!guard().active()) return;
         for (Player p : online) {
@@ -851,7 +922,7 @@ final class PlayerRules implements Listener {
         }
     }
 
-    void forget(UUID id) { applied.remove(id); lastSafe.remove(id); pushing.remove(id); sent.remove(id); fallGrace.remove(id); }
+    void forget(UUID id) { applied.remove(id); lastSafe.remove(id); spots.remove(id); pushing.remove(id); sent.remove(id); fallGrace.remove(id); }
 
     /** For the menu and tests: what was changed on a player. */
     Map<UUID, Applied> applied() { return new HashMap<>(applied); }

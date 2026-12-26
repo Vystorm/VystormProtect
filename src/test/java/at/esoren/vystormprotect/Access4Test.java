@@ -48,13 +48,13 @@ class Access4Test {
         Area pruned = a.withoutExpired(NOW);
         assertTrue(pruned.isMember(running));
         assertFalse(pruned.isMember(ended));
-        AreaStore s = new AreaStore(dir.resolve("areas.yml"), AtomicFilesInterface.DEFAULT::write);
+        AreaStore s = new AreaStore(dir.resolve("areas.yml"), AtomicFilesInterface.DEFAULT::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         s.load();
         s.save(List.of(pruned));
         String text = Files.readString(dir.resolve("areas.yml"));
         assertTrue(text.contains("version: 4"), text);
         assertTrue(text.contains("until: " + (NOW + 3600)), text);
-        Area back = new AreaStore(dir.resolve("areas.yml"), AtomicFilesInterface.DEFAULT::write).load().areas().getFirst();
+        Area back = new AreaStore(dir.resolve("areas.yml"), AtomicFilesInterface.DEFAULT::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT).load().areas().getFirst();
         assertEquals(pruned, back);
         assertEquals(NOW + 3600, back.members().get(running).until());
     }
@@ -67,7 +67,7 @@ class Access4Test {
                 + " groups: {builder: {priority: 10, permission: '', players: {00000000-0000-0000-0000-00000000a1e5: Alex}, rights: {"
                 + rights.substring(0, rights.length() - 2) + "}}, visitors: {priority: 1, permission: '', players: {}, rights: {interact-doors: allow}}}}\n";
         Files.writeString(file, v3);
-        AreaStore s = new AreaStore(file, AtomicFilesInterface.DEFAULT::write);
+        AreaStore s = new AreaStore(file, AtomicFilesInterface.DEFAULT::write, Vystorm.vystorm_core.config.YamlFilesInterface.DEFAULT);
         AreaStore.Loaded loaded = s.load();
         assertEquals(List.of(), loaded.problems());
         Area a = loaded.areas().getFirst();

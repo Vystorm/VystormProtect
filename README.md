@@ -1,6 +1,6 @@
 # Vystorm Protect
 
-Free spawn and area protection for Paper 1.20.6 to 26.x, Java 21 or newer (the build compiles it against the Paper 1.20.6 API). Checked on Purpur 26.3, Paper 1.20.6 and Spigot 26.2; it also runs on Folia. It needs [Vystorm Core](https://www.spigotmc.org/resources/139848/) 0.88.0 or newer (free); with an older Core it stays off and says so in one console line.
+Free spawn and area protection for Paper 1.20.6 to 26.x, Java 21 or newer (the build compiles it against the Paper 1.20.6 API). Checked on Purpur 26.3, Paper 1.20.6 and Spigot 26.2; it also runs on Folia. It needs [Vystorm Core](https://www.spigotmc.org/resources/139848/) 0.91.0 or newer (free); with an older Core it stays off and says so in one console line.
 
 Everything is done in one menu: type `/protect`.
 

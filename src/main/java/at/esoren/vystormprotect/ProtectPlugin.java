@@ -154,8 +154,8 @@ public final class ProtectPlugin implements Listener {
         lang = core.lang().register(owner);
         guard = new Guard(() -> on(Feature.PROTECTION), editActions()::yieldCovers);
         setupActions().registerSettings();
-        store = new AreaStore(owner.getDataFolder().toPath().resolve("areas.yml"), core.data().files()::write);
-        pluginStore = new PluginRuleStore(owner.getDataFolder().toPath().resolve("plugin-flags.yml"), core.data().files());
+        store = new AreaStore(owner.getDataFolder().toPath().resolve("areas.yml"), core.data().files()::write, core.data().yaml());
+        pluginStore = new PluginRuleStore(owner.getDataFolder().toPath().resolve("plugin-flags.yml"), core.data().files(), core.data().yaml());
         pluginFlags = new PluginFlagGuard(guard);
         groupActions().registerRightNodes();   // before the group nodes of areas.yml, so a group can never register a right with default false
         groupActions().loadLimits();
@@ -179,6 +179,10 @@ public final class ProtectPlugin implements Listener {
             @Override public void later(Player p, Runnable task) { tasks().entity(p, task); }
             @Override public void later(Player p, long ticks, Runnable task) { tasks().entityLater(p, ticks, task); }
             @Override public java.util.concurrent.CompletableFuture<Boolean> teleport(Player p, Location to) { return move(p, to); }
+            @Override public org.bukkit.command.Command command(String label) {
+                var map = core.compat().platform().getCommandMap();
+                return map == null ? null : map.getCommand(label);
+            }
             @Override public void log(String line) { owner.getLogger().info(line); }
             @Override public boolean logUnexplainedFlight() { return owner.getConfig().getBoolean("repair.log-unexplained-flight", false); }
             @Override public boolean repairFlightOnJoin() { return owner.getConfig().getBoolean("repair.clear-unexplained-flight-on-join", false); }

@@ -39,7 +39,7 @@ final class ProtectRuntime {
     // ---- from the part ProtectRuntime ----
     /** Reads config.yml; a file with a YAML error is left as it is and the last good settings stay. */
     void loadSettings() {
-        ProtectPlugin.configProblem(pp, YamlCheck.problem(new java.io.File(pp.owner.getDataFolder(), "config.yml")));
+        ProtectPlugin.configProblem(pp, ProtectPlugin.core(pp).data().yaml().problem(new java.io.File(pp.owner.getDataFolder(), "config.yml")));
         if (ProtectPlugin.configProblem(pp) != null) {
             pp.owner.getLogger().severe("config.yml has a YAML error at " + ProtectPlugin.configProblem(pp) + ". The file was left unchanged; "
                     + (ProtectPlugin.configLoaded(pp) ? "the last working settings stay in use." : "the default settings are used."));

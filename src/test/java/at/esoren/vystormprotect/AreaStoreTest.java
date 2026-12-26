@@ -13,7 +13,10 @@ import org.junit.jupiter.api.io.TempDir;
 class AreaStoreTest {
     @TempDir Path dir;
 
-    private AreaStore store() { return new AreaStore(dir.resolve("areas.yml"), AtomicFilesInterface.DEFAULT::write); }
+    /** Core's YAML part (0.91.0): names the position of a YAML error. */
+    private final Vystorm.vystorm_core.config.YamlFilesInterface yaml = org.mockito.Mockito.spy(new Vystorm.vystorm_core.config.YamlFilesInterface() {});
+
+    private AreaStore store() { return new AreaStore(dir.resolve("areas.yml"), AtomicFilesInterface.DEFAULT::write, yaml); }
 
     private static Area sample() {
         return Fakes.spawn().withShape(Shape.SQUARE).withHeight(40, 90).withPriority(1200).withDifficulty("peaceful-zone")
@@ -48,7 +51,8 @@ class AreaStoreTest {
         AreaStore s = store();
         AreaStore.Loaded loaded = s.load();
         assertEquals(1, loaded.problems().size());
-        assertTrue(loaded.problems().getFirst().contains("YAML error"));
+        assertTrue(loaded.problems().getFirst().matches("areas\\.yml has a YAML error at line \\d+, column \\d+: .+"), loaded.problems().getFirst());
+        org.mockito.Mockito.verify(yaml).problemInText("version: 1\nareas:\n  spawn: [unclosed\n");
         assertThrows(AreaStore.Refused.class, () -> s.save(List.of(sample())));
         assertEquals("version: 1\nareas:\n  spawn: [unclosed\n", Files.readString(file), "byte for byte unchanged");
     }
