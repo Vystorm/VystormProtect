@@ -1,0 +1,1055 @@
+entry-sent: "<gray>Kamu dibawa ke titik masuk <white>{area}</white>."
+access-left: "<gray>Akses kamu ke <white>{area}</white> berakhir dalam {time}."
+protected: "<red>Area ini dilindungi."
+entering: "<gray>Memasuki <white>{area}"
+entering-member: "<gray>Memasuki <white>{area}</white>, kamu boleh membangun di sini"
+leaving: "<gray>Meninggalkan <white>{area}"
+bypass-on: "<gold>Bypass aktif: kamu bisa membangun dan memakai semuanya di area terlindungi. <gray>/protect bypass mematikannya."
+bypass-off: "<green>Bypass mati: area terlindungi berlaku lagi untukmu."
+bypass-reminder: "<gold>Bypass perlindungan sedang aktif <gray>(/protect bypass)"
+bypass-lost: "<red>Bypass dimatikan karena izinmu dicabut."
+no-permission: "<red>Kamu tidak boleh melakukan itu."
+players-only: "<red>Hanya pemain yang bisa melakukan itu."
+feature-off: "<red>Fitur ini dimatikan di server ini."
+unknown-area: "<red>Tidak ada area bernama <white>{area}</white>."
+bad-name: "<red>Nama area memakai a sampai z, 0 sampai 9, _ dan -, maksimal 32 karakter."
+exists: "<red>Area <white>{area}</white> sudah ada."
+created: "<green>Area <white>{area}</white> dibuat di sekitarmu, radius {radius}, dengan aturan zona aman."
+spawn-done: "<green>Spawn dilindungi: area <white>{area}</white>, radius {radius} di sekitar {x} {z} di {world}."
+spawn-moved: "<green>Area <white>{area}</white> sekarang berradius {radius} di sekitar {x} {z} di {world}; benderanya tetap."
+renamed: "<green>Area <white>{area}</white> sekarang bernama <white>{name}</white>."
+menu-hint: "<gray>Semuanya ada di menu: <white>/protect</white>"
+console-help: "<gray>Perintah konsol yang tersedia. Kurung sudut menandai argumen wajib dan kurung siku menandai argumen opsional."
+number-range: "<red>Gunakan bilangan bulat dari {min} sampai {max}."
+config-broken: "<red>config.yml punya kesalahan YAML di {where}; perbaiki dulu, tidak ada yang ditulis."
+switch-on: "<green>{switch} aktif."
+switch-off: "<yellow>{switch} mati."
+player-unknown: "<red>Belum ada pemain bernama <white>{player}</white> di server ini."
+members-full: "<red>Sebuah area paling banyak punya {max} orang."
+member-added: "<green><white>{player}</white> sekarang menjadi {role} di <white>{area}</white>."
+member-added-for: "<green><white>{player}</white> sekarang menjadi {role} di <white>{area}</white> {time}."
+members-added: "<green>{count} pemain sekarang menjadi {role} di <white>{area}</white>."
+member-removed: "<yellow><white>{player}</white> dikeluarkan dari <white>{area}</white>."
+member-not: "<red><white>{player}</white> tidak ada di <white>{area}</white>."
+member-list: "<gold>Orang di {area} ({count}):"
+member-list-empty: "<gray>Belum ada yang ditambahkan ke {area}."
+member-line: "<white>{player}</white> <gray>{role}, {id}"
+member-usage: "<red>Gunakan protect member AREA add PLAYER [builder|manager], protect member AREA remove PLAYER atau protect member AREA list"
+bad-role: "<red>Perannya builder atau manager."
+entry-denied: "<red>Kamu tidak boleh masuk ke <white>{area}</white>."
+exit-denied: "<red>Kamu tidak boleh keluar dari <white>{area}</white>."
+protected-move: "<red>Tidak diizinkan di area ini."
+command-blocked: "<red>Perintah <white>{command}</white> tidak berfungsi di sini."
+chat-denied: "<red>Kamu tidak bisa chat di sini."
+flag-set-for: "<green>{area}: {flag} adalah {state} untuk {subject}."
+bad-subject: "<red>Gunakan -s members, -s non-members, -g GROUP atau -p PLAYER."
+unknown-group: "<red>Tidak ada grup bernama <white>{group}</white>."
+group-exists: "<red>Grup <white>{group}</white> sudah ada."
+group-created: "<green>Grup <white>{group}</white> dibuat. Pemain dengan izin {node} ada di dalamnya."
+group-deleted: "<yellow>Grup <white>{group}</white> dihapus."
+group-changed: "<green>Grup <white>{group}</white> diubah."
+group-attached: "<green>{area} sekarang memakai grup <white>{group}</white>."
+group-detached: "<yellow>{area} tidak lagi memakai grup <white>{group}</white>."
+group-info: "<gold>{group}</gold> <gray>prioritas {priority}, izin {node}, hak menu {manage}, pemain: {players}; hak: {rights}"
+group-usage: "<red>Gunakan protect group NAME create|delete|priority|permission|add|remove|right|preset|manage|attach|detach|info (AREA:NAME untuk grup milik area)"
+bad-group-preset: "<red>Preset grup adalah builder, visitor dan manager."
+bad-node: "<red>Node izin memakai huruf, angka, titik, - dan _."
+unknown-rule: "<red>Bendera nilai tidak dikenal: {rule}"
+rule-long: "<red>{rule}: maksimal {allowed} karakter."
+rule-range: "<red>{rule}: gunakan {allowed}."
+rule-set: "<green>{area}: {rule} adalah {value}."
+rule-cleared: "<green>{area}: {rule} belum diatur."
+unknown-list: "<red>Daftar tidak dikenal: {list}"
+list-bad-item: "<red>{item} tidak bisa masuk ke daftar {list}."
+list-full: "<red>Sebuah daftar paling banyak berisi {max} entri."
+list-changed: "<green>{area}: {list} sekarang {items}."
+list-mode-set: "<green>{area}: {list} adalah daftar {mode}."
+list-mode-usage: "<red>Gunakan mode allow atau mode deny (hanya block-place dan block-break punya mode)."
+list-usage: "<red>Gunakan protect lists AREA LIST add|remove ITEM, mode allow|deny atau clear."
+deleted: "<yellow>Area <white>{area}</white> dihapus."
+delete-confirm: "<yellow>Untuk menghapus <white>{area}</white> ketik: /protect delete {area} confirm"
+delete:
+  title: "Hapus area"
+  question: "Hapus area {area}? Aturannya langsung berhenti."
+list-empty: "<gray>Belum ada area terlindungi. <white>/protect spawn</white> melindungi spawn."
+list-header: "<gold>Area terlindungi ({count}), yang pertama menang di tempat yang tumpang tindih:"
+list-line: "<white>{area}</white> <gray>{shape} r{radius} di {x} {z} di {world}, jenis {kind}, prioritas {priority}"
+info: "<gold>{area}</gold> <gray>{shape}, radius {radius}, pusat {x} {z} di {world}, tinggi {height}, jenis {kind}, prioritas {priority}"
+info-flags: "<red>Ditolak: <gray>{denied}<newline><green>Diizinkan: <gray>{allowed}"
+info-more: "<gray>Diserahkan ke plugin lain di dalam: {yield} · kesulitan: {difficulty} · region Core: {id}"
+info-none: "<gray>Kamu tidak berada di area terlindungi."
+height-none: "tanpa batas"
+radius-set: "<green>{area}: radius {radius}."
+radius-range: "<red>Radius harus 0 sampai {max}."
+height-set: "<green>{area}: dilindungi dari y {min} sampai y {max}."
+height-off: "<green>{area}: tanpa batas tinggi."
+height-usage: "<red>Gunakan /protect height AREA MIN MAX atau /protect height AREA off"
+center-set: "<green>{area}: pusat dipindah ke {x} {z}."
+bad-shape: "<red>Bentuknya circle atau square."
+shape-set: "<green>{area}: bentuk {shape}."
+unknown-flag: "<red>Bendera tidak dikenal: {flag}"
+bad-state: "<red>Gunakan deny, allow atau inherit."
+flag-set: "<green>{area}: {flag} adalah {state}."
+unknown-preset: "<red>Preset: {presets}"
+preset-set: "<green>{area}: aturan {preset} sudah diatur."
+bad-kind: "<red>Jenisnya spawn atau safe."
+kind-set: "<green>{area}: jenis {kind}, prioritas {priority}."
+priority-set: "<green>{area}: prioritas {priority}."
+difficulty-set: "<green>{area}: kesulitan {value}."
+difficulty-off: "<green>{area}: kesulitan belum diatur."
+difficulty-long: "<red>Maksimal 48 karakter."
+tp-done: "<gray>Teleportasi ke pusat {area}."
+no-world: "<red>Dunia {world} tidak dimuat."
+show-started: "<gray>Menampilkan batas {area} selama {seconds} detik."
+show-world: "<red>{area} ada di dunia {world}."
+reloaded: "<green>Dimuat ulang: {count} area."
+reload-problems: "<red>areas.yml punya {count} masalah, yang pertama: {first}. Tidak ada yang akan ditulis sampai diperbaiki."
+fixflight-done: "<green>Terbang dicabut dari {count} pemain: {players}. Pemain yang di udara akan jatuh."
+fixflight-recorded: "<yellow>{count} pemain berdiri di area yang memberi mereka terbang: {players}. Mereka tetap terbang di sana; sekarang dihitung sebagai milik area dan berakhir saat mereka pergi."
+fixflight-none: "<gray>Tidak ada yang perlu diperbaiki: semua yang bisa terbang ada di mode kreatif atau spectator atau mendapatkannya dari Vystorm Protect."
+fixflight-offline: "<red>{player} tidak online."
+save-refused: "<red>Tidak disimpan: {reason}"
+save-failed: "<red>Gagal menyimpan; lihat log server."
+not-a-number: "<red>Itu bukan bilangan bulat."
+hint:
+  title: "Belum ada yang dilindungi"
+  text: "<gold>Vystorm Protect:</gold> <gray>belum ada yang dilindungi."
+  spawn: "[Lindungi spawn, radius {radius}]"
+  spawn-hover: "Membuat area spawn di sekitar spawn dunia: tanpa membangun, tanpa PvP, tanpa monster, tanpa ledakan"
+  choose: "[Pilih radius]"
+  choose-hover: "Ketik radiusnya dulu"
+  later: "[Jangan sekarang]"
+  later-hover: "Menyembunyikan ini sampai server dimulai lagi"
+  open: "[Buka /protect]"
+  open-hover: "Membuka menu tempat setiap area dibuat dan dikelola"
+prompt:
+  spawn-title: "Lindungi spawn"
+  radius: "Radius dalam blok"
+  group: "Nama grup (a-z, 0-9, _ dan -)"
+  new-name: "Nama area baru (a-z, 0-9, _ dan -) (r={radius})"
+  player: "Nama pemain atau UUID"
+admin:
+  title: "Area terlindungi"
+  list: "Daftar area"
+  info: "Tampilkan area"
+  spawn: "Lindungi spawn"
+  bypass: "Bypass aktif atau mati"
+  reload: "Muat ulang areas.yml"
+menu:
+  public:
+    row: "Region publik"
+    deny-only: "Daftar tolak: entri yang tercantum ditolak di luar area."
+    badge-off: "mati"
+    badge-ready: "mati, {count} diatur"
+    badge-on: "aktif, {count} diatur"
+    title: "Region publik: {world}"
+    title-short: "Region publik"
+    line: "Berlaku di luar semua area dunia ini; area di atasnya menang. Tidak ada yang bekerja selama mati."
+    world: "Dunia"
+    switch: "Sakelar"
+    state-off: "Mati: tidak ada yang diatur, dunia di luar area adalah vanilla."
+    state-ready: "Mati: {count} pengaturan disiapkan, belum ada yang bekerja."
+    state-on: "Aktif: {count} pengaturan bekerja di luar semua area {world}."
+    switch-on: "Aktifkan"
+    on-desc: "Pengaturan di bawah mulai bekerja di luar semua area dunia ini."
+    switch-off: "Matikan"
+    off-desc: "Kembali vanilla di luar area; pengaturan tetap tersimpan untuk nanti."
+    confirm-title: "Aktifkan region publik?"
+    confirm: "Di luar semua area {world} pemain akan diblokir dari: {flags}. Admin mencabutnya dengan /protect bypass. Aktifkan?"
+    blocks: "Memblokir pemain: {flags}"
+    changed: "Pengaturan berubah sementara itu; lihat lagi dan aktifkan sekali lagi."
+    copy: "Salin ke semua"
+    copy-desc: "Menyalin bendera, grup, dan daftar ke setiap dunia lain yang region publiknya mati; dunia yang aktif tidak disentuh."
+    copy-question: "Salin pengaturan {world} ke semua dunia lain yang region publiknya mati? Dunia yang aktif tetap seperti semula."
+    reset: "Reset"
+    reset-question: "Reset region publik {world}? Region dimatikan dan setiap pengaturan dihapus."
+    about: "Cara kerjanya"
+    lists: "Daftar"
+    groups: "Grup"
+    subject-desc: "Semua orang, atau satu grup (pemain yang punya izinnya)."
+    unset: "belum diatur"
+    hidden: "Tidak ditawarkan di sini"
+    hidden-desc: "Bendera ini butuh batas dan tidak ditawarkan untuk region publik: {flags}."
+    groups-desc: "Grup bekerja lewat izin: pemain yang punya node mendapat bendera grup di sini. Tanpa orang, tanpa manager."
+    group: "Grup {group}"
+    group-permission-desc: "Pemain yang punya node ini ada di grup (secara default vystormprotect.public.NAME)."
+    group-flags: "Benderanya"
+    chest-group: "Izin: {node}, {count} bendera diatur"
+    click-group: "Klik: benderanya. Klik kanan: izin. Shift klik kanan: hapus."
+    falls-through: "Diteruskan ke region publik {world}: {flags}"
+  radius-cap: "Radius terbesar untukmu: {max} ({source})"
+  overlaps: "Tumpang tindih"
+  overlaps-none: "Area ini tidak tumpang tindih dengan area lain."
+  overlap-wins: "{area}: area ini menang di sana ({reason})"
+  overlap-loses: "{area} menang di sana ({reason})"
+  overlaps-rule: "Di tempat area tumpang tindih, prioritas lebih tinggi menang, lalu area yang lebih lama. Ukuran tidak dihitung."
+  overlaps-admin: "Di tempat area tumpang tindih, prioritas lebih tinggi menang, lalu area yang lebih lama. Ubah prioritas di atas untuk mengubahnya."
+  title: "Area terlindungi"
+  entry: "Perlindungan spawn dan area"
+  subtitle: "{count} area"
+  areas: "Area"
+  none: "Belum ada area."
+  area-line: "{shape}, radius {radius}, di {x} {z} di {world}, jenis {kind}"
+  area-title: "Area {area}"
+  area-short: "{shape} r{radius}, {world}, {kind}"
+  here: "kamu di sini"
+  tools: "Baru"
+  hint-spawn: "Lindungi spawn, radius {radius}"
+  hint-choose: "Pilih radius"
+  hint-later: "Jangan sekarang"
+  reload: "Muat ulang"
+  reload-desc: "Membaca config.yml dan areas.yml lagi, mis. setelah diedit manual"
+  new: "Area baru di sini"
+  new-desc: "Di sekitar posisimu, radius {radius}, aturan zona aman; kamu memilih namanya"
+  spawn: "Lindungi spawn"
+  pick: "Pilih area di sebelah kiri."
+  pick-new: "Pilih area di sebelah kiri, atau buat dengan Area baru di sini."
+  plugin: "Plugin"
+  tab:
+    settings: "Pengaturan"
+    flags: "Bendera"
+    people: "Orang ({count})"
+    more: "Lainnya"
+    rules: "Aturan"
+    hub: "Hub"
+  rename: "Nama"
+  people: "Orang ({count})"
+  people-none: "Belum ada yang ditambahkan. Builder boleh membangun di sini, manager juga boleh mengubah area ini."
+  remove: "Keluarkan {player}"
+  remove-title: "Keluarkan seseorang"
+  remove-question: "Keluarkan {player} dari {area}?"
+  add: "Tambah pemain"
+  add-builder: "Klik: tambah sebagai builder"
+  add-name: "Ketik nama"
+  add-name-desc: "Juga pemain yang offline, jika pernah ada di server ini"
+  add-pick: "Tambah pemain"
+  add-pick-desc: "Pilih dari pemain yang online, di dekatmu atau baru terlihat, atau cari nama (juga pemain offline, jika pernah ada di server ini)"
+  add-pick-title: "Tambah orang"
+  add-pick-sub: "Mereka menjadi builder area ini"
+  add-pick-confirm: "Tambah"
+  click-member: "Klik kiri: builder atau manager; klik kanan: keluarkan"
+  name-here: "{area} (kamu di sini)"
+  add-quick: "Tambah pemain ke area ini"
+  add-quick-label: "+"
+  flags-for: "Bendera untuk"
+  subject: "Untuk siapa"
+  subject-desc: "Semua orang, anggota area, semua yang lain, satu grup atau satu pemain"
+  filter: "Cari bendera"
+  filter-hint: "sebagian nama"
+  global-note: "Grup global punya hak yang sama di setiap area yang memakainya."
+  plugins-section: "Plugin: {plugin}"
+  plugins-locked: "Kamu tidak boleh mengubah bendera plugin lain di sini."
+  plugins-tile: "Plugin lain"
+  plugins-tile-none: "Bendera Protect"
+  click-cycle-plugin: "Klik: plugin berikutnya, klik kanan: kembali"
+  values: "Nilai"
+  not-set: "belum diatur"
+  list-mode: "Jenis daftar"
+  list-allow: "diizinkan bahkan di tempat membangun ditolak"
+  list-deny: "ditolak bahkan di tempat membangun diizinkan"
+  list-remove: "Hapus {item}"
+  list-add: "Tambah entri"
+  list-remove-prompt: "Entri yang dihapus"
+  list-add-hint:
+    material: "sebuah blok atau item, mis. stone"
+    effect: "sebuah efek, mis. speed atau speed:2"
+    command: "sebuah perintah tanpa garis miring, mis. home"
+    entity: "jenis mob, mis. zombie"
+    reason: "alasan spawn, mis. natural"
+  groups-area: "Grup"
+  groups-global: "Grup untuk semua area"
+  groups-global-desc: "Area memakainya di bagian Orang. Siapa pun dengan izin sebuah grup ada di dalamnya."
+  group: "Grup {group} ({count} pemain)"
+  group-builtin: "{group} ({count} pemain)"
+  group-one: "Grup {group} (1 pemain)"
+  group-builtin-one: "{group} (1 pemain)"
+  group-custom: "kustom"
+  group-new: "Grup baru"
+  group-new-desc: "Grup dengan pemain, izin dan hak sendiri"
+  group-priority: "Prioritas"
+  group-priority-desc: "Jika pemain ada di beberapa grup, prioritas lebih tinggi menentukan; pada prioritas sama, tolak menang"
+  group-permission: "Izin"
+  group-permission-none: "tidak ada: hanya pemain yang ditambahkan di sini"
+  group-permission-desc: "Siapa pun yang punya izin ini ada di grup (peringkat plugin izin)"
+  group-preset: "Atur hak ke"
+  group-add: "Tambah pemain"
+  group-delete: "Hapus grup"
+  group-delete-question: "Hapus grup {group}? Pemainnya kehilangan haknya."
+  attach: "Pakai grup {group}"
+  attach-desc: "Hak grup global berlaku di area ini"
+  global-priority: "{group}: prioritas"
+  global-permission: "{group}: izin"
+  global-preset: "{group}: atur hak ke"
+  global-add: "{group}: tambah pemain ({count})"
+  global-remove: "{group}: keluarkan {player}"
+  global-delete: "Hapus grup {group}"
+  chest-group: "{count} pemain, izin {node}, prioritas {priority}"
+  chest-global: "Global: {count} pemain, izin {node}, prioritas {priority}"
+  chest-group-one: "1 pemain, izin {node}, prioritas {priority}"
+  chest-global-one: "Global: 1 pemain, izin {node}, prioritas {priority}"
+  click-group: "Kiri: benderanya; kanan: tambah pemain; shift kanan: hapus"
+  click-group-fixed: "Kiri: benderanya; kanan: tambah pemain"
+  click-cycle-subject: "Klik kiri: berikutnya; klik kanan: kembali"
+  click-rule: "Klik kiri: ketik nilai; klik kanan: hapus"
+  click-list: "Klik kiri: tambah; klik kanan: keluarkan"
+  click-list-moded: "Klik kiri: tambah; klik kanan: keluarkan; shift klik: daftar izin atau tolak"
+  new-name-hint: "a-z, 0-9, _ dan -"
+  bypass: "Bypass untukku"
+  bypass-desc: "Bangun dan pakai semuanya di area terlindungi"
+  not-saved: "Tidak disimpan, lihat chat."
+  close: "Tutup"
+  is-on: "Aktif"
+  is-off: "Mati"
+  size: "Bentuk dan ukuran"
+  shape: "Bentuk"
+  radius: "Radius"
+  radius-exact: "Radius tepat"
+  centre: "Atur pusat ke posisiku"
+  centre-now: "Sekarang {x} {z} di {world}"
+  height: "Batas tinggi"
+  height-desc: "Lindungi hanya di antara dua ketinggian"
+  min-y: "y terendah"
+  max-y: "y tertinggi"
+  others: "Untuk plugin lain"
+  kind: "Jenis region"
+  kind-desc: "Plugin Vystorm lain memperlakukan area spawn dan safe sebagai terlindungi"
+  priority: "Prioritas"
+  priority-desc: "Di tempat area tumpang tindih, prioritas lebih tinggi menang, lalu area yang lebih kecil"
+  yield: "Petak Estates menentukan di dalam"
+  yield-desc: "Di dalam petak Vystorm Estates, aturan petak berlaku untuk pemain"
+  difficulty: "Profil kesulitan"
+  difficulty-hint: "Untuk Vystorm Difficulty, mis. peaceful-zone"
+  actions: "Aksi"
+  preset: "Preset"
+  preset-apply: "Terapkan preset {preset}"
+  preset-confirm-title: "Terapkan preset"
+  preset-confirm: "Ganti setiap bendera {area} dengan preset {preset}?"
+  tp: "Teleportasi ke pusat"
+  show: "Tampilkan batas (partikel)"
+  delete: "Hapus area"
+  click-open: "Klik: buka"
+  click-switch: "Klik: ganti"
+  click-step: "Klik kiri +8, klik kanan -8"
+  click-type: "Klik: ketik nilai"
+  click-cycle: "Klik kiri: tolak, izinkan, warisi; klik kanan: kembali"
+  follows: "Belum diatur: mengikuti {parent}."
+  desc-follows: "{desc}. {follows}"
+  place-now: "{rule}: {place}"
+  place-here: "{rule}: atur ke posisiku"
+  place-clear: "{rule}: hapus"
+  click-place: "Klik kiri: atur ke posisimu; klik kanan: hapus"
+  access: "Akses {player}"
+  access-left: "berakhir dalam {time}"
+  access-desc: "Berapa lama orang itu tetap di area; akses yang berakhir tidak dihitung lagi"
+  click-access: "Shift dan klik kiri: sampai dicabut, 1 jam, 1 hari, 7 hari"
+role:
+  builder: "builder"
+  manager: "manager"
+role-desc:
+  builder: "Hak builder bawaan mencakup membangun, interaksi, dan terbang di area. Aturan dunia tetap berlaku."
+  manager: "Builder, dan boleh mengubah area ini serta orangnya"
+shape:
+  circle: "lingkaran"
+  square: "persegi"
+kind:
+  spawn: "spawn (prioritas 1000)"
+  safe: "safe (prioritas 950)"
+preset:
+  safe-growth: "Zona aman dengan pertumbuhan alami"
+  spawn: "spawn"
+  safe: "zona aman"
+  market: "pasar"
+  arena: "arena"
+state:
+  deny: "TOLAK"
+  allow: "IZINKAN"
+  inherit: "WARISI"
+group:
+  building: "Membangun"
+  interaction: "Interaksi"
+  combat: "Pertarungan"
+  mobs: "Mob"
+  environment: "Lingkungan"
+  movement: "Gerakan"
+  messages: "Pesan"
+  player: "Pemain"
+  items: "Item"
+  creatures: "Hewan dan penduduk desa"
+  world: "Dunia dan alam"
+flag:
+  end-crystals: "Kristal End"
+  build: "Membangun dan menghancurkan"
+  crop-trample: "Menginjak tanaman"
+  vehicles-break: "Menghancurkan perahu dan kereta tambang"
+  interact-containers: "Membuka wadah"
+  interact-doors: "Memakai pintu dan gerbang"
+  interact-buttons: "Memakai tombol dan pelat tekan"
+  interact-redstone: "Memakai tuas dan redstone"
+  use-items: "Memakai api, tepung tulang, telur, dudukan, kristal"
+  frames-stands: "Bingkai benda dan dudukan baju zirah"
+  item-drop: "Menjatuhkan item"
+  item-pickup: "Mengambil item"
+  pvp: "PvP"
+  damage: "Kerusakan pada pemain"
+  animals-hurt: "Melukai hewan"
+  hunger: "Rasa lapar"
+  monster-spawn: "Monster spawn"
+  entity-grief: "Mob mengubah blok"
+  explosions-blocks: "Ledakan menghancurkan blok"
+  fire: "Api menyebar dan membakar"
+  fluid-inflow: "Air dan lava mengalir masuk"
+  pistons-cross: "Piston mendorong melewati batas"
+  dispense-in: "Penyebar menembak ke dalam"
+  hopper-out: "Hopper mengambil item keluar"
+  portals-create: "Portal terbentuk"
+  leaf-decay: "Daun membusuk"
+  winter: "Salju musim dingin (Vystorm Winter)"
+  elytra: "Terbang dengan elitron"
+  pearls: "Mutiara Ender"
+  entry-messages: "Pesan masuk dan keluar"
+  entry: "Masuk ke area"
+  exit: "Keluar dari area"
+  entry-vehicle: "Masuk dengan kendaraan"
+  exit-vehicle: "Keluar dengan kendaraan"
+  entry-teleport: "Teleportasi masuk"
+  exit-teleport: "Teleportasi keluar"
+  chorus-fruit: "Buah korus berteleportasi"
+  flight: "Terbang"
+  riptide: "Trisula riptide"
+  vehicle-place: "Menaruh perahu dan kereta tambang"
+  mount: "Menaiki kendaraan dan hewan"
+  fall-damage: "Kerusakan jatuh"
+  invincible: "Kebal"
+  keep-inventory: "Simpan inventaris saat mati"
+  keep-xp: "Simpan level saat mati"
+  chat-send: "Kirim chat"
+  chat-receive: "Baca chat"
+  bucket-fill: "Mengisi ember"
+  bucket-empty: "Mengosongkan ember"
+  workstations: "Blok kerja"
+  anvil: "Landasan"
+  enchanting-table: "Meja pesona"
+  crafting-table: "Meja kerajinan"
+  brewing-stand: "Tempat pembuatan ramuan"
+  furnaces: "Tungku"
+  lectern-take: "Mengambil buku dari podium"
+  respawn-anchor: "Jangkar pembangkit"
+  ender-chest: "Peti Ender"
+  bed: "Kasur"
+  spawn-eggs: "Telur spawn"
+  bone-meal: "Tepung tulang"
+  flint-and-steel: "Pemantik api"
+  fire-charge: "Bola api"
+  frame-rotate: "Memutar item di bingkai"
+  armor-stand-use: "Memakaikan dudukan baju zirah"
+  fireworks: "Kembang api"
+  throw-items: "Melempar item"
+  fishing: "Memancing"
+  villager-trading: "Berdagang dengan penduduk desa"
+  shearing: "Mencukur"
+  milking: "Memerah susu"
+  leash: "Tali pengikat"
+  name-tag: "Label nama"
+  hurt-villagers: "Melukai penduduk desa"
+  hurt-monsters: "Melukai monster"
+  hurt-golems: "Melukai golem"
+  phantom-spawn: "Phantom spawn"
+  patrol-spawn: "Patroli spawn"
+  animal-spawn: "Hewan spawn"
+  trader-spawn: "Pedagang keliling datang"
+  raids: "Serangan"
+  creeper-blocks: "Creeper menghancurkan blok"
+  enderman-pickup: "Enderman memindahkan blok"
+  wither-blocks: "Wither menghancurkan blok"
+  ghast-blocks: "Bola api Ghast menghancurkan blok"
+  dragon-blocks: "Naga menghancurkan blok"
+  ravager-blocks: "Ravager merusak tanaman"
+  zombie-doors: "Zombie merusak pintu"
+  silverfish-blocks: "Silverfish di dalam blok"
+  snow-golem-trail: "Jejak golem salju"
+  mob-pickup: "Mob mengambil item"
+  villager-farming: "Penduduk desa bertani"
+  sheep-eat-grass: "Domba makan rumput"
+  tnt: "TNT"
+  lava-fire: "Lava menyulut api"
+  lightning-fire: "Petir menyulut api"
+  lightning: "Sambaran petir"
+  portal-use: "Bepergian lewat portal"
+  falling-blocks-in: "Balok jatuh masuk"
+  growth-in: "Pohon tumbuh masuk"
+  sponges-in: "Spons menjangkau masuk"
+  dragon-egg: "Telur naga melompat"
+  ice-form: "Es terbentuk"
+  ice-melt: "Es mencair"
+  snow-form: "Salju menumpuk"
+  snow-melt: "Salju mencair"
+  frost-walker: "Pengarung kebekuan"
+  grass-spread: "Rumput menyebar"
+  mycelium-spread: "Miselium menyebar"
+  vine-spread: "Sulur tumbuh"
+  sculk-spread: "Sculk menyebar"
+  mushroom-spread: "Jamur menyebar"
+  crop-growth: "Tanaman tumbuh"
+  coral-death: "Karang mati"
+  block-fade: "Blok lain memudar"
+flag-desc:
+  end-crystals: "Kristal End meledak: tidak ada yang bisa meledakkannya di sini, dan ledakannya tidak merusak blok"
+  build: "Menaruh, menghancurkan, ember, papan tanda, lukisan, dan bingkai benda"
+  crop-trample: "Pemain dan mob menginjak tanah garapan dan telur"
+  vehicles-break: "Pemain menghancurkan perahu dan kereta tambang"
+  interact-containers: "Peti, tong, tungku, hopper, pot, podium, dan lainnya"
+  interact-doors: "Pintu, pintu kolong, dan gerbang pagar"
+  interact-buttons: "Tombol dan pelat tekan"
+  interact-redstone: "Tuas, repeater, comparator, blok nada"
+  use-items: "Pemantik api, bola api, tepung tulang, telur spawn, dudukan baju zirah, kristal End"
+  frames-stands: "Memutar atau mengambil item dari bingkai, mengubah dudukan baju zirah"
+  item-drop: "Pemain menjatuhkan item"
+  item-pickup: "Pemain mengambil item"
+  pvp: "Pemain melukai pemain (ramuan penyembuh tetap berfungsi)"
+  damage: "Kerusakan jatuh, mob, dan lainnya pada pemain (bukan PvP)"
+  animals-hurt: "Pemain melukai hewan dan penduduk desa"
+  hunger: "Bar lapar yang turun"
+  monster-spawn: "Mob musuh spawn (bukan lewat perintah)"
+  entity-grief: "Enderman, wither, zombie di pintu, dan mob lain yang mengubah blok"
+  explosions-blocks: "Blok di dalam dijaga; di luar ledakan tetap merusak blok"
+  fire: "Api menyebar, membakar blok, dan menyala"
+  fluid-inflow: "Air dan lava dari luar mengalir masuk"
+  pistons-cross: "Piston di luar menggerakkan blok di dalam, atau sebaliknya"
+  dispense-in: "Penyebar di luar menghadap ke dalam"
+  hopper-out: "Hopper di luar menarik item dari dalam"
+  portals-create: "Portal Nether terbentuk di dalam"
+  leaf-decay: "Daun membusuk"
+  winter: "Izinkan membuat Vystorm Winter menaruh salju di sini"
+  elytra: "Mulai meluncur"
+  pearls: "Mutiara Ender mendarat di sini atau dilempar dari sini"
+  entry-messages: "Teks action bar saat masuk dan keluar"
+  entry: "Tolak mendorong pemain kembali melewati batas, juga saat mereka teleportasi"
+  exit: "Tolak mendorong pemain kembali ke dalam, juga saat mereka teleportasi"
+  entry-vehicle: "Tolak mengeluarkan pemain dari kendaraan di batas"
+  exit-vehicle: "Tolak mengeluarkan pemain dari kendaraan di batas"
+  entry-teleport: "Tolak menolak setiap teleportasi ke area"
+  exit-teleport: "Tolak menolak setiap teleportasi keluar dari area"
+  chorus-fruit: "Tolak menolak teleportasi buah korus dari atau ke area"
+  flight: "Izinkan membuat pemain bisa terbang di sini (tolak: mati, seperti di vanilla)"
+  riptide: "Tolak menghentikan luncuran riptide"
+  vehicle-place: "Menaruh perahu dan kereta tambang"
+  mount: "Menaiki perahu, kereta tambang, kuda, dan tunggangan lain"
+  fall-damage: "Tolak: tidak ada kerusakan jatuh di sini"
+  invincible: "Izinkan: pemain tidak menerima kerusakan sama sekali di sini (tolak: mati)"
+  keep-inventory: "Izinkan: pemain yang mati di sini menyimpan itemnya (tolak: mati)"
+  keep-xp: "Izinkan: pemain yang mati di sini menyimpan levelnya (tolak: mati)"
+  chat-send: "Tolak: pemain di sini tidak bisa menulis di chat"
+  chat-receive: "Tolak: pemain di sini tidak melihat chat orang lain"
+  bucket-fill: "Menciduk air, lava, atau salju bubuk dengan ember"
+  bucket-empty: "Menuang air atau lava dari ember"
+  workstations: "Landasan, meja pesona dan kerajinan, tempat pembuatan ramuan, tungku, gerinda, pemotong batu, alat tenun, meja pemetaan, dan meja penempaan"
+  anvil: "Memakai landasan"
+  enchanting-table: "Memakai meja pesona"
+  crafting-table: "Memakai meja kerajinan"
+  brewing-stand: "Memakai tempat pembuatan ramuan"
+  furnaces: "Memakai tungku, tungku peleburan, dan pengasap"
+  lectern-take: "Mengambil buku dari podium; membacanya dihitung sebagai membuka wadah"
+  respawn-anchor: "Mengisi dan memakai jangkar pembangkit"
+  ender-chest: "Membuka peti Ender (diizinkan di preset spawn)"
+  bed: "Tidur dan mengatur titik spawn di kasur (diizinkan)"
+  spawn-eggs: "Memakai telur spawn"
+  bone-meal: "Memakai tepung tulang pada blok"
+  flint-and-steel: "Menyalakan api dengan pemantik api"
+  fire-charge: "Memakai bola api"
+  frame-rotate: "Memutar item di bingkai benda yang terisi"
+  armor-stand-use: "Menaruh barang di dudukan baju zirah atau mengambilnya"
+  fireworks: "Menembakkan roket, juga untuk mempercepat dengan elitron (diizinkan)"
+  throw-items: "Melempar bola salju, telur, ramuan, trisula, botol pesona, dan muatan angin (diizinkan)"
+  fishing: "Melempar pancing dan menarik mob dengannya (diizinkan)"
+  villager-trading: "Membuka perdagangan penduduk desa dan pedagang keliling (diizinkan)"
+  shearing: "Mencukur domba, mooshroom, dan mob lain"
+  milking: "Memerah susu sapi dan kambing dengan ember"
+  leash: "Memasang tali pengikat pada mob dan melepasnya"
+  name-tag: "Memberi nama mob dengan label nama"
+  hurt-villagers: "Pemain melukai penduduk desa dan pedagang keliling"
+  hurt-monsters: "Pemain melukai mob musuh (diizinkan)"
+  hurt-golems: "Pemain melukai golem besi, salju, dan tembaga"
+  phantom-spawn: "Phantom muncul di atas pemain yang tidak tidur"
+  patrol-spawn: "Patroli pillager muncul"
+  animal-spawn: "Hewan spawn sendiri (diizinkan)"
+  trader-spawn: "Pedagang keliling dan llama-nya muncul"
+  raids: "Serangan dimulai di sini"
+  creeper-blocks: "Ledakan creeper menghancurkan blok; explosions-blocks juga menghentikannya"
+  enderman-pickup: "Enderman mengambil dan menaruh blok"
+  wither-blocks: "Wither dan tengkoraknya menghancurkan blok"
+  ghast-blocks: "Bola api Ghast menghancurkan blok"
+  dragon-blocks: "Naga Ender terbang menembus blok"
+  ravager-blocks: "Ravager menginjak daun dan tanaman"
+  zombie-doors: "Zombie dan vindicator merusak pintu"
+  silverfish-blocks: "Silverfish bersembunyi di blok dan keluar"
+  snow-golem-trail: "Golem salju meninggalkan salju di belakangnya"
+  mob-pickup: "Rubah, penduduk desa, zombie, piglin, dan allay mengambil item"
+  villager-farming: "Penduduk desa petani memanen dan menanam"
+  sheep-eat-grass: "Domba mengubah rumput menjadi tanah"
+  tnt: "TNT dan kereta tambang TNT menghancurkan blok; TNT tidak bisa dinyalakan di dalam"
+  lava-fire: "Lava menyulut blok di sebelahnya"
+  lightning-fire: "Api di tempat petir menyambar"
+  lightning: "Petir dari badai dan trisula channeling; perintah tetap menyambar"
+  portal-use: "Melewati portal Nether dan End di sini, juga tiba di sini (diizinkan)"
+  falling-blocks-in: "Pasir, kerikil, landasan, dan sejenisnya mendarat di dalam setelah mulai jatuh di luar"
+  growth-in: "Pohon dan jamur raksasa yang tumbuh di luar menaruh blok di dalam"
+  sponges-in: "Spons di luar menyerap air di dalam"
+  dragon-egg: "Telur naga melompat pergi saat diklik"
+  ice-form: "Air membeku saat dingin"
+  ice-melt: "Es mencair di dekat cahaya"
+  snow-form: "Salju menumpuk saat bersalju; Vystorm Winter punya bendera sendiri winter"
+  snow-melt: "Lapisan salju mencair di dekat cahaya"
+  frost-walker: "Sepatu pengarung kebekuan membekukan air"
+  grass-spread: "Rumput tumbuh di atas tanah"
+  mycelium-spread: "Miselium tumbuh di atas tanah"
+  vine-spread: "Sulur, perambat gua, sulur menangis dan memutar, dan lumut kerak sinar menyebar"
+  sculk-spread: "Katalis sculk menyebarkan sculk"
+  mushroom-spread: "Jamur kecil menyebar"
+  crop-growth: "Tanaman, batang, tebu, kaktus, beri, kelp, dan bambu tumbuh"
+  coral-death: "Karang mengering dan mati"
+  block-fade: "Tanah garapan mengering, rumput dan miselium menjadi tanah di bawah blok"
+rule:
+  display-name: "Nama tampilan"
+  greeting: "Sambutan"
+  farewell: "Perpisahan"
+  message-where: "Tempat sambutan dan perpisahan ditampilkan"
+  game-mode: "Mode permainan di dalam"
+  heal-amount: "Penyembuhan: jumlah"
+  heal-every: "Penyembuhan: setiap sekian detik"
+  heal-min: "Penyembuhan: tidak pernah di bawah"
+  heal-max: "Penyembuhan: sampai"
+  feed-amount: "Memberi makan: jumlah"
+  feed-every: "Memberi makan: setiap sekian detik"
+  feed-min: "Memberi makan: tidak pernah di bawah"
+  feed-max: "Memberi makan: sampai"
+  time-lock: "Waktu hari untuk pemain di dalam"
+  weather-lock: "Cuaca untuk pemain di dalam"
+  walk-speed: "Kecepatan berjalan"
+  respawn-location: "Titik kebangkitan"
+  entry-target: "Titik masuk"
+rule-desc:
+  display-name: "Nama yang ditampilkan saat pemain melewati batas"
+  greeting: "Teks yang ditampilkan saat pemain masuk"
+  farewell: "Teks yang ditampilkan saat pemain keluar"
+  message-where: "Chat, action bar, atau judul"
+  game-mode: "Pemain mendapat mode permainan ini di dalam dan mode mereka sendiri kembali di luar"
+  heal-amount: "Poin kesehatan per langkah, negatif melukai (2 = satu hati)"
+  heal-every: "Detik di antara dua langkah (1 sampai 3600)"
+  heal-min: "Melukai berhenti di sini (0 sampai 20)"
+  heal-max: "Menyembuhkan berhenti di sini (1 sampai 20)"
+  feed-amount: "Poin makanan per langkah, negatif membuat lapar"
+  feed-every: "Detik di antara dua langkah (1 sampai 3600)"
+  feed-min: "Lapar berhenti di sini (0 sampai 20)"
+  feed-max: "Memberi makan berhenti di sini (1 sampai 20)"
+  time-lock: "0 sampai 24000 (6000 siang, 18000 tengah malam), hanya yang dilihat pemain"
+  weather-lock: "Hanya yang dilihat pemain"
+  walk-speed: "0 sampai 1, vanilla 0,2"
+  respawn-location: "Pemain yang mati di dalam hidup kembali di sini, kecuali punya kasur atau jangkar pembangkit"
+  entry-target: "Pemain yang masuk dibawa ke tempat ini"
+choice:
+  chat: "chat"
+  actionbar: "action bar"
+  title: "judul"
+  survival: "survival"
+  creative: "kreatif"
+  adventure: "petualangan"
+  spectator: "spectator"
+  clear: "cerah"
+  rain: "hujan"
+list:
+  block-place: "Blok yang boleh ditaruh"
+  block-break: "Blok yang boleh dihancurkan"
+  item-use: "Item yang tidak bisa dipakai"
+  effects: "Efek di dalam"
+  commands-blocked: "Perintah yang diblokir"
+  commands-allowed: "Hanya perintah ini"
+  spawn-types: "Jenis mob"
+  spawn-reasons: "Alasan spawn"
+list-desc:
+  block-place: "Daftar izin membuat ini bisa ditaruh di tempat membangun ditolak; daftar tolak menolaknya"
+  block-break: "Daftar izin membuat ini bisa dihancurkan di tempat membangun ditolak; daftar tolak menolaknya"
+  item-use: "Klik kanan dengan item ini tidak melakukan apa-apa di sini"
+  effects: "Pemain mendapat efek ini selama di dalam"
+  commands-blocked: "Perintah ini tidak berfungsi di sini"
+  commands-allowed: "Jika tidak kosong, hanya perintah ini yang berfungsi di sini (dan /protect)"
+  spawn-types: "Daftar tolak: mob ini tidak pernah spawn di sini. Daftar izin: mob ini spawn bahkan di tempat bendera spawn menolak"
+  spawn-reasons: "Sama menurut alasan, mis. natural, breeding, spawner; perintah, plugin, dan telur spawn tidak pernah dihentikan"
+subject:
+  everyone: "semua orang"
+  members: "anggota area"
+  non-members: "semua yang lain"
+  group: "grup {group}"
+  global: "grup global {group}"
+  player: "pemain {player}"
+group-preset:
+  build-only: "Membangun dan berinteraksi"
+  builder: "builder (semua bendera pemain diizinkan)"
+  visitor: "visitor (pintu dan tombol)"
+  manager: "manager (builder dan boleh mengubah area)"
+switches:
+  protection: "Seluruh plugin: area menolak apa yang dikatakan benderanya"
+  messages: "Pesan masuk dan keluar di action bar"
+  border: "Pratinjau batas dengan partikel"
+  first-run-hint: "Petunjuk admin setelah bergabung saat belum ada area"
+  deny-message: "Pesan action bar saat sesuatu ditolak"
+switch-names:
+  protection: "Perlindungan area"
+  messages: "Pesan masuk"
+  border: "Pratinjau batas"
+  first-run-hint: "Petunjuk pertama kali"
+  deny-message: "Pesan penolakan"
+placeholder:
+  area: "Nama area terlindungi tempat pemain berada"
+  area_id: "ID region Core area itu"
+  pvp: "true atau false: PvP di tempat pemain berada"
+  count: "Jumlah area terlindungi"
+commands:
+  protect:
+    description: "Area terlindungi: perlindungan spawn dan lainnya"
+    aliases: []
+    sub:
+      public:
+        name: public
+        aliases: []
+        description: "Region publik sebuah dunia (di luar semua area)"
+        args:
+          world: WORLD
+        sub:
+          "flag":
+            name: "flag"
+            aliases: []
+            description: "Atur bendera region publik"
+            args:
+              flag: FLAG
+              state: STATE
+              world: WORLD
+          "on":
+            name: "on"
+            aliases: []
+            description: "Aktifkan region publik"
+            args:
+              world: WORLD
+              confirm: confirm
+          "off":
+            name: "off"
+            aliases: []
+            description: "Matikan region publik"
+            args:
+              world: WORLD
+          "reset":
+            name: "reset"
+            aliases: []
+            description: "Matikan dan hapus setiap pengaturan"
+            args:
+              world: WORLD
+              confirm: confirm
+          "copy":
+            name: "copy"
+            aliases: []
+            description: "Salin pengaturan ke semua dunia lain"
+            args:
+              world: WORLD
+              confirm: confirm
+          "lists":
+            name: "lists"
+            aliases: []
+            description: "Ubah daftar region publik"
+            args:
+              list: LIST
+              action: ACTION
+              first: VALUE
+              second: VALUE
+          "group":
+            name: "group"
+            aliases: []
+            description: "Grup region publik (lewat izin)"
+            args:
+              group: GROUP
+              action: ACTION
+              first: VALUE
+              second: VALUE
+              third: VALUE
+      spawn:
+        name: spawn
+        aliases: []
+        description: "Lindungi spawn dunia"
+        args:
+          radius: RADIUS
+      create:
+        name: create
+        aliases: []
+        description: "Buat area di sekitarmu"
+        args:
+          name: NAME
+          radius: RADIUS
+      list:
+        name: list
+        aliases: []
+        description: "Daftar area"
+      info:
+        name: info
+        aliases: []
+        description: "Tampilkan area (atau yang kamu tempati)"
+        args:
+          area: AREA
+      radius:
+        name: radius
+        aliases: []
+        description: "Atur radius"
+        args:
+          area: AREA
+          radius: RADIUS
+      height:
+        name: height
+        aliases: []
+        description: "Atur batas tinggi (atau off)"
+        args:
+          area: AREA
+          min: MIN
+          max: MAX
+      center:
+        name: center
+        aliases: []
+        description: "Pindahkan pusat ke posisimu"
+        args:
+          area: AREA
+      shape:
+        name: shape
+        aliases: []
+        description: "Lingkaran atau persegi"
+        args:
+          area: AREA
+          shape: SHAPE
+      flag:
+        name: flag
+        aliases: []
+        description: "Atur bendera ke deny, allow atau inherit"
+        args:
+          area: AREA
+          flag: FLAG
+          state: STATE
+          for: FOR
+          who: WHO
+      preset:
+        name: preset
+        aliases: []
+        description: "Atur semua bendera dari preset"
+        args:
+          area: AREA
+          preset: PRESET
+      kind:
+        name: kind
+        aliases: []
+        description: "Jenis region untuk plugin lain: spawn atau safe"
+        args:
+          area: AREA
+          kind: KIND
+      priority:
+        name: priority
+        aliases: []
+        description: "Prioritas di tempat area tumpang tindih"
+        args:
+          area: AREA
+          priority: PRIORITY
+      difficulty:
+        name: difficulty
+        aliases: []
+        description: "Profil kesulitan untuk Vystorm Difficulty (atau off)"
+        args:
+          area: AREA
+          value: VALUE
+      tp:
+        name: tp
+        aliases: []
+        description: "Teleportasi ke pusat"
+        args:
+          area: AREA
+      delete:
+        name: delete
+        aliases: []
+        description: "Hapus area"
+        args:
+          area: AREA
+          confirm: confirm
+      show:
+        name: show
+        aliases: []
+        description: "Tampilkan batas dengan partikel"
+        args:
+          area: AREA
+      rename:
+        name: rename
+        aliases: []
+        description: "Beri area nama lain"
+        args:
+          area: AREA
+          new: NEW
+      member:
+        name: member
+        aliases: []
+        description: "Tambah, keluarkan, atau daftar orang di area"
+        args:
+          area: AREA
+          action: ACTION
+          player: PLAYER
+          role: ROLE
+          time: "TIME"
+      group:
+        name: group
+        aliases: []
+        description: "Grup: buat, pemain, izin, hak, kaitkan ke area"
+        args:
+          group: GROUP
+          action: ACTION
+          first: VALUE
+          second: VALUE
+      value:
+        name: value
+        aliases: []
+        description: "Atur bendera nilai area (sambutan, penyembuhan, mode permainan ...)"
+        args:
+          area: AREA
+          rule: RULE
+          value: VALUE
+      lists:
+        name: lists
+        aliases: []
+        description: "Ubah bendera daftar area (blok, item, efek, perintah)"
+        args:
+          area: AREA
+          list: LIST
+          action: ACTION
+          item: ITEM
+      bypass:
+        name: bypass
+        aliases: []
+        description: "Bangun di area terlindungi (aktif atau mati)"
+      reload:
+        name: reload
+        aliases: []
+        description: "Muat ulang config.yml dan areas.yml"
+      fixflight:
+        name: fixflight
+        aliases: []
+        description: "Cabut terbang yang tidak diberikan area mana pun (sisa dari versi lama)"
+        args:
+          player: PLAYER
+          confirm: confirm
+access:
+  forever: "sampai dicabut"
+  hour: "selama 1 jam"
+  day: "selama 1 hari"
+  week: "selama 7 hari"
+duration:
+  days: "{n} hari"
+  hours: "{n} jam"
+  minutes: "{n} menit"
+rights:
+  flag: "Kamu tidak boleh mengubah bendera {flag} di sini."
+  flag-child: "{flag} tidak bisa diubah di sini: {child} mengikutinya, dan kamu tidak boleh mengubah {child}."
+  value: "Kamu tidak boleh mengubah nilai {rule} di sini."
+  list: "Kamu tidak boleh mengubah daftar {list} di sini."
+  edit: "Kamu tidak boleh mengubah {what} di sini."
+  radius-cap: "Manager paling banyak boleh membuat area berradius {max} blok."
+  node: "Izin: {node}"
+  refused: "<red>{reason}"
+  refused-node: "<gray>Izin: <white>{node}"
+  what:
+    public: "region publik"
+    shape: "bentuk"
+    radius: "radius"
+    radius-over-cap: "radius di atas batas manager"
+    height: "rentang tinggi"
+    centre: "pusat"
+    world: "dunia"
+    yield: "pengaturan petak"
+    difficulty: "petunjuk kesulitan"
+    people: "orangnya"
+    groups: "grupnya"
+overlap-info: "<gray>Tumpang tindih dengan <white>{area}</white>: <white>{winner}</white> menang di sana ({reason})."
+overlap-older: "<yellow>{area} sekarang tumpang tindih dengan {other}: di tempat keduanya bertemu, {other} menang ({reason})."
+overlap:
+  older: "lebih lama"
+  priority: "prioritas {priority}"
+limits-help: "<gray>Batas lewat izin: vystormprotect.limit.radius.N (radius terbesar yang boleh diberikan manager ke area; tanpa node: limits.manager-max-radius, op tanpa batas), vystormprotect.limit.areas.N (berapa area yang boleh dikelola pemain; tanpa node: tanpa batas). Gunakan .unlimited untuk tanpa batas."
+limit:
+  from-node: "izin {node}"
+  from-config: "config limits.manager-max-radius"
+  from-free: "tanpa batas untukmu"
+  areas-full: "<red>{player} paling banyak boleh mengelola {max} area ({node}); tidak ada yang diubah."
+public:
+  falls-through: "<gray>Diteruskan ke region publik {world}: <white>{flags}"
+  info-off: "<gray>Region publik {world}: mati, tidak ada yang diatur (vanilla di luar area)."
+  info-off-set: "<gray>Region publik {world}: mati, {count} pengaturan disiapkan; tidak ada yang bekerja sampai diaktifkan."
+  info-on-empty: "<gray>Region publik {world}: aktif, tapi tidak ada yang diatur (vanilla di luar area)."
+  info-on: "<yellow>Region publik {world}: aktif, di luar semua area: <white>{flags}"
+  info-set: "<gray>Bendera untuk semua orang: <white>{flags}"
+  info-group: "<gray>Grup <white>{group}</white> (izin {node}): {rights}"
+  info-list: "<gray>Daftar {list} ({mode}): {items}"
+  info-hidden: "<gray>Butuh batas, tidak ditawarkan di sini: {flags}"
+  hidden-flag: "<red>{flag} butuh batas; region publik tidak menawarkannya."
+  hidden-list: "<red>Daftar {list} tidak ditawarkan untuk region publik."
+  flag-set: "<green>Region publik {world}: {flag} adalah {state}."
+  still-off: "<yellow>Region publik {world} mati: tidak ada yang bekerja sampai /protect public on {world}."
+  already-on: "<gray>Region publik {world} sudah aktif."
+  already-off: "<gray>Region publik {world} sudah mati."
+  confirm-on: "<yellow>Mengaktifkan memblokir pemain di mana pun di luar area {world}: <white>{flags}</white>. Untuk melanjutkan ketik: /protect public on {world} confirm"
+  switch-on: "<green>Region publik {world} aktif ({count} pengaturan)."
+  switch-off: "<yellow>Region publik {world} mati: vanilla di luar area."
+  reset: "<yellow>Region publik {world} direset: mati dan tidak ada yang diatur."
+  copied: "<green>Pengaturan {world} disalin ke {count} dunia lain; masing-masing tetap memakai sakelarnya sendiri."
+  usage: "<red>Gunakan protect public [WORLD], flag FLAG allow|deny|unset [WORLD], off [WORLD], on|reset|copy [WORLD] [confirm], lists LIST add|remove|mode|clear ... [WORLD], group NAME create|delete|permission|priority|right ... [WORLD]"
+  group-changed: "<green>Region publik {world}: grup {group} diubah."
+  label: "region publik {world}"
+  copy-skipped: "<yellow>Dilewati karena region publiknya aktif: {worlds}. Matikan dulu untuk menyalin ke dalamnya."
+  deny-lists-only: "<red>Region publik hanya menyimpan daftar tolak."
+
+qol:
+  flight: "Perbaikan terbang"
+  all-online: "Semua pemain online"
+  flight-preview: "Cabut terbang dari {taken}. Catat terbang area untuk {recorded}. Pemain yang bisa jatuh: {risk}."
+  flight-confirm: "Untuk memperbaiki semua pemain online, jalankan /protect fixflight all-online confirm."
+  public-confirm: "Dunia yang terpengaruh: {worlds}. Untuk menerapkan, jalankan {command}."
+  disable: "Matikan perlindungan di setiap area dan region publik di server ini?"
+  requires-protection: "Pengaturan disimpan. Aktifkan Perlindungan agar berlaku."
+  hub: "Hub (/vmenu)"
+  previous: "Halaman sebelumnya"
+  next: "Halaman berikutnya"
+  search: "Cari {list}"
+  back: "Kembali"
+  members: "Anggota"
+  list-moded: "Klik untuk membuka entri. Shift klik untuk mengganti mode daftar."
+
+access-expired: "Kedaluwarsa"
+access-summary: "Akses sementara: {grants}"
+grant-ended: "{area}: aksesmu lewat {group} sudah kedaluwarsa."
+chat-muted: "Chat masuk dibisukan di sini."
+chat-resumed: "Kamu bisa melihat chat masuk lagi."
+target-unavailable: "Tidak bisa teleportasi kamu di {area}."
+vanilla-spawn: "Vanilla juga melindungi {radius} blok di sekitar spawn. Agar Protect mengatur pembangunan di sini, atur spawn-protection=0 di server.properties dan mulai ulang server."
+rule-denial: "{area} memblokir aksi ini: {action}."
+border-position: "Tepi terdekat: X {x}, Y {y}, Z {z} ({distance} blok). Tinggi: {height}."
+legacy-flags: "Core {version}: bendera plugin lain membutuhkan Core 0.74.0."
+list-edit: "{area} / {list}: {change} {item} ({count} entri)."
+
+bypass-reminder-setting: "Interval pengingat bypass"
+bypass-reminder-description: "Detik di antara pengingat (0 mematikannya)."
+flight-log-setting: "Catat terbang tak terjelaskan"
+flight-log-description: "Catat pemain yang bisa terbang tanpa pemberian area saat bergabung."
+flight-edge: "Terbang di area berakhir di dekat batas ini."
+choose-building: "Tambahkan +build setelah nama untuk hanya mengizinkan builder yang berwenang. Dengan nama saja, aturan membangun lokal berlaku."
+location-example: "di sini, atau world x y z"
+location-invalid: "Lokasi ini tidak bisa disimpan."
+
+limit-verified: "Batas offline terakhir diverifikasi: {time}"
+
+group-grant-input: "Pemain dan durasi opsional, mis. Alex 2d atau Alex forever"
+batch-grant-input: "Peran dan durasi untuk semua pemain terpilih, mis. builder 2d atau manager forever"
+
+reload-accepted: "{file} dimuat."
+reload-rejected: "{file} ditolak."
+frozen-landscape: "Perubahan dunia dinonaktifkan: {flags}."
+rename-permissions: "Mengganti nama mengubah node izin ini: {nodes}."
+
+restore-priority: "Pakai bawaan jenis ({priority})"
+priority-right: "Klik kanan untuk memulihkan {priority}."

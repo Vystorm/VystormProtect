@@ -1,0 +1,1055 @@
+entry-sent: "<gray><white>{area}</white> giriş noktasına götürüldün."
+access-left: "<gray><white>{area}</white> erişimin {time} sonra bitiyor."
+protected: "<red>Bu alan korunuyor."
+entering: "<gray>Giriliyor: <white>{area}"
+entering-member: "<gray>Giriliyor: <white>{area}</white>, burada inşa edebilirsin"
+leaving: "<gray>Çıkılıyor: <white>{area}"
+bypass-on: "<gold>Bypass açık: korunan alanlarda her şeyi inşa edip kullanabilirsin. <gray>/protect bypass kapatır."
+bypass-off: "<green>Bypass kapalı: korunan alanlar yine geçerli."
+bypass-reminder: "<gold>Koruma bypass'ı açık <gray>(/protect bypass)"
+bypass-lost: "<red>İznin geri alındığı için bypass kapatıldı."
+no-permission: "<red>Bunu yapamazsın."
+players-only: "<red>Bunu yalnızca bir oyuncu yapabilir."
+feature-off: "<red>Bu özellik bu sunucuda kapalı."
+unknown-area: "<red><white>{area}</white> adında bir alan yok."
+bad-name: "<red>Alan adlarında a-z, 0-9, _ ve - kullanılır, en fazla 32 karakter."
+exists: "<red><white>{area}</white> alanı zaten var."
+created: "<green><white>{area}</white> alanı çevrende oluşturuldu, yarıçap {radius}, güvenli bölge kurallarıyla."
+spawn-done: "<green>Doğma noktası korunuyor: <white>{area}</white> alanı, {world} dünyasında {x} {z} çevresinde yarıçap {radius}."
+spawn-moved: "<green><white>{area}</white> alanının yarıçapı artık {world} dünyasında {x} {z} çevresinde {radius}; bayrakları kaldı."
+renamed: "<green><white>{area}</white> alanının adı artık <white>{name}</white>."
+menu-hint: "<gray>Her şey menüde: <white>/protect</white>"
+console-help: "<gray>Kullanılabilir konsol komutları. Açılı parantez zorunlu, köşeli parantez isteğe bağlı argümanları gösterir."
+number-range: "<red>{min} ile {max} arasında bir tam sayı kullan."
+config-broken: "<red>config.yml dosyasında {where} yerinde YAML hatası var; önce düzelt, hiçbir şey yazılmadı."
+switch-on: "<green>{switch} açık."
+switch-off: "<yellow>{switch} kapalı."
+player-unknown: "<red>Bu sunucuda <white>{player}</white> adında bir oyuncu bulunmadı."
+members-full: "<red>Bir alanda en fazla {max} kişi olabilir."
+member-added: "<green><white>{player}</white> artık <white>{area}</white> alanında {role}."
+member-added-for: "<green><white>{player}</white> artık <white>{area}</white> alanında {role} ({time})."
+members-added: "<green>{count} oyuncu artık <white>{area}</white> alanında {role}."
+member-removed: "<yellow><white>{player}</white>, <white>{area}</white> alanından çıkarıldı."
+member-not: "<red><white>{player}</white>, <white>{area}</white> alanında değil."
+member-list: "<gold>{area} kişileri ({count}):"
+member-list-empty: "<gray>{area} alanına henüz kimse eklenmedi."
+member-line: "<white>{player}</white> <gray>{role}, {id}"
+member-usage: "<red>protect member AREA add PLAYER [builder|manager], protect member AREA remove PLAYER ya da protect member AREA list kullan"
+bad-role: "<red>Rol builder ya da manager olmalı."
+entry-denied: "<red><white>{area}</white> alanına giremezsin."
+exit-denied: "<red><white>{area}</white> alanından çıkamazsın."
+protected-move: "<red>Bu alanda izin verilmiyor."
+command-blocked: "<red><white>{command}</white> komutu burada çalışmıyor."
+chat-denied: "<red>Burada sohbet edemezsin."
+flag-set-for: "<green>{area}: {flag}, {subject} için {state}."
+bad-subject: "<red>-s members, -s non-members, -g GROUP ya da -p PLAYER kullan."
+unknown-group: "<red><white>{group}</white> adında bir grup yok."
+group-exists: "<red><white>{group}</white> grubu zaten var."
+group-created: "<green><white>{group}</white> grubu oluşturuldu. {node} iznine sahip oyuncular içinde."
+group-deleted: "<yellow><white>{group}</white> grubu silindi."
+group-changed: "<green><white>{group}</white> grubu değiştirildi."
+group-attached: "<green>{area} artık <white>{group}</white> grubunu kullanıyor."
+group-detached: "<yellow>{area} artık <white>{group}</white> grubunu kullanmıyor."
+group-info: "<gold>{group}</gold> <gray>öncelik {priority}, izin {node}, menü hakkı {manage}, oyuncular: {players}; haklar: {rights}"
+group-usage: "<red>protect group NAME create|delete|priority|permission|add|remove|right|preset|manage|attach|detach|info kullan (bir alanın kendi grubu için AREA:NAME)"
+bad-group-preset: "<red>Grup ön ayarları builder, visitor ve manager."
+bad-node: "<red>İzin düğümünde harf, rakam, nokta, - ve _ kullanılır."
+unknown-rule: "<red>Bilinmeyen değer bayrağı: {rule}"
+rule-long: "<red>{rule}: en fazla {allowed} karakter."
+rule-range: "<red>{rule}: {allowed} kullan."
+rule-set: "<green>{area}: {rule} değeri {value}."
+rule-cleared: "<green>{area}: {rule} ayarlanmadı."
+unknown-list: "<red>Bilinmeyen liste: {list}"
+list-bad-item: "<red>{item}, {list} listesine eklenemez."
+list-full: "<red>Bir listede en fazla {max} kayıt olabilir."
+list-changed: "<green>{area}: {list} artık {items}."
+list-mode-set: "<green>{area}: {list}, bir {mode} listesi."
+list-mode-usage: "<red>mode allow ya da mode deny kullan (yalnızca block-place ve block-break'in modu var)."
+list-usage: "<red>protect lists AREA LIST add|remove ITEM, mode allow|deny ya da clear kullan."
+deleted: "<yellow><white>{area}</white> alanı silindi."
+delete-confirm: "<yellow><white>{area}</white> alanını silmek için şunu yaz: /protect delete {area} confirm"
+delete:
+  title: "Alanı sil"
+  question: "{area} alanı silinsin mi? Kuralları hemen durur."
+list-empty: "<gray>Henüz korunan alan yok. <white>/protect spawn</white> doğma noktasını korur."
+list-header: "<gold>Korunan alanlar ({count}), çakıştıkları yerde ilki kazanır:"
+list-line: "<white>{area}</white> <gray>{shape} r{radius}, {world} dünyasında {x} {z}, tür {kind}, öncelik {priority}"
+info: "<gold>{area}</gold> <gray>{shape}, yarıçap {radius}, merkez {world} dünyasında {x} {z}, yükseklik {height}, tür {kind}, öncelik {priority}"
+info-flags: "<red>Reddedilen: <gray>{denied}<newline><green>İzin verilen: <gray>{allowed}"
+info-more: "<gray>İçeride diğer eklentilere bırakılan: {yield} · zorluk: {difficulty} · Core bölgesi: {id}"
+info-none: "<gray>Korunan bir alanda değilsin."
+height-none: "sınır yok"
+radius-set: "<green>{area}: yarıçap {radius}."
+radius-range: "<red>Yarıçap 0 ile {max} arasında olmalı."
+height-set: "<green>{area}: y {min} ile y {max} arası korunuyor."
+height-off: "<green>{area}: yükseklik sınırı yok."
+height-usage: "<red>/protect height AREA MIN MAX ya da /protect height AREA off kullan"
+center-set: "<green>{area}: merkez {x} {z} konumuna taşındı."
+bad-shape: "<red>Şekil circle ya da square olmalı."
+shape-set: "<green>{area}: şekil {shape}."
+unknown-flag: "<red>Bilinmeyen bayrak: {flag}"
+bad-state: "<red>deny, allow ya da inherit kullan."
+flag-set: "<green>{area}: {flag}, {state}."
+unknown-preset: "<red>Ön ayarlar: {presets}"
+preset-set: "<green>{area}: {preset} kuralları ayarlandı."
+bad-kind: "<red>Tür spawn ya da safe olmalı."
+kind-set: "<green>{area}: tür {kind}, öncelik {priority}."
+priority-set: "<green>{area}: öncelik {priority}."
+difficulty-set: "<green>{area}: zorluk {value}."
+difficulty-off: "<green>{area}: zorluk ayarlanmadı."
+difficulty-long: "<red>En fazla 48 karakter."
+tp-done: "<gray>{area} alanının merkezine ışınlandın."
+no-world: "<red>{world} dünyası yüklü değil."
+show-started: "<gray>{area} alanının sınırı {seconds} saniye gösteriliyor."
+show-world: "<red>{area}, {world} dünyasında."
+reloaded: "<green>Yeniden yüklendi: {count} alan."
+reload-problems: "<red>areas.yml dosyasında {count} sorun var, ilki: {first}. Düzeltilene kadar hiçbir şey yazılmayacak."
+fixflight-done: "<green>{count} oyuncudan uçma alındı: {players}. Havada olanlar düşer."
+fixflight-recorded: "<yellow>{count} oyuncu kendilerine uçma veren bir alanda duruyor: {players}. Orada uçmaya devam ederler; artık alanın uçması sayılır ve çıkınca biter."
+fixflight-none: "<gray>Düzeltilecek bir şey yok: uçabilen herkes yaratıcı ya da izleyici modunda ya da bunu Vystorm Protect'ten aldı."
+fixflight-offline: "<red>{player} çevrimiçi değil."
+save-refused: "<red>Kaydedilmedi: {reason}"
+save-failed: "<red>Kaydetme başarısız; sunucu günlüğüne bak."
+not-a-number: "<red>Bu bir tam sayı değil."
+hint:
+  title: "Henüz hiçbir şey korunmuyor"
+  text: "<gold>Vystorm Protect:</gold> <gray>henüz hiçbir şey korunmuyor."
+  spawn: "[Doğma noktasını koru, yarıçap {radius}]"
+  spawn-hover: "Dünya doğma noktası çevresinde spawn alanını oluşturur: inşa yok, PvP yok, canavar yok, patlama yok"
+  choose: "[Yarıçap seç]"
+  choose-hover: "Önce yarıçapı yaz"
+  later: "[Şimdi değil]"
+  later-hover: "Bunu sonraki sunucu başlangıcına kadar gizler"
+  open: "[/protect aç]"
+  open-hover: "Her alanın oluşturulup yönetildiği menüyü açar"
+prompt:
+  spawn-title: "Doğma noktasını koru"
+  radius: "Blok cinsinden yarıçap"
+  group: "Grubun adı (a-z, 0-9, _ ve -)"
+  new-name: "Yeni alanın adı (a-z, 0-9, _ ve -) (r={radius})"
+  player: "Oyuncu adı ya da UUID"
+admin:
+  title: "Korunan alanlar"
+  list: "Alanları listele"
+  info: "Bir alanı göster"
+  spawn: "Doğma noktasını koru"
+  bypass: "Bypass aç ya da kapat"
+  reload: "areas.yml dosyasını yeniden yükle"
+menu:
+  public:
+    row: "Genel bölge"
+    deny-only: "Ret listesi: listedeki kayıtlar alanların dışında reddedilir."
+    badge-off: "kapalı"
+    badge-ready: "kapalı, {count} ayarlı"
+    badge-on: "açık, {count} ayarlı"
+    title: "Genel bölge: {world}"
+    title-short: "Genel bölge"
+    line: "Bu dünyanın tüm alanlarının dışında geçerli; üstündeki alanlar kazanır. Kapalıyken hiçbir şey çalışmaz."
+    world: "Dünya"
+    switch: "Anahtar"
+    state-off: "Kapalı: hiçbir şey ayarlı değil, alanların dışındaki dünya vanilla."
+    state-ready: "Kapalı: {count} ayar hazır, henüz hiçbiri çalışmıyor."
+    state-on: "Açık: {count} ayar, {world} dünyasının tüm alanlarının dışında çalışıyor."
+    switch-on: "Aç"
+    on-desc: "Aşağıdaki ayarlar bu dünyanın tüm alanlarının dışında çalışmaya başlar."
+    switch-off: "Kapat"
+    off-desc: "Alanların dışı yine vanilla; ayarlar sonrası için kalır."
+    confirm-title: "Genel bölge açılsın mı?"
+    confirm: "{world} dünyasının tüm alanlarının dışında oyuncular şunlardan engellenir: {flags}. Yöneticiler bunu /protect bypass ile kaldırır. Açılsın mı?"
+    blocks: "Oyuncular için engeller: {flags}"
+    changed: "Ayarlar bu arada değişti; tekrar bak ve bir kez daha aç."
+    copy: "Tümüne kopyala"
+    copy-desc: "Bayrakları, grupları ve listeleri genel bölgesi kapalı olan diğer tüm dünyalara kopyalar; açık olan dünyalara dokunulmaz."
+    copy-question: "{world} ayarları genel bölgesi kapalı olan diğer tüm dünyalara kopyalansın mı? Açık olan dünyalar olduğu gibi kalır."
+    reset: "Sıfırla"
+    reset-question: "{world} genel bölgesi sıfırlansın mı? Kapatılır ve her ayar kaldırılır."
+    about: "Nasıl çalışır"
+    lists: "Listeler"
+    groups: "Gruplar"
+    subject-desc: "Herkes ya da tek bir grup (iznine sahip oyuncular)."
+    unset: "ayarlı değil"
+    hidden: "Burada sunulmuyor"
+    hidden-desc: "Bu bayraklar bir sınır gerektirir ve genel bölge için sunulmaz: {flags}."
+    groups-desc: "Gruplar izinle çalışır: düğüme sahip oyuncular burada grubun bayraklarını alır. Kişi yok, yönetici yok."
+    group: "Grup {group}"
+    group-permission-desc: "Bu düğüme sahip oyuncular gruptadır (varsayılan vystormprotect.public.NAME)."
+    group-flags: "Bayrakları"
+    chest-group: "İzin: {node}, {count} bayrak ayarlı"
+    click-group: "Tıkla: bayrakları. Sağ tık: izin. Shift + sağ tık: sil."
+    falls-through: "{world} genel bölgesine geçer: {flags}"
+  radius-cap: "Senin için en büyük yarıçap: {max} ({source})"
+  overlaps: "Çakışmalar"
+  overlaps-none: "Bu alan başka hiçbir alanla çakışmıyor."
+  overlap-wins: "{area}: orada bu alan kazanır ({reason})"
+  overlap-loses: "Orada {area} kazanır ({reason})"
+  overlaps-rule: "Alanlar çakıştığında yüksek öncelik, sonra eski alan kazanır. Boyut sayılmaz."
+  overlaps-admin: "Alanlar çakıştığında yüksek öncelik, sonra eski alan kazanır. Bunu değiştirmek için yukarıdaki önceliği değiştir."
+  title: "Korunan alanlar"
+  entry: "Doğma noktası ve alan koruması"
+  subtitle: "{count} alan"
+  areas: "Alanlar"
+  none: "Henüz alan yok."
+  area-line: "{shape}, yarıçap {radius}, {world} dünyasında {x} {z}, tür {kind}"
+  area-title: "Alan {area}"
+  area-short: "{shape} r{radius}, {world}, {kind}"
+  here: "buradasın"
+  tools: "Yeni"
+  hint-spawn: "Doğma noktasını koru, yarıçap {radius}"
+  hint-choose: "Yarıçap seç"
+  hint-later: "Şimdi değil"
+  reload: "Yeniden yükle"
+  reload-desc: "config.yml ve areas.yml dosyalarını yeniden okur, örn. elle düzenledikten sonra"
+  new: "Burada yeni alan"
+  new-desc: "Bulunduğun yerin çevresinde, yarıçap {radius}, güvenli bölge kuralları; adı sen seçersin"
+  spawn: "Doğma noktasını koru"
+  pick: "Soldan bir alan seç."
+  pick-new: "Soldan bir alan seç ya da Burada yeni alan ile bir tane oluştur."
+  plugin: "Eklenti"
+  tab:
+    settings: "Ayarlar"
+    flags: "Bayraklar"
+    people: "Kişiler ({count})"
+    more: "Daha fazla"
+    rules: "Kurallar"
+    hub: "Merkez"
+  rename: "Ad"
+  people: "Kişiler ({count})"
+  people-none: "Henüz kimse eklenmedi. Builder'lar inşa edebilir, manager'lar bu alanı da değiştirebilir."
+  remove: "{player} oyuncusunu çıkar"
+  remove-title: "Bir kişiyi çıkar"
+  remove-question: "{player}, {area} alanından çıkarılsın mı?"
+  add: "Oyuncu ekle"
+  add-builder: "Tıkla: builder olarak ekle"
+  add-name: "Bir ad yaz"
+  add-name-desc: "Bu sunucuda bulunmuş çevrimdışı oyuncular da"
+  add-pick: "Oyuncu ekle"
+  add-pick-desc: "Çevrimiçi, yakındaki ya da yakın zamanda görülen oyunculardan seç ya da ad ara (bu sunucuda bulunmuş çevrimdışı oyuncular da)"
+  add-pick-title: "Kişi ekle"
+  add-pick-sub: "Bu alanın builder'ı olurlar"
+  add-pick-confirm: "Ekle"
+  click-member: "Sol tık: builder ya da manager; sağ tık: çıkar"
+  name-here: "{area} (buradasın)"
+  add-quick: "Bu alana oyuncu ekle"
+  add-quick-label: "+"
+  flags-for: "Bayraklar şunun için"
+  subject: "Kimin için"
+  subject-desc: "Herkes, alanın üyeleri, diğer herkes, bir grup ya da bir oyuncu"
+  filter: "Bayrak bul"
+  filter-hint: "adın bir parçası"
+  global-note: "Genel bir grup, onu kullanan her alanda aynı haklara sahiptir."
+  plugins-section: "Eklenti: {plugin}"
+  plugins-locked: "Diğer eklentilerin bayraklarını burada değiştiremezsin."
+  plugins-tile: "Diğer eklentiler"
+  plugins-tile-none: "Protect bayrakları"
+  click-cycle-plugin: "Tıkla: sonraki eklenti, sağ tık: geri"
+  values: "Değerler"
+  not-set: "ayarlı değil"
+  list-mode: "Liste türü"
+  list-allow: "inşanın reddedildiği yerlerde bile izinli"
+  list-deny: "inşanın izinli olduğu yerlerde bile reddedilir"
+  list-remove: "{item} öğesini kaldır"
+  list-add: "Kayıt ekle"
+  list-remove-prompt: "Kaldırılacak kayıt"
+  list-add-hint:
+    material: "bir blok ya da eşya, örn. stone"
+    effect: "bir efekt, örn. speed ya da speed:2"
+    command: "eğik çizgisiz bir komut, örn. home"
+    entity: "bir yaratık türü, örn. zombie"
+    reason: "bir doğma nedeni, örn. natural"
+  groups-area: "Gruplar"
+  groups-global: "Tüm alanlar için gruplar"
+  groups-global-desc: "Alanlar bunları Kişiler bölümünde kullanır. Bir grubun iznine sahip herkes içindedir."
+  group: "Grup {group} ({count} oyuncu)"
+  group-builtin: "{group} ({count} oyuncu)"
+  group-one: "Grup {group} (1 oyuncu)"
+  group-builtin-one: "{group} (1 oyuncu)"
+  group-custom: "özel"
+  group-new: "Yeni grup"
+  group-new-desc: "Kendi oyuncuları, izni ve hakları olan bir grup"
+  group-priority: "Öncelik"
+  group-priority-desc: "Bir oyuncu birden çok gruptaysa yüksek öncelik belirler; aynı öncelikte ret kazanır"
+  group-permission: "İzin"
+  group-permission-none: "yok: yalnızca buraya eklenen oyuncular"
+  group-permission-desc: "Bu izne sahip herkes gruptadır (bir izin eklentisinin rütbeleri)"
+  group-preset: "Hakları şuna ayarla"
+  group-add: "Oyuncu ekle"
+  group-delete: "Grubu sil"
+  group-delete-question: "{group} grubu silinsin mi? Oyuncuları haklarını kaybeder."
+  attach: "{group} grubunu kullan"
+  attach-desc: "Genel grubun hakları bu alanda geçerli olur"
+  global-priority: "{group}: öncelik"
+  global-permission: "{group}: izin"
+  global-preset: "{group}: hakları şuna ayarla"
+  global-add: "{group}: oyuncu ekle ({count})"
+  global-remove: "{group}: {player} oyuncusunu çıkar"
+  global-delete: "{group} grubunu sil"
+  chest-group: "{count} oyuncu, izin {node}, öncelik {priority}"
+  chest-global: "Genel: {count} oyuncu, izin {node}, öncelik {priority}"
+  chest-group-one: "1 oyuncu, izin {node}, öncelik {priority}"
+  chest-global-one: "Genel: 1 oyuncu, izin {node}, öncelik {priority}"
+  click-group: "Sol: bayrakları; sağ: oyuncu ekle; shift + sağ: sil"
+  click-group-fixed: "Sol: bayrakları; sağ: oyuncu ekle"
+  click-cycle-subject: "Sol tık: sonraki; sağ tık: geri"
+  click-rule: "Sol tık: değeri yaz; sağ tık: temizle"
+  click-list: "Sol tık: ekle; sağ tık: kaldır"
+  click-list-moded: "Sol tık: ekle; sağ tık: kaldır; shift + tık: izin ya da ret listesi"
+  new-name-hint: "a-z, 0-9, _ ve -"
+  bypass: "Benim için bypass"
+  bypass-desc: "Korunan alanlarda her şeyi inşa et ve kullan"
+  not-saved: "Kaydedilmedi, sohbete bak."
+  close: "Kapat"
+  is-on: "Açık"
+  is-off: "Kapalı"
+  size: "Şekil ve boyut"
+  shape: "Şekil"
+  radius: "Yarıçap"
+  radius-exact: "Tam yarıçap"
+  centre: "Merkezi bulunduğum yere ayarla"
+  centre-now: "Şimdi {world} dünyasında {x} {z}"
+  height: "Yükseklik sınırı"
+  height-desc: "Yalnızca iki yükseklik arasını koru"
+  min-y: "En düşük y"
+  max-y: "En yüksek y"
+  others: "Diğer eklentiler için"
+  kind: "Bölge türü"
+  kind-desc: "Diğer Vystorm eklentileri spawn ve safe alanlarını korunan sayar"
+  priority: "Öncelik"
+  priority-desc: "Alanlar çakıştığında yüksek öncelik, sonra küçük alan kazanır"
+  yield: "Estates parselleri içeride karar verir"
+  yield-desc: "Vystorm Estates parseli içinde parsel kuralları oyunculara uygulanır"
+  difficulty: "Zorluk profili"
+  difficulty-hint: "Vystorm Difficulty için, örn. peaceful-zone"
+  actions: "Eylemler"
+  preset: "Ön ayar"
+  preset-apply: "{preset} ön ayarını uygula"
+  preset-confirm-title: "Ön ayarı uygula"
+  preset-confirm: "{area} alanının her bayrağı {preset} ön ayarıyla değiştirilsin mi?"
+  tp: "Merkeze ışınlan"
+  show: "Sınırı göster (parçacıklar)"
+  delete: "Alanı sil"
+  click-open: "Tıkla: aç"
+  click-switch: "Tıkla: değiştir"
+  click-step: "Sol tık +8, sağ tık -8"
+  click-type: "Tıkla: değeri yaz"
+  click-cycle: "Sol tık: reddet, izin ver, devral; sağ tık: geri"
+  follows: "Ayarlı değil: {parent} değerini izler."
+  desc-follows: "{desc}. {follows}"
+  place-now: "{rule}: {place}"
+  place-here: "{rule}: konumuma ayarla"
+  place-clear: "{rule}: temizle"
+  click-place: "Sol tık: konumuna ayarla; sağ tık: temizle"
+  access: "{player} erişimi"
+  access-left: "{time} sonra biter"
+  access-desc: "Kişinin alanda ne kadar kalacağı; biten erişim artık sayılmaz"
+  click-access: "Shift + sol tık: kaldırılana kadar, 1 saat, 1 gün, 7 gün"
+role:
+  builder: "builder"
+  manager: "manager"
+role-desc:
+  builder: "Varsayılan builder hakları inşa, etkileşim ve alan uçuşunu içerir. Dünya kuralları yine geçerli."
+  manager: "Builder'dır, ayrıca bu alanı ve kişilerini değiştirebilir"
+shape:
+  circle: "daire"
+  square: "kare"
+kind:
+  spawn: "spawn (öncelik 1000)"
+  safe: "safe (öncelik 950)"
+preset:
+  safe-growth: "Doğal büyümeli güvenli bölge"
+  spawn: "spawn"
+  safe: "güvenli bölge"
+  market: "pazar"
+  arena: "arena"
+state:
+  deny: "REDDET"
+  allow: "İZİN VER"
+  inherit: "DEVRAL"
+group:
+  building: "İnşa"
+  interaction: "Etkileşim"
+  combat: "Dövüş"
+  mobs: "Yaratıklar"
+  environment: "Ortam"
+  movement: "Hareket"
+  messages: "Mesajlar"
+  player: "Oyuncu"
+  items: "Eşyalar"
+  creatures: "Hayvanlar ve köylüler"
+  world: "Dünya ve doğa"
+flag:
+  end-crystals: "End kristalleri"
+  build: "İnşa et ve kır"
+  crop-trample: "Ekinleri çiğne"
+  vehicles-break: "Tekne ve vagonları kır"
+  interact-containers: "Kapları aç"
+  interact-doors: "Kapı ve çit kapılarını kullan"
+  interact-buttons: "Düğme ve basınç plakalarını kullan"
+  interact-redstone: "Kol ve kızıltaşı kullan"
+  use-items: "Ateş, kemik unu, yumurta, askı, kristal kullan"
+  frames-stands: "Eşya çerçeveleri ve zırh askıları"
+  item-drop: "Eşya at"
+  item-pickup: "Eşya al"
+  pvp: "PvP"
+  damage: "Oyunculara hasar"
+  animals-hurt: "Hayvanlara zarar ver"
+  hunger: "Açlık"
+  monster-spawn: "Canavarlar doğar"
+  entity-grief: "Yaratıklar blokları değiştirir"
+  explosions-blocks: "Patlamalar blokları kırar"
+  fire: "Ateş yayılır ve yakar"
+  fluid-inflow: "Su ve lav akar"
+  pistons-cross: "Pistonlar sınır ötesine iter"
+  dispense-in: "Fırlatıcılar içeri ateşler"
+  hopper-out: "Huniler eşyaları dışarı alır"
+  portals-create: "Portallar oluşur"
+  leaf-decay: "Yapraklar çürür"
+  winter: "Kış karı (Vystorm Winter)"
+  elytra: "Elitra ile uç"
+  pearls: "Ender incileri"
+  entry-messages: "Giriş ve çıkış mesajı"
+  entry: "Alana gir"
+  exit: "Alandan çık"
+  entry-vehicle: "Araçla gir"
+  exit-vehicle: "Araçla çık"
+  entry-teleport: "İçeri ışınlan"
+  exit-teleport: "Dışarı ışınlan"
+  chorus-fruit: "Nakarat meyvesi ışınlar"
+  flight: "Uçma"
+  riptide: "Girdap üç dişli mızrağı"
+  vehicle-place: "Tekne ve vagon yerleştir"
+  mount: "Araç ve hayvanlara bin"
+  fall-damage: "Düşme hasarı"
+  invincible: "Yenilmezlik"
+  keep-inventory: "Ölünce envanteri koru"
+  keep-xp: "Ölünce seviyeleri koru"
+  chat-send: "Sohbet gönder"
+  chat-receive: "Sohbet oku"
+  bucket-fill: "Kovaları doldur"
+  bucket-empty: "Kovaları boşalt"
+  workstations: "Çalışma blokları"
+  anvil: "Örsler"
+  enchanting-table: "Büyü masaları"
+  crafting-table: "Çalışma masaları"
+  brewing-stand: "Simya sehpaları"
+  furnaces: "Fırınlar"
+  lectern-take: "Kürsülerden kitap al"
+  respawn-anchor: "Canlanma çıpaları"
+  ender-chest: "Ender sandıkları"
+  bed: "Yataklar"
+  spawn-eggs: "Canlandırma yumurtaları"
+  bone-meal: "Kemik unu"
+  flint-and-steel: "Çakmak Taşı ve Çelik"
+  fire-charge: "Ateş topları"
+  frame-rotate: "Çerçevedeki eşyaları çevir"
+  armor-stand-use: "Zırh askılarını giydir"
+  fireworks: "Havai fişekler"
+  throw-items: "Eşya fırlat"
+  fishing: "Balık tutma"
+  villager-trading: "Köylülerle ticaret"
+  shearing: "Kırkma"
+  milking: "Süt sağma"
+  leash: "İpler"
+  name-tag: "İsim etiketleri"
+  hurt-villagers: "Köylülere zarar ver"
+  hurt-monsters: "Canavarlara zarar ver"
+  hurt-golems: "Golemlere zarar ver"
+  phantom-spawn: "Phantom'lar doğar"
+  patrol-spawn: "Devriyeler doğar"
+  animal-spawn: "Hayvanlar doğar"
+  trader-spawn: "Gezgin tüccarlar gelir"
+  raids: "Baskınlar"
+  creeper-blocks: "Creeper'lar blokları kırar"
+  enderman-pickup: "Enderman'ler blokları taşır"
+  wither-blocks: "Wither'lar blokları kırar"
+  ghast-blocks: "Ghast ateş topları blokları kırar"
+  dragon-blocks: "Ejderha blokları kırar"
+  ravager-blocks: "Ravager'lar bitkileri kırar"
+  zombie-doors: "Zombiler kapıları kırar"
+  silverfish-blocks: "Bloklardaki gümüşçünler"
+  snow-golem-trail: "Kar golemi izleri"
+  mob-pickup: "Yaratıklar eşya alır"
+  villager-farming: "Köylüler çiftçilik yapar"
+  sheep-eat-grass: "Koyunlar çimen yer"
+  tnt: "TNT"
+  lava-fire: "Lav yangın çıkarır"
+  lightning-fire: "Yıldırım yangın çıkarır"
+  lightning: "Yıldırım düşer"
+  portal-use: "Portalla seyahat"
+  falling-blocks-in: "Düşen bloklar girer"
+  growth-in: "Ağaçlar içeri büyür"
+  sponges-in: "Süngerler içeri uzanır"
+  dragon-egg: "Ejderha yumurtası zıplar"
+  ice-form: "Buz oluşur"
+  ice-melt: "Buz erir"
+  snow-form: "Kar birikir"
+  snow-melt: "Kar erir"
+  frost-walker: "Dondurucu Yürüyüş"
+  grass-spread: "Çimen yayılır"
+  mycelium-spread: "Miselyum yayılır"
+  vine-spread: "Sarmaşıklar büyür"
+  sculk-spread: "Sculk yayılır"
+  mushroom-spread: "Mantarlar yayılır"
+  crop-growth: "Bitkiler büyür"
+  coral-death: "Mercan ölür"
+  block-fade: "Diğer bloklar solar"
+flag-desc:
+  end-crystals: "End kristalleri patlıyor: burada kimse birini patlatamaz ve patlamaları blok kırmaz"
+  build: "Yerleştirme, kırma, kovalar, tabelalar, tablolar ve eşya çerçeveleri"
+  crop-trample: "Oyuncuların ve yaratıkların tarım arazilerini ve yumurtaları çiğnemesi"
+  vehicles-break: "Oyuncuların tekne ve vagonları kırması"
+  interact-containers: "Sandıklar, variller, fırınlar, huniler, saksılar, kürsüler ve daha fazlası"
+  interact-doors: "Kapılar, tuzak kapıları ve çit kapıları"
+  interact-buttons: "Düğmeler ve basınç plakaları"
+  interact-redstone: "Kollar, tekrarlayıcılar, karşılaştırıcılar, nota blokları"
+  use-items: "Çakmak Taşı ve Çelik, ateş topları, kemik unu, canlandırma yumurtaları, zırh askıları, End kristalleri"
+  frames-stands: "Çerçevelerdeki eşyaları çevirme ya da alma, zırh askılarını değiştirme"
+  item-drop: "Oyuncuların eşya atması"
+  item-pickup: "Oyuncuların eşya alması"
+  pvp: "Oyuncuların oyunculara zarar vermesi (iyileştirme iksirleri yine çalışır)"
+  damage: "Oyunculara düşme, yaratık ve diğer hasar (PvP değil)"
+  animals-hurt: "Oyuncuların hayvanlara ve köylülere zarar vermesi"
+  hunger: "Açlık çubuğunun düşmesi"
+  monster-spawn: "Düşman yaratıkların doğması (komutla değil)"
+  entity-grief: "Enderman'ler, wither'lar, kapılardaki zombiler ve blokları değiştiren diğer yaratıklar"
+  explosions-blocks: "İçerideki bloklar korunur; dışarıda patlama yine blok kırar"
+  fire: "Ateşin yayılması, blokların yanması ve tutuşması"
+  fluid-inflow: "Dışarıdan içeri akan su ve lav"
+  pistons-cross: "Dışarıdaki pistonların içerideki blokları itmesi ya da tersi"
+  dispense-in: "Dışarıdaki fırlatıcıların içeri bakması"
+  hopper-out: "Dışarıdaki hunilerin içerideki eşyaları çekmesi"
+  portals-create: "İçeride Nether portallarının oluşması"
+  leaf-decay: "Yaprakların çürümesi"
+  winter: "İzin vermek Vystorm Winter'ın buraya kar yağdırmasına izin verir"
+  elytra: "Süzülmeye başlama"
+  pearls: "Buraya inen ya da buradan atılan Ender incileri"
+  entry-messages: "Giriş ve çıkışta eylem çubuğu yazısı"
+  entry: "Reddetmek oyuncuları, ışınlansalar bile sınırın dışına geri iter"
+  exit: "Reddetmek oyuncuları, ışınlansalar bile içeri geri iter"
+  entry-vehicle: "Reddetmek oyuncuları sınırda araçtan indirir"
+  exit-vehicle: "Reddetmek oyuncuları sınırda araçtan indirir"
+  entry-teleport: "Reddetmek alana her ışınlanmayı reddeder"
+  exit-teleport: "Reddetmek alandan her ışınlanmayı reddeder"
+  chorus-fruit: "Reddetmek alana ya da alandan nakarat meyvesi ışınlanmasını reddeder"
+  flight: "İzin vermek oyuncuların burada uçmasına izin verir (reddet: kapalı, vanilla'daki gibi)"
+  riptide: "Reddetmek girdap fırlatmasını durdurur"
+  vehicle-place: "Tekne ve vagon yerleştirme"
+  mount: "Teknelere, vagonlara, atlara ve diğer bineklere binme"
+  fall-damage: "Reddet: burada düşme hasarı yok"
+  invincible: "İzin ver: oyuncular burada hiç hasar almaz (reddet: kapalı)"
+  keep-inventory: "İzin ver: burada ölen oyuncular eşyalarını korur (reddet: kapalı)"
+  keep-xp: "İzin ver: burada ölen oyuncular seviyelerini korur (reddet: kapalı)"
+  chat-send: "Reddet: buradaki oyuncular sohbete yazamaz"
+  chat-receive: "Reddet: buradaki oyuncular başkalarının sohbetini görmez"
+  bucket-fill: "Kovayla su, lav ya da tozlaşmış kar toplama"
+  bucket-empty: "Kovadan su ya da lav boşaltma"
+  workstations: "Örsler, büyü ve çalışma masaları, simya sehpaları, fırınlar, bileme taşları, taş kesiciler, dokuma tezgâhları, haritacı ve demirci masaları"
+  anvil: "Örsleri kullanma"
+  enchanting-table: "Büyü masalarını kullanma"
+  crafting-table: "Çalışma masalarını kullanma"
+  brewing-stand: "Simya sehpalarını kullanma"
+  furnaces: "Fırınları, yüksek fırınları ve tütsüleri kullanma"
+  lectern-take: "Kürsüden kitabı alma; okumak kapları açmak sayılır"
+  respawn-anchor: "Canlanma çıpalarını şarj etme ve kullanma"
+  ender-chest: "Ender sandıklarını açma (spawn ön ayarında izinli)"
+  bed: "Yatakta uyuma ve doğma noktasını ayarlama (izinli)"
+  spawn-eggs: "Canlandırma yumurtalarını kullanma"
+  bone-meal: "Bloklarda kemik unu kullanma"
+  flint-and-steel: "Çakmak Taşı ve Çelik ile ateş yakma"
+  fire-charge: "Ateş toplarını kullanma"
+  frame-rotate: "Dolu bir eşya çerçevesindeki eşyayı çevirme"
+  armor-stand-use: "Zırh askılarına bir şey koyma ya da alma"
+  fireworks: "Roket fırlatma, elitra ile hızlanma dahil (izinli)"
+  throw-items: "Kartopu, yumurta, iksir, üç dişli mızrak, büyü şişesi ve rüzgâr yükü atma (izinli)"
+  fishing: "Olta atma ve yaratıkları onunla çekme (izinli)"
+  villager-trading: "Köylülerin ve gezgin tüccarların ticaretini açma (izinli)"
+  shearing: "Koyun, mooshroom ve diğer yaratıkları kırkma"
+  milking: "İnek ve keçileri kovayla sağma"
+  leash: "Yaratıklara ip takma ve çıkarma"
+  name-tag: "Yaratıklara ad etiketiyle ad verme"
+  hurt-villagers: "Oyuncuların köylülere ve gezgin tüccarlara zarar vermesi"
+  hurt-monsters: "Oyuncuların düşman yaratıklara zarar vermesi (izinli)"
+  hurt-golems: "Oyuncuların demir, kar ve bakır golemlere zarar vermesi"
+  phantom-spawn: "Uyumayan oyuncuların üstünde Phantom'ların belirmesi"
+  patrol-spawn: "Yağmacı devriyelerinin belirmesi"
+  animal-spawn: "Hayvanların kendiliğinden doğması (izinli)"
+  trader-spawn: "Seyyar tüccarın ve lamalarının belirmesi"
+  raids: "Baskınların burada başlaması"
+  creeper-blocks: "Creeper patlamalarının blok kırması; explosions-blocks da bunu durdurur"
+  enderman-pickup: "Enderman'lerin blok alıp koyması"
+  wither-blocks: "Wither'ın ve kafataslarının blok kırması"
+  ghast-blocks: "Ghast ateş toplarının blok kırması"
+  dragon-blocks: "Ender ejderhasının bloklardan geçerek uçması"
+  ravager-blocks: "Ravager'ların yaprakları ve ekinleri çiğnemesi"
+  zombie-doors: "Zombilerin ve vindicator'ların kapıları kırması"
+  silverfish-blocks: "Gümüşçünlerin bloklara saklanıp fırlaması"
+  snow-golem-trail: "Kar golemlerinin arkalarında kar bırakması"
+  mob-pickup: "Tilkilerin, köylülerin, zombilerin, piglin'lerin ve allay'lerin eşya alması"
+  villager-farming: "Çiftçi köylülerin hasat ve ekim yapması"
+  sheep-eat-grass: "Koyunların çimeni toprağa çevirmesi"
+  tnt: "TNT ve TNT'li vagonların blok kırması; TNT içeride yakılamaz"
+  lava-fire: "Lavın yanındaki blokları tutuşturması"
+  lightning-fire: "Yıldırımın düştüğü yerde ateş"
+  lightning: "Fırtına ve yıldırım çağıran üç dişli mızraklardan yıldırım; komutlar yine çarptırır"
+  portal-use: "Burada Nether ve End portallarından geçme, buraya varma (izinli)"
+  falling-blocks-in: "Dışarıda düşmeye başlayan kum, çakıl, örs gibilerin içeri inmesi"
+  growth-in: "Dışarıda büyüyen ağaç ve dev mantarların içeriye blok koyması"
+  sponges-in: "Dışarıdaki süngerlerin içerideki suyu emmesi"
+  dragon-egg: "Ejderha yumurtasının tıklanınca uzaklaşması"
+  ice-form: "Suyun soğukta donması"
+  ice-melt: "Buzun ışık yanında erimesi"
+  snow-form: "Kar yağarken karın birikmesi; Vystorm Winter'ın kendi winter bayrağı var"
+  snow-melt: "Kar katmanlarının ışık yanında erimesi"
+  frost-walker: "Dondurucu Yürüyüş botlarının suyu dondurması"
+  grass-spread: "Çimenin toprağa yayılması"
+  mycelium-spread: "Miselyumun toprağa yayılması"
+  vine-spread: "Sarmaşık, mağara sarmaşığı, ağlayan ve bükük sarmaşık ile parlayan likenin yayılması"
+  sculk-spread: "Sculk katalizörlerinin sculk yayması"
+  mushroom-spread: "Küçük mantarların yayılması"
+  crop-growth: "Ekinlerin, sapların, şeker kamışının, kaktüsün, meyvelerin, yosunun ve bambunun büyümesi"
+  coral-death: "Mercanın kuruyup ölmesi"
+  block-fade: "Tarım arazilerinin kuruması, blokların altında çimen ve miselyumun toprağa dönmesi"
+rule:
+  display-name: "Görünen ad"
+  greeting: "Karşılama"
+  farewell: "Veda"
+  message-where: "Karşılama ve vedanın gösterildiği yer"
+  game-mode: "İçerideki oyun modu"
+  heal-amount: "İyileştirme: miktar"
+  heal-every: "İyileştirme: kaç saniyede bir"
+  heal-min: "İyileştirme: asla altına inmez"
+  heal-max: "İyileştirme: şuna kadar"
+  feed-amount: "Doyurma: miktar"
+  feed-every: "Doyurma: kaç saniyede bir"
+  feed-min: "Doyurma: asla altına inmez"
+  feed-max: "Doyurma: şuna kadar"
+  time-lock: "İçerideki oyuncular için günün saati"
+  weather-lock: "İçerideki oyuncular için hava durumu"
+  walk-speed: "Yürüme hızı"
+  respawn-location: "Canlanma noktası"
+  entry-target: "Giriş noktası"
+rule-desc:
+  display-name: "Oyuncular sınırı geçerken gösterilen ad"
+  greeting: "Oyuncu girerken gösterilen metin"
+  farewell: "Oyuncu çıkarken gösterilen metin"
+  message-where: "Sohbet, eylem çubuğu ya da başlık"
+  game-mode: "Oyuncular içeride bu oyun modunu, dışarıda kendi modunu alır"
+  heal-amount: "Adım başına can puanı, negatif zarar verir (2 = bir kalp)"
+  heal-every: "İki adım arası saniye (1 ile 3600)"
+  heal-min: "Zarar burada durur (0 ile 20)"
+  heal-max: "İyileştirme burada durur (1 ile 20)"
+  feed-amount: "Adım başına yemek puanı, negatif acıktırır"
+  feed-every: "İki adım arası saniye (1 ile 3600)"
+  feed-min: "Açlık burada durur (0 ile 20)"
+  feed-max: "Doyurma burada durur (1 ile 20)"
+  time-lock: "0 ile 24000 (6000 öğle, 18000 gece yarısı), yalnızca oyuncunun gördüğü"
+  weather-lock: "Yalnızca oyuncunun gördüğü"
+  walk-speed: "0 ile 1, vanilla 0,2"
+  respawn-location: "İçeride ölen oyuncular, yatakları ya da dirilticileri yoksa burada canlanır"
+  entry-target: "İçeri gelen oyuncular bu yere götürülür"
+choice:
+  chat: "sohbet"
+  actionbar: "eylem çubuğu"
+  title: "başlık"
+  survival: "hayatta kalma"
+  creative: "yaratıcı"
+  adventure: "macera"
+  spectator: "izleyici"
+  clear: "açık"
+  rain: "yağmur"
+list:
+  block-place: "Yerleştirilecek bloklar"
+  block-break: "Kırılacak bloklar"
+  item-use: "Kullanılamayan eşyalar"
+  effects: "İçerideki efektler"
+  commands-blocked: "Engellenen komutlar"
+  commands-allowed: "Yalnızca bu komutlar"
+  spawn-types: "Yaratık türleri"
+  spawn-reasons: "Doğma nedenleri"
+list-desc:
+  block-place: "İzin listesi bunların inşanın reddedildiği yerde yerleştirilmesine izin verir; ret listesi reddeder"
+  block-break: "İzin listesi bunların inşanın reddedildiği yerde kırılmasına izin verir; ret listesi reddeder"
+  item-use: "Bu eşyalarla sağ tık burada hiçbir şey yapmaz"
+  effects: "Oyuncular içerideyken bu efektleri alır"
+  commands-blocked: "Bu komutlar burada çalışmaz"
+  commands-allowed: "Boş değilse burada yalnızca bu komutlar çalışır (ve /protect)"
+  spawn-types: "Bir ret listesi: bu yaratıklar burada hiç doğmaz. Bir izin listesi: doğma bayrakları reddetse bile bunlar doğar"
+  spawn-reasons: "Nedene göre aynısı, örn. natural, breeding, spawner; komutlar, eklentiler ve canlandırma yumurtaları asla durdurulmaz"
+subject:
+  everyone: "herkes"
+  members: "alanın üyeleri"
+  non-members: "diğer herkes"
+  group: "grup {group}"
+  global: "genel grup {group}"
+  player: "oyuncu {player}"
+group-preset:
+  build-only: "İnşa et ve etkileşim kur"
+  builder: "builder (tüm oyuncu bayraklarına izin)"
+  visitor: "visitor (kapılar ve düğmeler)"
+  manager: "manager (builder ve alanı değiştirebilir)"
+switches:
+  protection: "Tüm eklenti: alanlar bayraklarının dediğini reddeder"
+  messages: "Eylem çubuğunda giriş ve çıkış mesajları"
+  border: "Parçacıklarla sınır önizlemesi"
+  first-run-hint: "Hiç alan yokken katılınca yönetici ipucu"
+  deny-message: "Bir şey reddedilince eylem çubuğu mesajı"
+switch-names:
+  protection: "Alan koruması"
+  messages: "Giriş mesajları"
+  border: "Sınır önizlemesi"
+  first-run-hint: "İlk çalıştırma ipucu"
+  deny-message: "Ret mesajı"
+placeholder:
+  area: "Oyuncunun içinde bulunduğu korunan alanın adı"
+  area_id: "O alanın Core bölge kimliği"
+  pvp: "true ya da false: oyuncunun bulunduğu yerde PvP"
+  count: "Korunan alan sayısı"
+commands:
+  protect:
+    description: "Korunan alanlar: doğma noktası koruması ve daha fazlası"
+    aliases: []
+    sub:
+      public:
+        name: public
+        aliases: []
+        description: "Bir dünyanın genel bölgesi (tüm alanların dışı)"
+        args:
+          world: WORLD
+        sub:
+          "flag":
+            name: "flag"
+            aliases: []
+            description: "Genel bölgenin bir bayrağını ayarla"
+            args:
+              flag: FLAG
+              state: STATE
+              world: WORLD
+          "on":
+            name: "on"
+            aliases: []
+            description: "Genel bölgeyi aç"
+            args:
+              world: WORLD
+              confirm: confirm
+          "off":
+            name: "off"
+            aliases: []
+            description: "Genel bölgeyi kapat"
+            args:
+              world: WORLD
+          "reset":
+            name: "reset"
+            aliases: []
+            description: "Kapat ve her ayarı kaldır"
+            args:
+              world: WORLD
+              confirm: confirm
+          "copy":
+            name: "copy"
+            aliases: []
+            description: "Ayarları diğer tüm dünyalara kopyala"
+            args:
+              world: WORLD
+              confirm: confirm
+          "lists":
+            name: "lists"
+            aliases: []
+            description: "Genel bölgenin bir listesini değiştir"
+            args:
+              list: LIST
+              action: ACTION
+              first: VALUE
+              second: VALUE
+          "group":
+            name: "group"
+            aliases: []
+            description: "Genel bölgenin grupları (izinle)"
+            args:
+              group: GROUP
+              action: ACTION
+              first: VALUE
+              second: VALUE
+              third: VALUE
+      spawn:
+        name: spawn
+        aliases: []
+        description: "Dünya doğma noktasını koru"
+        args:
+          radius: RADIUS
+      create:
+        name: create
+        aliases: []
+        description: "Çevrende bir alan oluştur"
+        args:
+          name: NAME
+          radius: RADIUS
+      list:
+        name: list
+        aliases: []
+        description: "Alanları listele"
+      info:
+        name: info
+        aliases: []
+        description: "Bir alanı göster (ya da içinde olduğun alanı)"
+        args:
+          area: AREA
+      radius:
+        name: radius
+        aliases: []
+        description: "Yarıçapı ayarla"
+        args:
+          area: AREA
+          radius: RADIUS
+      height:
+        name: height
+        aliases: []
+        description: "Yükseklik sınırı ayarla (ya da off)"
+        args:
+          area: AREA
+          min: MIN
+          max: MAX
+      center:
+        name: center
+        aliases: []
+        description: "Merkezi bulunduğun yere taşı"
+        args:
+          area: AREA
+      shape:
+        name: shape
+        aliases: []
+        description: "Daire ya da kare"
+        args:
+          area: AREA
+          shape: SHAPE
+      flag:
+        name: flag
+        aliases: []
+        description: "Bir bayrağı deny, allow ya da inherit yap"
+        args:
+          area: AREA
+          flag: FLAG
+          state: STATE
+          for: FOR
+          who: WHO
+      preset:
+        name: preset
+        aliases: []
+        description: "Tüm bayrakları bir ön ayardan ayarla"
+        args:
+          area: AREA
+          preset: PRESET
+      kind:
+        name: kind
+        aliases: []
+        description: "Diğer eklentiler için bölge türü: spawn ya da safe"
+        args:
+          area: AREA
+          kind: KIND
+      priority:
+        name: priority
+        aliases: []
+        description: "Alanlar çakıştığında öncelik"
+        args:
+          area: AREA
+          priority: PRIORITY
+      difficulty:
+        name: difficulty
+        aliases: []
+        description: "Vystorm Difficulty için zorluk profili (ya da off)"
+        args:
+          area: AREA
+          value: VALUE
+      tp:
+        name: tp
+        aliases: []
+        description: "Merkeze ışınlan"
+        args:
+          area: AREA
+      delete:
+        name: delete
+        aliases: []
+        description: "Bir alanı sil"
+        args:
+          area: AREA
+          confirm: confirm
+      show:
+        name: show
+        aliases: []
+        description: "Sınırı parçacıklarla göster"
+        args:
+          area: AREA
+      rename:
+        name: rename
+        aliases: []
+        description: "Bir alana başka ad ver"
+        args:
+          area: AREA
+          new: NEW
+      member:
+        name: member
+        aliases: []
+        description: "Bir alanın kişilerini ekle, çıkar ya da listele"
+        args:
+          area: AREA
+          action: ACTION
+          player: PLAYER
+          role: ROLE
+          time: "TIME"
+      group:
+        name: group
+        aliases: []
+        description: "Gruplar: oluştur, oyuncular, izin, haklar, alanlara bağla"
+        args:
+          group: GROUP
+          action: ACTION
+          first: VALUE
+          second: VALUE
+      value:
+        name: value
+        aliases: []
+        description: "Bir alanın değer bayrağını ayarla (karşılama, iyileştirme, oyun modu ...)"
+        args:
+          area: AREA
+          rule: RULE
+          value: VALUE
+      lists:
+        name: lists
+        aliases: []
+        description: "Bir alanın liste bayrağını değiştir (bloklar, eşyalar, efektler, komutlar)"
+        args:
+          area: AREA
+          list: LIST
+          action: ACTION
+          item: ITEM
+      bypass:
+        name: bypass
+        aliases: []
+        description: "Korunan alanlarda inşa et (aç ya da kapat)"
+      reload:
+        name: reload
+        aliases: []
+        description: "config.yml ve areas.yml dosyalarını yeniden yükle"
+      fixflight:
+        name: fixflight
+        aliases: []
+        description: "Hiçbir alanın vermediği uçmayı al (eski sürümlerden kalma)"
+        args:
+          player: PLAYER
+          confirm: confirm
+access:
+  forever: "kaldırılana kadar"
+  hour: "1 saatliğine"
+  day: "1 günlüğüne"
+  week: "7 günlüğüne"
+duration:
+  days: "{n} gün"
+  hours: "{n} saat"
+  minutes: "{n} dakika"
+rights:
+  flag: "{flag} bayrağını burada değiştiremezsin."
+  flag-child: "{flag} burada değiştirilemez: {child} onu izliyor ve {child} değerini değiştiremezsin."
+  value: "{rule} değerini burada değiştiremezsin."
+  list: "{list} listesini burada değiştiremezsin."
+  edit: "{what} burada değiştirilemez."
+  radius-cap: "Manager'lar bir alana en fazla {max} blok yarıçap verebilir."
+  node: "İzin: {node}"
+  refused: "<red>{reason}"
+  refused-node: "<gray>İzin: <white>{node}"
+  what:
+    public: "genel bölge"
+    shape: "şekil"
+    radius: "yarıçap"
+    radius-over-cap: "manager sınırını aşan yarıçap"
+    height: "yükseklik aralığı"
+    centre: "merkez"
+    world: "dünya"
+    yield: "parsel ayarı"
+    difficulty: "zorluk ipucu"
+    people: "kişiler"
+    groups: "gruplar"
+overlap-info: "<gray><white>{area}</white> ile çakışıyor: orada <white>{winner}</white> kazanır ({reason})."
+overlap-older: "<yellow>{area} artık {other} ile çakışıyor: buluştukları yerde {other} kazanır ({reason})."
+overlap:
+  older: "daha eski"
+  priority: "öncelik {priority}"
+limits-help: "<gray>İzinle sınırlar: vystormprotect.limit.radius.N (bir manager'ın alana verebileceği en büyük yarıçap; düğüm yoksa: limits.manager-max-radius, op'lara sınır yok), vystormprotect.limit.areas.N (bir oyuncunun kaç alan yönetebileceği; düğüm yoksa: sınır yok). Sınırsız için .unlimited kullan."
+limit:
+  from-node: "izin {node}"
+  from-config: "config limits.manager-max-radius"
+  from-free: "senin için sınır yok"
+  areas-full: "<red>{player} en fazla {max} alan yönetebilir ({node}); hiçbir şey değişmedi."
+public:
+  falls-through: "<gray>{world} genel bölgesine geçer: <white>{flags}"
+  info-off: "<gray>{world} genel bölgesi: kapalı, hiçbir şey ayarlı değil (alanların dışı vanilla)."
+  info-off-set: "<gray>{world} genel bölgesi: kapalı, {count} ayar hazır; açılana kadar hiçbir şey çalışmaz."
+  info-on-empty: "<gray>{world} genel bölgesi: açık ama hiçbir şey ayarlı değil (alanların dışı vanilla)."
+  info-on: "<yellow>{world} genel bölgesi: açık, tüm alanların dışında: <white>{flags}"
+  info-set: "<gray>Herkes için bayraklar: <white>{flags}"
+  info-group: "<gray>Grup <white>{group}</white> (izin {node}): {rights}"
+  info-list: "<gray>Liste {list} ({mode}): {items}"
+  info-hidden: "<gray>Sınır gerektirir, burada sunulmuyor: {flags}"
+  hidden-flag: "<red>{flag} bir sınır gerektirir; genel bölge bunu sunmuyor."
+  hidden-list: "<red>{list} listesi genel bölge için sunulmuyor."
+  flag-set: "<green>{world} genel bölgesi: {flag}, {state}."
+  still-off: "<yellow>{world} genel bölgesi kapalı: /protect public on {world} yazana kadar hiçbir şey çalışmaz."
+  already-on: "<gray>{world} genel bölgesi zaten açık."
+  already-off: "<gray>{world} genel bölgesi zaten kapalı."
+  confirm-on: "<yellow>Açmak, {world} alanlarının dışında her yerde oyuncuları engeller: <white>{flags}</white>. Devam etmek için şunu yaz: /protect public on {world} confirm"
+  switch-on: "<green>{world} genel bölgesi açık ({count} ayar)."
+  switch-off: "<yellow>{world} genel bölgesi kapalı: alanların dışı vanilla."
+  reset: "<yellow>{world} genel bölgesi sıfırlandı: kapalı ve hiçbir şey ayarlı değil."
+  copied: "<green>{world} ayarları diğer {count} dünyaya kopyalandı; her biri kendi anahtarını korudu."
+  usage: "<red>protect public [WORLD], flag FLAG allow|deny|unset [WORLD], off [WORLD], on|reset|copy [WORLD] [confirm], lists LIST add|remove|mode|clear ... [WORLD], group NAME create|delete|permission|priority|right ... [WORLD] kullan"
+  group-changed: "<green>{world} genel bölgesi: {group} grubu değiştirildi."
+  label: "{world} genel bölgesi"
+  copy-skipped: "<yellow>Genel bölgeleri açık olduğu için atlandı: {worlds}. İçlerine kopyalamak için önce kapat."
+  deny-lists-only: "<red>Genel bölge yalnızca ret listelerini tutar."
+
+qol:
+  flight: "Uçma onarımı"
+  all-online: "Tüm çevrimiçi oyuncular"
+  flight-preview: "{taken} oyuncusundan uçmayı al. {recorded} için alan uçuşunu kaydet. Düşebilecek oyuncular: {risk}."
+  flight-confirm: "Tüm çevrimiçi oyuncuları onarmak için /protect fixflight all-online confirm çalıştır."
+  public-confirm: "Etkilenen dünyalar: {worlds}. Uygulamak için {command} çalıştır."
+  disable: "Bu sunucudaki her alan ve genel bölgede koruma devre dışı bırakılsın mı?"
+  requires-protection: "Ayar kaydedildi. Etkili olması için Korumayı aç."
+  hub: "Merkez (/vmenu)"
+  previous: "Önceki sayfa"
+  next: "Sonraki sayfa"
+  search: "{list} ara"
+  back: "Geri"
+  members: "Üyeler"
+  list-moded: "Kayıtları açmak için tıkla. Liste modunu değiştirmek için shift + tıkla."
+
+access-expired: "Süresi doldu"
+access-summary: "Geçici erişim: {grants}"
+grant-ended: "{area}: {group} üzerinden erişimin sona erdi."
+chat-muted: "Gelen sohbet burada sessize alındı."
+chat-resumed: "Gelen sohbeti yine görebilirsin."
+target-unavailable: "{area} alanında seni ışınlayamadık."
+vanilla-spawn: "Vanilla da doğma noktası çevresindeki {radius} bloğu korur. Protect'in burada inşayı yönetmesi için server.properties dosyasında spawn-protection=0 yap ve sunucuyu yeniden başlat."
+rule-denial: "{area} bu eylemi engelliyor: {action}."
+border-position: "En yakın kenar: X {x}, Y {y}, Z {z} ({distance} blok). Yükseklik: {height}."
+legacy-flags: "Core {version}: diğer eklentilerin bayrakları Core 0.74.0 gerektirir."
+list-edit: "{area} / {list}: {change} {item} ({count} kayıt)."
+
+bypass-reminder-setting: "Bypass hatırlatma aralığı"
+bypass-reminder-description: "Hatırlatmalar arası saniye (0 kapatır)."
+flight-log-setting: "Açıklanamayan uçmayı kaydet"
+flight-log-description: "Katılırken alan izni olmadan uçabilen oyuncuları kaydet."
+flight-edge: "Alan uçuşu bu sınırın yakınında biter."
+choose-building: "Yalnızca yetkili builder'lara izin vermek için addan sonra +build ekle. Yalnızca adla yerel inşa kuralları geçerli olur."
+location-example: "burası ya da world x y z"
+location-invalid: "Bu konum kaydedilemiyor."
+
+limit-verified: "Çevrimdışı sınır son doğrulama: {time}"
+
+group-grant-input: "Oyuncu ve isteğe bağlı süre, örn. Alex 2d ya da Alex forever"
+batch-grant-input: "Seçilen tüm oyuncular için rol ve süre, örn. builder 2d ya da manager forever"
+
+reload-accepted: "{file} yüklendi."
+reload-rejected: "{file} reddedildi."
+frozen-landscape: "Devre dışı dünya değişiklikleri: {flags}."
+rename-permissions: "Yeniden adlandırma şu izin düğümlerini değiştirir: {nodes}."
+
+restore-priority: "Tür varsayılanını kullan ({priority})"
+priority-right: "{priority} değerini geri yüklemek için sağ tıkla."

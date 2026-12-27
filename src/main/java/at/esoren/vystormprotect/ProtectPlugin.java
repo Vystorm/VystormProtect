@@ -230,7 +230,17 @@ public final class ProtectPlugin implements Listener {
     PluginFlagGuard pluginFlags() { return pluginFlags; }
     boolean setPluginFlag(CommandSender sender, String scope, String subject, String key, FlagState state) { return pluginFlagActions().setPluginFlag(sender, scope, subject, key, state); }
 
+    /** Whether an open inventory is one of this plugin's chest menus (area chest or any later one): its holder is a class of this plugin. */
+    static boolean ownMenu(Object holder) {
+        return holder != null && holder.getClass().getName().startsWith("at.esoren.vystormprotect.");
+    }
+
     void onDisable() {
+        var inventory = core == null ? null : core.compat().inventory();
+        if (inventory != null) for (Player p : Bukkit.getOnlinePlayers()) {
+            if (!Vystorm.vystorm_core.schedule.TaskGroup.owns(p)) continue; // Folia: players are kicked before plugins stop
+            if (ownMenu(inventory.top(p.getOpenInventory()).getHolder())) p.closeInventory();   // the icons of a menu left open could be taken out
+        }
         if (pluginFlagLink != null) {
             try { pluginFlagLink.close(); } catch (Exception ignored) { }
             pluginFlagLink = null;

@@ -1,0 +1,1055 @@
+entry-sent: "<gray><white>{area}</white>の入口に移動しました。"
+access-left: "<gray><white>{area}</white>へのアクセスは{time}後に終了します。"
+protected: "<red>このエリアは保護されています。"
+entering: "<gray>入場：<white>{area}"
+entering-member: "<gray><white>{area}</white>に入りました。ここで建築できます"
+leaving: "<gray>退場：<white>{area}"
+bypass-on: "<gold>バイパス有効：保護エリアで何でも建築・使用できます。<gray>/protect bypass で無効にします。"
+bypass-off: "<green>バイパス無効：保護エリアが再び適用されます。"
+bypass-reminder: "<gold>保護バイパスが有効です <gray>(/protect bypass)"
+bypass-lost: "<red>権限が取り消されたため、バイパスを無効にしました。"
+no-permission: "<red>それはできません。"
+players-only: "<red>プレイヤーのみ実行できます。"
+feature-off: "<red>この機能はこのサーバーで無効です。"
+unknown-area: "<red><white>{area}</white>というエリアはありません。"
+bad-name: "<red>エリア名は a〜z、0〜9、_、- で最大32文字です。"
+exists: "<red>エリア<white>{area}</white>は既に存在します。"
+created: "<green>あなたの周囲にエリア<white>{area}</white>を作成しました。半径{radius}、安全地帯ルール。"
+spawn-done: "<green>スポーンを保護しました：エリア<white>{area}</white>、{world}の{x} {z}を中心に半径{radius}。"
+spawn-moved: "<green>エリア<white>{area}</white>は{world}の{x} {z}を中心に半径{radius}になりました。フラグは維持されます。"
+renamed: "<green>エリア<white>{area}</white>の名前は<white>{name}</white>になりました。"
+menu-hint: "<gray>すべてメニューにあります：<white>/protect</white>"
+console-help: "<gray>使えるコンソールコマンドです。山括弧は必須、角括弧は任意の引数です。"
+number-range: "<red>{min}〜{max}の整数を指定してください。"
+config-broken: "<red>config.yml の{where}にYAMLエラーがあります。先に修正してください。何も書き込んでいません。"
+switch-on: "<green>{switch}は有効です。"
+switch-off: "<yellow>{switch}は無効です。"
+player-unknown: "<red><white>{player}</white>というプレイヤーはこのサーバーにいたことがありません。"
+members-full: "<red>エリアには最大{max}人までです。"
+member-added: "<green><white>{player}</white>は<white>{area}</white>の{role}になりました。"
+member-added-for: "<green><white>{player}</white>は<white>{area}</white>の{role}になりました（{time}）。"
+members-added: "<green>{count}人が<white>{area}</white>の{role}になりました。"
+member-removed: "<yellow><white>{player}</white>を<white>{area}</white>から外しました。"
+member-not: "<red><white>{player}</white>は<white>{area}</white>にいません。"
+member-list: "<gold>{area}のメンバー（{count}）："
+member-list-empty: "<gray>{area}にはまだ誰も追加されていません。"
+member-line: "<white>{player}</white> <gray>{role}, {id}"
+member-usage: "<red>protect member AREA add PLAYER [builder|manager]、protect member AREA remove PLAYER、protect member AREA list を使用"
+bad-role: "<red>役割は builder か manager です。"
+entry-denied: "<red><white>{area}</white>には入れません。"
+exit-denied: "<red><white>{area}</white>からは出られません。"
+protected-move: "<red>このエリアでは許可されていません。"
+command-blocked: "<red>コマンド<white>{command}</white>はここでは使えません。"
+chat-denied: "<red>ここではチャットできません。"
+flag-set-for: "<green>{area}：{subject}の{flag}は{state}です。"
+bad-subject: "<red>-s members、-s non-members、-g GROUP、-p PLAYER のいずれかを指定"
+unknown-group: "<red><white>{group}</white>というグループはありません。"
+group-exists: "<red>グループ<white>{group}</white>は既に存在します。"
+group-created: "<green>グループ<white>{group}</white>を作成しました。権限{node}を持つプレイヤーが所属します。"
+group-deleted: "<yellow>グループ<white>{group}</white>を削除しました。"
+group-changed: "<green>グループ<white>{group}</white>を変更しました。"
+group-attached: "<green>{area}はグループ<white>{group}</white>を使用します。"
+group-detached: "<yellow>{area}はグループ<white>{group}</white>を使用しなくなりました。"
+group-info: "<gold>{group}</gold> <gray>優先度{priority}、権限{node}、メニュー権限{manage}、プレイヤー：{players}、権利：{rights}"
+group-usage: "<red>protect group NAME create|delete|priority|permission|add|remove|right|preset|manage|attach|detach|info を使用（エリア専用グループは AREA:NAME）"
+bad-group-preset: "<red>グループのプリセットは builder、visitor、manager です。"
+bad-node: "<red>権限ノードには英数字、ドット、-、_ を使えます。"
+unknown-rule: "<red>不明な値フラグ：{rule}"
+rule-long: "<red>{rule}：最大{allowed}文字です。"
+rule-range: "<red>{rule}：{allowed}を指定してください。"
+rule-set: "<green>{area}：{rule}は{value}です。"
+rule-cleared: "<green>{area}：{rule}は未設定です。"
+unknown-list: "<red>不明なリスト：{list}"
+list-bad-item: "<red>{item}はリスト{list}に入れられません。"
+list-full: "<red>リストには最大{max}件まで入ります。"
+list-changed: "<green>{area}：{list}は{items}になりました。"
+list-mode-set: "<green>{area}：{list}は{mode}リストです。"
+list-mode-usage: "<red>mode allow か mode deny を指定（block-place と block-break のみモードあり）"
+list-usage: "<red>protect lists AREA LIST add|remove ITEM、mode allow|deny、clear を使用"
+deleted: "<yellow>エリア<white>{area}</white>を削除しました。"
+delete-confirm: "<yellow><white>{area}</white>を削除するには入力：/protect delete {area} confirm"
+delete:
+  title: "エリア削除"
+  question: "エリア{area}を削除しますか？ ルールはすぐに無効になります。"
+list-empty: "<gray>保護エリアはまだありません。<white>/protect spawn</white>でスポーンを保護します。"
+list-header: "<gold>保護エリア（{count}）。重なる場所では先のものが優先："
+list-line: "<white>{area}</white> <gray>{shape} r{radius} {world}の{x} {z}、種類{kind}、優先度{priority}"
+info: "<gold>{area}</gold> <gray>{shape}、半径{radius}、中心{world}の{x} {z}、高さ{height}、種類{kind}、優先度{priority}"
+info-flags: "<red>拒否：<gray>{denied}<newline><green>許可：<gray>{allowed}"
+info-more: "<gray>内部で他プラグインに任せる：{yield} · 難易度：{difficulty} · Coreリージョン：{id}"
+info-none: "<gray>保護エリアの中にいません。"
+height-none: "制限なし"
+radius-set: "<green>{area}：半径{radius}。"
+radius-range: "<red>半径は0〜{max}にしてください。"
+height-set: "<green>{area}：y {min}〜y {max}を保護。"
+height-off: "<green>{area}：高さ制限なし。"
+height-usage: "<red>/protect height AREA MIN MAX か /protect height AREA off を使用"
+center-set: "<green>{area}：中心を{x} {z}に移動しました。"
+bad-shape: "<red>形は circle か square です。"
+shape-set: "<green>{area}：形は{shape}です。"
+unknown-flag: "<red>不明なフラグ：{flag}"
+bad-state: "<red>deny、allow、inherit のいずれかを指定"
+flag-set: "<green>{area}：{flag}は{state}です。"
+unknown-preset: "<red>プリセット：{presets}"
+preset-set: "<green>{area}：{preset}のルールを設定しました。"
+bad-kind: "<red>種類は spawn か safe です。"
+kind-set: "<green>{area}：種類{kind}、優先度{priority}。"
+priority-set: "<green>{area}：優先度{priority}。"
+difficulty-set: "<green>{area}：難易度{value}。"
+difficulty-off: "<green>{area}：難易度は未設定です。"
+difficulty-long: "<red>最大48文字です。"
+tp-done: "<gray>{area}の中心にテレポートしました。"
+no-world: "<red>ワールド{world}は読み込まれていません。"
+show-started: "<gray>{area}の境界を{seconds}秒間表示します。"
+show-world: "<red>{area}はワールド{world}にあります。"
+reloaded: "<green>再読み込み：{count}エリア。"
+reload-problems: "<red>areas.yml に{count}件の問題があります。最初：{first}。修正するまで何も書き込みません。"
+fixflight-done: "<green>{count}人から飛行を外しました：{players}。空中の人は落下します。"
+fixflight-recorded: "<yellow>飛行を与えるエリアに{count}人がいます：{players}。そこでは飛び続けます。エリアの飛行として扱われ、出ると終了します。"
+fixflight-none: "<gray>修正する対象なし：飛べる人は全員クリエイティブ／スペクテイターか、Vystorm Protect由来です。"
+fixflight-offline: "<red>{player}はオンラインではありません。"
+save-refused: "<red>保存されません：{reason}"
+save-failed: "<red>保存に失敗しました。サーバーログを確認してください。"
+not-a-number: "<red>整数ではありません。"
+hint:
+  title: "まだ何も保護されていません"
+  text: "<gold>Vystorm Protect：</gold> <gray>まだ何も保護されていません。"
+  spawn: "[スポーン保護 半径{radius}]"
+  spawn-hover: "ワールドスポーン周囲にspawnエリアを作成：建築・PvP・モンスター・爆発なし"
+  choose: "[半径を選ぶ]"
+  choose-hover: "先に半径を入力"
+  later: "[今はしない]"
+  later-hover: "次のサーバー起動まで非表示"
+  open: "[/protectを開く]"
+  open-hover: "エリアの作成と管理を行うメニューを開く"
+prompt:
+  spawn-title: "スポーンを保護"
+  radius: "半径（ブロック）"
+  group: "グループ名（a-z、0-9、_、-）"
+  new-name: "新しいエリア名（a-z、0-9、_、-）（r={radius}）"
+  player: "プレイヤー名またはUUID"
+admin:
+  title: "保護エリア"
+  list: "エリア一覧"
+  info: "エリアを表示"
+  spawn: "スポーンを保護"
+  bypass: "バイパスのオン/オフ"
+  reload: "areas.yml を再読み込み"
+menu:
+  public:
+    row: "公開リージョン"
+    deny-only: "拒否リスト：記載項目はエリア外で拒否されます。"
+    badge-off: "オフ"
+    badge-ready: "オフ、{count}件設定"
+    badge-on: "オン、{count}件設定"
+    title: "公開リージョン：{world}"
+    title-short: "公開リージョン"
+    line: "このワールドのすべてのエリア外に適用。エリアが優先。オフの間は何も作動しません。"
+    world: "ワールド"
+    switch: "スイッチ"
+    state-off: "オフ：設定なし。エリア外は通常のバニラです。"
+    state-ready: "オフ：{count}件を準備済み、まだ作動しません。"
+    state-on: "オン：{count}件が{world}のエリア外で作動します。"
+    switch-on: "オンにする"
+    on-desc: "下の設定がこのワールドのエリア外で作動し始めます。"
+    switch-off: "オフにする"
+    off-desc: "エリア外は再びバニラ。設定は後のために残ります。"
+    confirm-title: "公開リージョンをオンにしますか？"
+    confirm: "{world}のエリア外では、プレイヤーは次が禁止されます：{flags}。管理者は /protect bypass で解除。オンにしますか？"
+    blocks: "プレイヤーに禁止：{flags}"
+    changed: "その間に設定が変わりました。確認してもう一度オンにしてください。"
+    copy: "全てにコピー"
+    copy-desc: "公開リージョンがオフの他の全ワールドにフラグ・グループ・リストをコピーします。オンのワールドは変更しません。"
+    copy-question: "{world}の設定を、公開リージョンがオフの他の全ワールドにコピーしますか？ オンのワールドはそのままです。"
+    reset: "リセット"
+    reset-question: "{world}の公開リージョンをリセットしますか？ オフになり、全設定が消えます。"
+    about: "仕組み"
+    lists: "リスト"
+    groups: "グループ"
+    subject-desc: "全員、または1つのグループ（その権限を持つプレイヤー）。"
+    unset: "未設定"
+    hidden: "ここでは提供なし"
+    hidden-desc: "これらのフラグは境界が必要なため公開リージョンでは提供されません：{flags}。"
+    groups-desc: "グループは権限で動きます。ノードを持つプレイヤーがここでグループのフラグを得ます。メンバーやマネージャーはいません。"
+    group: "グループ{group}"
+    group-permission-desc: "このノードを持つプレイヤーがグループに入ります（既定は vystormprotect.public.NAME）。"
+    group-flags: "そのフラグ"
+    chest-group: "権限：{node}、{count}件のフラグを設定"
+    click-group: "クリック：フラグ。右クリック：権限。Shift右クリック：削除。"
+    falls-through: "{world}の公開リージョンに引き継ぎ：{flags}"
+  radius-cap: "あなたの最大半径：{max}（{source}）"
+  overlaps: "重なり"
+  overlaps-none: "このエリアは他のエリアと重なっていません。"
+  overlap-wins: "{area}：そこではこのエリアが優先（{reason}）"
+  overlap-loses: "そこでは{area}が優先（{reason}）"
+  overlaps-rule: "エリアが重なる場所では優先度が高い方、次に古い方が優先。広さは関係ありません。"
+  overlaps-admin: "エリアが重なる場所では優先度が高い方、次に古い方が優先。上の優先度を変えると変更できます。"
+  title: "保護エリア"
+  entry: "スポーンとエリアの保護"
+  subtitle: "{count}エリア"
+  areas: "エリア"
+  none: "エリアはまだありません。"
+  area-line: "{shape}、半径{radius}、{world}の{x} {z}、種類{kind}"
+  area-title: "エリア{area}"
+  area-short: "{shape} r{radius}、{world}、{kind}"
+  here: "現在地"
+  tools: "新規"
+  hint-spawn: "スポーン保護 半径{radius}"
+  hint-choose: "半径を選ぶ"
+  hint-later: "今はしない"
+  reload: "再読み込み"
+  reload-desc: "config.yml と areas.yml を再読み込み（手動編集後など）"
+  new: "ここに新規エリア"
+  new-desc: "現在地の周囲、半径{radius}、安全地帯ルール。名前は自分で決めます"
+  spawn: "スポーンを保護"
+  pick: "左でエリアを選んでください。"
+  pick-new: "左でエリアを選ぶか、ここに新規エリアで作成。"
+  plugin: "プラグイン"
+  tab:
+    settings: "設定"
+    flags: "フラグ"
+    people: "メンバー（{count}）"
+    more: "その他"
+    rules: "ルール"
+    hub: "ハブ"
+  rename: "名前"
+  people: "メンバー（{count}）"
+  people-none: "まだ誰もいません。builderは建築でき、managerはこのエリアの変更もできます。"
+  remove: "{player}を外す"
+  remove-title: "メンバーを外す"
+  remove-question: "{player}を{area}から外しますか？"
+  add: "プレイヤーを追加"
+  add-builder: "クリック：builderとして追加"
+  add-name: "名前を入力"
+  add-name-desc: "このサーバーに来たことがあれば、オフラインの人も追加可"
+  add-pick: "プレイヤーを追加"
+  add-pick-desc: "オンライン・近く・最近見た人から選ぶか名前を検索（来たことがあればオフラインも可）"
+  add-pick-title: "メンバーを追加"
+  add-pick-sub: "このエリアのbuilderになります"
+  add-pick-confirm: "追加"
+  click-member: "左クリック：builder/manager、右クリック：外す"
+  name-here: "{area}（現在地）"
+  add-quick: "このエリアにプレイヤーを追加"
+  add-quick-label: "+"
+  flags-for: "フラグの対象"
+  subject: "対象"
+  subject-desc: "全員、エリアのメンバー、それ以外、グループ、または1人"
+  filter: "フラグを探す"
+  filter-hint: "名前の一部"
+  global-note: "グローバルグループは、使うすべてのエリアで同じ権利を持ちます。"
+  plugins-section: "プラグイン：{plugin}"
+  plugins-locked: "他プラグインのフラグはここで変更できません。"
+  plugins-tile: "他のプラグイン"
+  plugins-tile-none: "Protectのフラグ"
+  click-cycle-plugin: "クリック：次のプラグイン、右クリック：戻る"
+  values: "値"
+  not-set: "未設定"
+  list-mode: "リストの種類"
+  list-allow: "建築が拒否される場所でも許可"
+  list-deny: "建築が許可される場所でも拒否"
+  list-remove: "{item}を削除"
+  list-add: "項目を追加"
+  list-remove-prompt: "削除する項目"
+  list-add-hint:
+    material: "ブロックかアイテム（例：stone）"
+    effect: "エフェクト（例：speed、speed:2）"
+    command: "スラッシュなしのコマンド（例：home）"
+    entity: "モブの種類（例：zombie）"
+    reason: "スポーン理由（例：natural）"
+  groups-area: "グループ"
+  groups-global: "全エリア用グループ"
+  groups-global-desc: "エリアのメンバー欄で使います。グループの権限を持つ全員が所属します。"
+  group: "グループ{group}（{count}人）"
+  group-builtin: "{group}（{count}人）"
+  group-one: "グループ{group}（1人）"
+  group-builtin-one: "{group}（1人）"
+  group-custom: "カスタム"
+  group-new: "新規グループ"
+  group-new-desc: "専用のプレイヤー・権限・権利を持つグループ"
+  group-priority: "優先度"
+  group-priority-desc: "複数のグループに属する場合は優先度が高い方が有効。同じなら拒否が優先"
+  group-permission: "権限"
+  group-permission-none: "なし：ここで追加したプレイヤーのみ"
+  group-permission-desc: "この権限を持つ全員が所属（権限プラグインのランク）"
+  group-preset: "権利を設定"
+  group-add: "プレイヤーを追加"
+  group-delete: "グループを削除"
+  group-delete-question: "グループ{group}を削除しますか？ 所属者はその権利を失います。"
+  attach: "グループ{group}を使用"
+  attach-desc: "グローバルグループの権利がこのエリアで適用されます"
+  global-priority: "{group}：優先度"
+  global-permission: "{group}：権限"
+  global-preset: "{group}：権利を設定"
+  global-add: "{group}：プレイヤーを追加（{count}）"
+  global-remove: "{group}：{player}を外す"
+  global-delete: "グループ{group}を削除"
+  chest-group: "{count}人、権限{node}、優先度{priority}"
+  chest-global: "グローバル：{count}人、権限{node}、優先度{priority}"
+  chest-group-one: "1人、権限{node}、優先度{priority}"
+  chest-global-one: "グローバル：1人、権限{node}、優先度{priority}"
+  click-group: "左：フラグ、右：プレイヤー追加、Shift右：削除"
+  click-group-fixed: "左：フラグ、右：プレイヤー追加"
+  click-cycle-subject: "左クリック：次へ、右クリック：戻る"
+  click-rule: "左クリック：値を入力、右クリック：消去"
+  click-list: "左クリック：追加、右クリック：削除"
+  click-list-moded: "左クリック：追加、右クリック：削除、Shiftクリック：許可/拒否リスト"
+  new-name-hint: "a-z、0-9、_、-"
+  bypass: "自分のバイパス"
+  bypass-desc: "保護エリアで何でも建築・使用"
+  not-saved: "保存されませんでした。チャットを確認。"
+  close: "閉じる"
+  is-on: "オン"
+  is-off: "オフ"
+  size: "形と大きさ"
+  shape: "形"
+  radius: "半径"
+  radius-exact: "正確な半径"
+  centre: "中心を現在地にする"
+  centre-now: "現在{world}の{x} {z}"
+  height: "高さ制限"
+  height-desc: "2つの高さの間だけ保護"
+  min-y: "最低y"
+  max-y: "最高y"
+  others: "他プラグイン用"
+  kind: "リージョンの種類"
+  kind-desc: "他のVystormプラグインはspawnとsafeを保護エリアとして扱います"
+  priority: "優先度"
+  priority-desc: "エリアが重なる場所では優先度が高い方、次に小さい方が優先"
+  yield: "Estatesの区画が内部を決定"
+  yield-desc: "Vystorm Estatesの区画内では区画のルールが適用されます"
+  difficulty: "難易度プロファイル"
+  difficulty-hint: "Vystorm Difficulty用（例：peaceful-zone）"
+  actions: "操作"
+  preset: "プリセット"
+  preset-apply: "プリセット{preset}を適用"
+  preset-confirm-title: "プリセットを適用"
+  preset-confirm: "{area}の全フラグをプリセット{preset}に置き換えますか？"
+  tp: "中心にテレポート"
+  show: "境界を表示（パーティクル）"
+  delete: "エリア削除"
+  click-open: "クリック：開く"
+  click-switch: "クリック：切り替え"
+  click-step: "左クリック+8、右クリック-8"
+  click-type: "クリック：値を入力"
+  click-cycle: "左クリック：拒否・許可・継承、右クリック：戻る"
+  follows: "未設定：{parent}に従います。"
+  desc-follows: "{desc}。{follows}"
+  place-now: "{rule}：{place}"
+  place-here: "{rule}：現在地に設定"
+  place-clear: "{rule}：消去"
+  click-place: "左クリック：現在地に設定、右クリック：消去"
+  access: "{player}のアクセス"
+  access-left: "{time}後に終了"
+  access-desc: "その人がエリアに残る期間。終了したアクセスはもう数えません"
+  click-access: "Shift+左クリック：解除まで、1時間、1日、7日"
+role:
+  builder: "builder"
+  manager: "manager"
+role-desc:
+  builder: "builderの既定の権利は建築・操作・エリア内飛行です。ワールドのルールは引き続き適用されます。"
+  manager: "builder権限に加え、このエリアとメンバーを変更できます"
+shape:
+  circle: "円"
+  square: "四角"
+kind:
+  spawn: "spawn（優先度1000）"
+  safe: "safe（優先度950）"
+preset:
+  safe-growth: "自然に成長する安全地帯"
+  spawn: "spawn"
+  safe: "安全地帯"
+  market: "市場"
+  arena: "アリーナ"
+state:
+  deny: "拒否"
+  allow: "許可"
+  inherit: "継承"
+group:
+  building: "建築"
+  interaction: "操作"
+  combat: "戦闘"
+  mobs: "モブ"
+  environment: "環境"
+  movement: "移動"
+  messages: "メッセージ"
+  player: "プレイヤー"
+  items: "アイテム"
+  creatures: "動物と村人"
+  world: "ワールドと自然"
+flag:
+  end-crystals: "エンドクリスタル"
+  build: "設置と破壊"
+  crop-trample: "作物を踏む"
+  vehicles-break: "ボートとトロッコの破壊"
+  interact-containers: "コンテナを開く"
+  interact-doors: "ドアとフェンスゲートの使用"
+  interact-buttons: "ボタンと感圧板の使用"
+  interact-redstone: "レバーとレッドストーンの使用"
+  use-items: "火・骨粉・卵・スタンド・クリスタルの使用"
+  frames-stands: "額縁とアーマースタンド"
+  item-drop: "アイテムを捨てる"
+  item-pickup: "アイテムを拾う"
+  pvp: "PvP"
+  damage: "プレイヤーへのダメージ"
+  animals-hurt: "動物を傷つける"
+  hunger: "空腹"
+  monster-spawn: "モンスターのスポーン"
+  entity-grief: "モブがブロックを変える"
+  explosions-blocks: "爆発がブロックを壊す"
+  fire: "火が燃え広がる"
+  fluid-inflow: "水と溶岩の流入"
+  pistons-cross: "ピストンが境界を越えて押す"
+  dispense-in: "ディスペンサーが内側に発射"
+  hopper-out: "ホッパーが外へアイテムを運ぶ"
+  portals-create: "ポータルの生成"
+  leaf-decay: "葉の枯れ"
+  winter: "冬の雪（Vystorm Winter）"
+  elytra: "エリトラで飛ぶ"
+  pearls: "エンダーパール"
+  entry-messages: "出入りのメッセージ"
+  entry: "エリアに入る"
+  exit: "エリアから出る"
+  entry-vehicle: "乗り物で入る"
+  exit-vehicle: "乗り物で出る"
+  entry-teleport: "内側へテレポート"
+  exit-teleport: "外側へテレポート"
+  chorus-fruit: "コーラスフルーツのテレポート"
+  flight: "飛行"
+  riptide: "激流のトライデント"
+  vehicle-place: "ボートとトロッコの設置"
+  mount: "乗り物や動物に乗る"
+  fall-damage: "落下ダメージ"
+  invincible: "無敵"
+  keep-inventory: "死亡時にインベントリを保持"
+  keep-xp: "死亡時にレベルを保持"
+  chat-send: "チャット送信"
+  chat-receive: "チャット受信"
+  bucket-fill: "バケツで汲む"
+  bucket-empty: "バケツを空ける"
+  workstations: "作業ブロック"
+  anvil: "金床"
+  enchanting-table: "エンチャントテーブル"
+  crafting-table: "作業台"
+  brewing-stand: "醸造台"
+  furnaces: "かまど"
+  lectern-take: "書見台から本を取る"
+  respawn-anchor: "リスポーンアンカー"
+  ender-chest: "エンダーチェスト"
+  bed: "ベッド"
+  spawn-eggs: "スポーンエッグ"
+  bone-meal: "骨粉"
+  flint-and-steel: "火打石と打ち金"
+  fire-charge: "ファイヤーチャージ"
+  frame-rotate: "額縁のアイテムを回す"
+  armor-stand-use: "アーマースタンドに着せる"
+  fireworks: "ロケット花火"
+  throw-items: "アイテムを投げる"
+  fishing: "釣り"
+  villager-trading: "村人との取引"
+  shearing: "毛刈り"
+  milking: "乳搾り"
+  leash: "リード"
+  name-tag: "名札"
+  hurt-villagers: "村人を傷つける"
+  hurt-monsters: "モンスターを傷つける"
+  hurt-golems: "ゴーレムを傷つける"
+  phantom-spawn: "ファントムのスポーン"
+  patrol-spawn: "パトロールのスポーン"
+  animal-spawn: "動物のスポーン"
+  trader-spawn: "行商人の来訪"
+  raids: "襲撃"
+  creeper-blocks: "クリーパーがブロックを壊す"
+  enderman-pickup: "エンダーマンがブロックを動かす"
+  wither-blocks: "ウィザーがブロックを壊す"
+  ghast-blocks: "ガストの火の玉がブロックを壊す"
+  dragon-blocks: "ドラゴンがブロックを壊す"
+  ravager-blocks: "ラヴェジャーが植物を壊す"
+  zombie-doors: "ゾンビがドアを壊す"
+  silverfish-blocks: "ブロック内のシルバーフィッシュ"
+  snow-golem-trail: "スノウゴーレムの雪の跡"
+  mob-pickup: "モブがアイテムを拾う"
+  villager-farming: "村人の農業"
+  sheep-eat-grass: "羊が草を食べる"
+  tnt: "TNT"
+  lava-fire: "溶岩の着火"
+  lightning-fire: "雷の着火"
+  lightning: "落雷"
+  portal-use: "ポータル移動"
+  falling-blocks-in: "落下ブロックの侵入"
+  growth-in: "木の侵入成長"
+  sponges-in: "スポンジの侵入"
+  dragon-egg: "ドラゴンの卵の移動"
+  ice-form: "氷の生成"
+  ice-melt: "氷の融解"
+  snow-form: "雪の積もり"
+  snow-melt: "雪の融解"
+  frost-walker: "氷渡り"
+  grass-spread: "草の拡大"
+  mycelium-spread: "菌糸の拡大"
+  vine-spread: "ツタの成長"
+  sculk-spread: "スカルクの拡大"
+  mushroom-spread: "キノコの拡大"
+  crop-growth: "植物の成長"
+  coral-death: "サンゴの死滅"
+  block-fade: "他のブロックの変化"
+flag-desc:
+  end-crystals: "エンドクリスタルの爆発：ここでは誘爆できず、爆発でブロックも壊れません"
+  build: "設置、破壊、バケツ、看板、絵画、額縁"
+  crop-trample: "プレイヤーやモブが耕地や卵を踏む"
+  vehicles-break: "プレイヤーがボートやトロッコを壊す"
+  interact-containers: "チェスト、樽、かまど、ホッパー、植木鉢、書見台など"
+  interact-doors: "ドア、トラップドア、フェンスゲート"
+  interact-buttons: "ボタンと感圧板"
+  interact-redstone: "レバー、リピーター、コンパレーター、音ブロック"
+  use-items: "火打石と打ち金、ファイヤーチャージ、骨粉、スポーンエッグ、アーマースタンド、エンドクリスタル"
+  frames-stands: "額縁のアイテムを回す/取る、アーマースタンドを変更"
+  item-drop: "プレイヤーがアイテムを捨てる"
+  item-pickup: "プレイヤーがアイテムを拾う"
+  pvp: "プレイヤー同士の攻撃（回復ポーションは有効）"
+  damage: "落下・モブなどによるプレイヤーへのダメージ（PvP除く）"
+  animals-hurt: "プレイヤーが動物と村人を傷つける"
+  hunger: "空腹ゲージの減少"
+  monster-spawn: "敵モブのスポーン（コマンド以外）"
+  entity-grief: "エンダーマン、ウィザー、ドアのゾンビなどがブロックを変える"
+  explosions-blocks: "内側のブロックは維持。外側では爆発はブロックを壊します"
+  fire: "火の延焼、ブロックの燃焼、着火"
+  fluid-inflow: "外からの水と溶岩の流入"
+  pistons-cross: "外のピストンが内側のブロックを動かす（逆も）"
+  dispense-in: "外のディスペンサーが内側を向く"
+  hopper-out: "外のホッパーが内側からアイテムを引く"
+  portals-create: "内部でネザーポータルが生成される"
+  leaf-decay: "葉が枯れる"
+  winter: "許可するとVystorm Winterがここに雪を積もらせます"
+  elytra: "滑空の開始"
+  pearls: "ここに落ちる、またはここから投げたエンダーパール"
+  entry-messages: "出入り時のアクションバー表示"
+  entry: "拒否すると、テレポートでも境界の外に押し戻します"
+  exit: "拒否すると、テレポートでも内側に押し戻します"
+  entry-vehicle: "拒否すると、境界で乗り物から降ろします"
+  exit-vehicle: "拒否すると、境界で乗り物から降ろします"
+  entry-teleport: "拒否すると、エリアへのテレポートをすべて拒否"
+  exit-teleport: "拒否すると、エリアからのテレポートをすべて拒否"
+  chorus-fruit: "拒否すると、エリアへ/からのコーラスフルーツのテレポートを拒否"
+  flight: "許可するとここで飛べます（拒否：バニラ通りオフ）"
+  riptide: "拒否すると激流の発射を止めます"
+  vehicle-place: "ボートとトロッコの設置"
+  mount: "ボート、トロッコ、馬などに乗る"
+  fall-damage: "拒否：ここでは落下ダメージなし"
+  invincible: "許可：ここではダメージを一切受けません（拒否：オフ）"
+  keep-inventory: "許可：ここで死んだ人はアイテムを保持（拒否：オフ）"
+  keep-xp: "許可：ここで死んだ人はレベルを保持（拒否：オフ）"
+  chat-send: "拒否：ここではチャットを書き込めません"
+  chat-receive: "拒否：ここでは他人のチャットが見えません"
+  bucket-fill: "バケツで水・溶岩・粉雪を汲む"
+  bucket-empty: "バケツから水や溶岩を撒く"
+  workstations: "金床、エンチャントテーブル、作業台、醸造台、かまど、砥石、石切台、機織り機、製図台、鍛冶台"
+  anvil: "金床の使用"
+  enchanting-table: "エンチャントテーブルの使用"
+  crafting-table: "作業台の使用"
+  brewing-stand: "醸造台の使用"
+  furnaces: "かまど、溶鉱炉、燻製器の使用"
+  lectern-take: "書見台から本を取る。読むのはコンテナを開く扱い"
+  respawn-anchor: "リスポーンアンカーの充填と使用"
+  ender-chest: "エンダーチェストを開く（spawnプリセットでは許可）"
+  bed: "ベッドで寝てスポーン地点を設定（許可）"
+  spawn-eggs: "スポーンエッグの使用"
+  bone-meal: "ブロックへの骨粉の使用"
+  flint-and-steel: "火打石と打ち金で着火"
+  fire-charge: "ファイヤーチャージの使用"
+  frame-rotate: "満たされた額縁のアイテムを回す"
+  armor-stand-use: "アーマースタンドに物を着せる/外す"
+  fireworks: "ロケットの発射（エリトラの加速も。許可）"
+  throw-items: "雪玉・卵・ポーション・トライデント・エンチャントの瓶・ウインドチャージを投げる（許可）"
+  fishing: "釣竿を投げてモブを引く（許可）"
+  villager-trading: "村人と行商人の取引を開く（許可）"
+  shearing: "羊・ムーシュルームなどの毛刈り"
+  milking: "バケツで牛とヤギの乳搾り"
+  leash: "モブにリードを付ける/外す"
+  name-tag: "名札でモブに名前を付ける"
+  hurt-villagers: "プレイヤーが村人と行商人を傷つける"
+  hurt-monsters: "プレイヤーが敵モブを傷つける（許可）"
+  hurt-golems: "プレイヤーがアイアン・スノー・カッパーゴーレムを傷つける"
+  phantom-spawn: "眠っていないプレイヤーの上にファントムが出現"
+  patrol-spawn: "ピリジャーのパトロールが出現"
+  animal-spawn: "動物が自然にスポーン（許可）"
+  trader-spawn: "行商人とそのラマが出現"
+  raids: "ここで襲撃が始まる"
+  creeper-blocks: "クリーパーの爆発がブロックを壊す。explosions-blocks でも止まります"
+  enderman-pickup: "エンダーマンがブロックを取る/置く"
+  wither-blocks: "ウィザーとそのスカルがブロックを壊す"
+  ghast-blocks: "ガストの火の玉がブロックを壊す"
+  dragon-blocks: "エンダードラゴンがブロックを突き抜ける"
+  ravager-blocks: "ラヴェジャーが葉や作物を踏み荒らす"
+  zombie-doors: "ゾンビとヴィンディケーターがドアを壊す"
+  silverfish-blocks: "シルバーフィッシュがブロックに隠れて飛び出す"
+  snow-golem-trail: "スノウゴーレムが雪を残す"
+  mob-pickup: "キツネ、村人、ゾンビ、ピグリン、アレイがアイテムを拾う"
+  villager-farming: "農民の村人が収穫と植え付けをする"
+  sheep-eat-grass: "羊が草を土に変える"
+  tnt: "TNTとTNTトロッコがブロックを壊す。内部ではTNTに着火できません"
+  lava-fire: "溶岩が隣のブロックに火をつける"
+  lightning-fire: "落雷の場所で火が出る"
+  lightning: "雷雨とチャネリングのトライデントの雷。コマンドでは落雷します"
+  portal-use: "ここでネザー/エンドポータルを通る、ここに到着する（許可）"
+  falling-blocks-in: "外で落ち始めた砂、砂利、金床などが内部に落ちる"
+  growth-in: "外で育つ木や巨大キノコが内部にブロックを置く"
+  sponges-in: "外のスポンジが内部の水を吸う"
+  dragon-egg: "ドラゴンの卵がクリックで飛び退く"
+  ice-form: "寒さで水が凍る"
+  ice-melt: "光の近くで氷が溶ける"
+  snow-form: "雪が降る間に積もる。Vystorm Winterは専用フラグ winter を持ちます"
+  snow-melt: "光の近くで雪が溶ける"
+  frost-walker: "氷渡りのブーツが水を凍らせる"
+  grass-spread: "土に草が生える"
+  mycelium-spread: "土に菌糸が生える"
+  vine-spread: "ツタ、洞窟のツタ、しだれツタ、ねじれツタ、ヒカリゴケの拡大"
+  sculk-spread: "スカルクカタリストがスカルクを広げる"
+  mushroom-spread: "小さなキノコの拡大"
+  crop-growth: "作物、茎、サトウキビ、サボテン、ベリー、コンブ、竹の成長"
+  coral-death: "サンゴが乾いて死ぬ"
+  block-fade: "耕地の乾燥、ブロックの下で草と菌糸が土になる"
+rule:
+  display-name: "表示名"
+  greeting: "入場メッセージ"
+  farewell: "退場メッセージ"
+  message-where: "入退場メッセージの表示先"
+  game-mode: "内部のゲームモード"
+  heal-amount: "回復：量"
+  heal-every: "回復：何秒ごと"
+  heal-min: "回復：下限"
+  heal-max: "回復：上限"
+  feed-amount: "満腹：量"
+  feed-every: "満腹：何秒ごと"
+  feed-min: "満腹：下限"
+  feed-max: "満腹：上限"
+  time-lock: "内部のプレイヤーの時間"
+  weather-lock: "内部のプレイヤーの天候"
+  walk-speed: "歩行速度"
+  respawn-location: "リスポーン地点"
+  entry-target: "入口"
+rule-desc:
+  display-name: "境界を越えるときに表示される名前"
+  greeting: "プレイヤーが入るときに表示する文"
+  farewell: "プレイヤーが出るときに表示する文"
+  message-where: "チャット、アクションバー、タイトル"
+  game-mode: "内部ではこのゲームモード、外では元のモードに戻る"
+  heal-amount: "1回の体力量。負で傷つく（2=ハート1つ）"
+  heal-every: "2回の間隔（秒）（1〜3600）"
+  heal-min: "ここで傷つくのを止める（0〜20）"
+  heal-max: "ここで回復を止める（1〜20）"
+  feed-amount: "1回の満腹度。負で空腹になる"
+  feed-every: "2回の間隔（秒）（1〜3600）"
+  feed-min: "ここで空腹化を止める（0〜20）"
+  feed-max: "ここで満腹化を止める（1〜20）"
+  time-lock: "0〜24000（6000＝正午、18000＝真夜中）。見た目のみ"
+  weather-lock: "見た目のみ"
+  walk-speed: "0〜1、バニラは0.2"
+  respawn-location: "内部で死んだ人はここで復活（ベッドやリスポーンアンカーがある場合を除く）"
+  entry-target: "入った人はこの場所に移動します"
+choice:
+  chat: "チャット"
+  actionbar: "アクションバー"
+  title: "タイトル"
+  survival: "サバイバル"
+  creative: "クリエイティブ"
+  adventure: "アドベンチャー"
+  spectator: "スペクテイター"
+  clear: "晴れ"
+  rain: "雨"
+list:
+  block-place: "設置できるブロック"
+  block-break: "破壊できるブロック"
+  item-use: "使用できないアイテム"
+  effects: "内部のエフェクト"
+  commands-blocked: "ブロックするコマンド"
+  commands-allowed: "これらのコマンドのみ"
+  spawn-types: "モブの種類"
+  spawn-reasons: "スポーン理由"
+list-desc:
+  block-place: "許可リストは建築が拒否される場所でも設置可能に、拒否リストは設置を拒否します"
+  block-break: "許可リストは建築が拒否される場所でも破壊可能に、拒否リストは破壊を拒否します"
+  item-use: "これらのアイテムで右クリックしてもここでは何も起きません"
+  effects: "内部にいる間このエフェクトを得ます"
+  commands-blocked: "これらのコマンドはここでは使えません"
+  commands-allowed: "空でない場合、ここではこれらのコマンドのみ使えます（と /protect）"
+  spawn-types: "拒否リスト：これらのモブはここで出現しません。許可リスト：スポーンフラグが拒否でも出現します"
+  spawn-reasons: "理由別も同様（例：natural、breeding、spawner）。コマンド、プラグイン、スポーンエッグは止まりません"
+subject:
+  everyone: "全員"
+  members: "エリアのメンバー"
+  non-members: "それ以外の全員"
+  group: "グループ{group}"
+  global: "グローバルグループ{group}"
+  player: "プレイヤー{player}"
+group-preset:
+  build-only: "建築と操作"
+  builder: "builder（プレイヤーのフラグをすべて許可）"
+  visitor: "visitor（ドアとボタン）"
+  manager: "manager（builderでエリアも変更可）"
+switches:
+  protection: "プラグイン全体：エリアはフラグ通りに拒否します"
+  messages: "アクションバーの出入りメッセージ"
+  border: "パーティクルによる境界プレビュー"
+  first-run-hint: "エリアが無いとき参加後に管理者へヒント"
+  deny-message: "拒否時のアクションバーメッセージ"
+switch-names:
+  protection: "エリア保護"
+  messages: "入場メッセージ"
+  border: "境界プレビュー"
+  first-run-hint: "初回ヒント"
+  deny-message: "拒否メッセージ"
+placeholder:
+  area: "プレイヤーがいる保護エリアの名前"
+  area_id: "そのエリアのCoreリージョンID"
+  pvp: "true/false：プレイヤーのいる場所のPvP"
+  count: "保護エリアの数"
+commands:
+  protect:
+    description: "保護エリア：スポーン保護など"
+    aliases: []
+    sub:
+      public:
+        name: public
+        aliases: []
+        description: "ワールドの公開リージョン（すべてのエリア外）"
+        args:
+          world: WORLD
+        sub:
+          "flag":
+            name: "flag"
+            aliases: []
+            description: "公開リージョンのフラグを設定"
+            args:
+              flag: FLAG
+              state: STATE
+              world: WORLD
+          "on":
+            name: "on"
+            aliases: []
+            description: "公開リージョンをオンにする"
+            args:
+              world: WORLD
+              confirm: confirm
+          "off":
+            name: "off"
+            aliases: []
+            description: "公開リージョンをオフにする"
+            args:
+              world: WORLD
+          "reset":
+            name: "reset"
+            aliases: []
+            description: "オフにして全設定を削除"
+            args:
+              world: WORLD
+              confirm: confirm
+          "copy":
+            name: "copy"
+            aliases: []
+            description: "設定を他の全ワールドにコピー"
+            args:
+              world: WORLD
+              confirm: confirm
+          "lists":
+            name: "lists"
+            aliases: []
+            description: "公開リージョンのリストを変更"
+            args:
+              list: LIST
+              action: ACTION
+              first: VALUE
+              second: VALUE
+          "group":
+            name: "group"
+            aliases: []
+            description: "公開リージョンのグループ（権限で）"
+            args:
+              group: GROUP
+              action: ACTION
+              first: VALUE
+              second: VALUE
+              third: VALUE
+      spawn:
+        name: spawn
+        aliases: []
+        description: "ワールドスポーンを保護"
+        args:
+          radius: RADIUS
+      create:
+        name: create
+        aliases: []
+        description: "周囲にエリアを作成"
+        args:
+          name: NAME
+          radius: RADIUS
+      list:
+        name: list
+        aliases: []
+        description: "エリア一覧"
+      info:
+        name: info
+        aliases: []
+        description: "エリアを表示（今いる場所）"
+        args:
+          area: AREA
+      radius:
+        name: radius
+        aliases: []
+        description: "半径を設定"
+        args:
+          area: AREA
+          radius: RADIUS
+      height:
+        name: height
+        aliases: []
+        description: "高さ制限を設定（またはoff）"
+        args:
+          area: AREA
+          min: MIN
+          max: MAX
+      center:
+        name: center
+        aliases: []
+        description: "中心を現在地に移動"
+        args:
+          area: AREA
+      shape:
+        name: shape
+        aliases: []
+        description: "円または四角"
+        args:
+          area: AREA
+          shape: SHAPE
+      flag:
+        name: flag
+        aliases: []
+        description: "フラグを deny、allow、inherit に設定"
+        args:
+          area: AREA
+          flag: FLAG
+          state: STATE
+          for: FOR
+          who: WHO
+      preset:
+        name: preset
+        aliases: []
+        description: "プリセットから全フラグを設定"
+        args:
+          area: AREA
+          preset: PRESET
+      kind:
+        name: kind
+        aliases: []
+        description: "他プラグイン向けの種類：spawn か safe"
+        args:
+          area: AREA
+          kind: KIND
+      priority:
+        name: priority
+        aliases: []
+        description: "エリアが重なる場所の優先度"
+        args:
+          area: AREA
+          priority: PRIORITY
+      difficulty:
+        name: difficulty
+        aliases: []
+        description: "Vystorm Difficultyの難易度プロファイル（またはoff）"
+        args:
+          area: AREA
+          value: VALUE
+      tp:
+        name: tp
+        aliases: []
+        description: "中心にテレポート"
+        args:
+          area: AREA
+      delete:
+        name: delete
+        aliases: []
+        description: "エリアを削除"
+        args:
+          area: AREA
+          confirm: confirm
+      show:
+        name: show
+        aliases: []
+        description: "パーティクルで境界を表示"
+        args:
+          area: AREA
+      rename:
+        name: rename
+        aliases: []
+        description: "エリア名を変更"
+        args:
+          area: AREA
+          new: NEW
+      member:
+        name: member
+        aliases: []
+        description: "エリアのメンバーを追加・削除・一覧"
+        args:
+          area: AREA
+          action: ACTION
+          player: PLAYER
+          role: ROLE
+          time: "TIME"
+      group:
+        name: group
+        aliases: []
+        description: "グループ：作成、プレイヤー、権限、権利、エリアへの割り当て"
+        args:
+          group: GROUP
+          action: ACTION
+          first: VALUE
+          second: VALUE
+      value:
+        name: value
+        aliases: []
+        description: "エリアの値フラグを設定（入場メッセージ、回復、ゲームモード…）"
+        args:
+          area: AREA
+          rule: RULE
+          value: VALUE
+      lists:
+        name: lists
+        aliases: []
+        description: "エリアのリストフラグを変更（ブロック、アイテム、エフェクト、コマンド）"
+        args:
+          area: AREA
+          list: LIST
+          action: ACTION
+          item: ITEM
+      bypass:
+        name: bypass
+        aliases: []
+        description: "保護エリアで建築（オン/オフ）"
+      reload:
+        name: reload
+        aliases: []
+        description: "config.yml と areas.yml を再読み込み"
+      fixflight:
+        name: fixflight
+        aliases: []
+        description: "どのエリアも与えていない飛行を外す（旧バージョンの名残）"
+        args:
+          player: PLAYER
+          confirm: confirm
+access:
+  forever: "解除まで"
+  hour: "1時間"
+  day: "1日"
+  week: "7日間"
+duration:
+  days: "{n}日"
+  hours: "{n}時間"
+  minutes: "{n}分"
+rights:
+  flag: "ここでフラグ{flag}は変更できません。"
+  flag-child: "ここで{flag}は変更できません：{child}が従っており、{child}を変更する権限がありません。"
+  value: "ここで値{rule}は変更できません。"
+  list: "ここでリスト{list}は変更できません。"
+  edit: "ここで{what}は変更できません。"
+  radius-cap: "managerがエリアに設定できる半径は最大{max}ブロックです。"
+  node: "権限：{node}"
+  refused: "<red>{reason}"
+  refused-node: "<gray>権限：<white>{node}"
+  what:
+    public: "公開リージョン"
+    shape: "形"
+    radius: "半径"
+    radius-over-cap: "managerの上限を超える半径"
+    height: "高さの範囲"
+    centre: "中心"
+    world: "ワールド"
+    yield: "区画の設定"
+    difficulty: "難易度のヒント"
+    people: "メンバー"
+    groups: "グループ"
+overlap-info: "<gray><white>{area}</white>と重なっています：そこでは<white>{winner}</white>が優先（{reason}）。"
+overlap-older: "<yellow>{area}は{other}と重なりました。重なる場所では{other}が優先（{reason}）。"
+overlap:
+  older: "古い方"
+  priority: "優先度{priority}"
+limits-help: "<gray>権限による上限：vystormprotect.limit.radius.N（managerがエリアに設定できる最大半径。ノードなし：limits.manager-max-radius、opは無制限）、vystormprotect.limit.areas.N（管理できるエリア数。ノードなし：無制限）。.unlimited で無制限。"
+limit:
+  from-node: "権限{node}"
+  from-config: "config limits.manager-max-radius"
+  from-free: "制限なし"
+  areas-full: "<red>{player}が管理できるエリアは最大{max}件です（{node}）。変更はありません。"
+public:
+  falls-through: "<gray>{world}の公開リージョンに引き継ぎ：<white>{flags}"
+  info-off: "<gray>{world}の公開リージョン：オフ、設定なし（エリア外はバニラ）。"
+  info-off-set: "<gray>{world}の公開リージョン：オフ、{count}件を準備済み。オンにするまで作動しません。"
+  info-on-empty: "<gray>{world}の公開リージョン：オン、ただし設定なし（エリア外はバニラ）。"
+  info-on: "<yellow>{world}の公開リージョン：オン、エリア外：<white>{flags}"
+  info-set: "<gray>全員向けフラグ：<white>{flags}"
+  info-group: "<gray>グループ<white>{group}</white>（権限{node}）：{rights}"
+  info-list: "<gray>リスト{list}（{mode}）：{items}"
+  info-hidden: "<gray>境界が必要なためここでは提供なし：{flags}"
+  hidden-flag: "<red>{flag}は境界が必要です。公開リージョンでは提供されません。"
+  hidden-list: "<red>リスト{list}は公開リージョンでは提供されません。"
+  flag-set: "<green>{world}の公開リージョン：{flag}は{state}です。"
+  still-off: "<yellow>{world}の公開リージョンはオフです。/protect public on {world} まで作動しません。"
+  already-on: "<gray>{world}の公開リージョンは既にオンです。"
+  already-off: "<gray>{world}の公開リージョンは既にオフです。"
+  confirm-on: "<yellow>オンにすると{world}のエリア外のどこでもプレイヤーに禁止：<white>{flags}</white>。続けるには入力：/protect public on {world} confirm"
+  switch-on: "<green>{world}の公開リージョンをオンにしました（{count}件）。"
+  switch-off: "<yellow>{world}の公開リージョンをオフにしました。エリア外はバニラ。"
+  reset: "<yellow>{world}の公開リージョンをリセットしました：オフ、設定なし。"
+  copied: "<green>{world}の設定を他の{count}ワールドにコピーしました。各スイッチは維持されます。"
+  usage: "<red>protect public [WORLD]、flag FLAG allow|deny|unset [WORLD]、off [WORLD]、on|reset|copy [WORLD] [confirm]、lists LIST add|remove|mode|clear ... [WORLD]、group NAME create|delete|permission|priority|right ... [WORLD] を使用"
+  group-changed: "<green>{world}の公開リージョン：グループ{group}を変更しました。"
+  label: "{world}の公開リージョン"
+  copy-skipped: "<yellow>公開リージョンがオンのためスキップ：{worlds}。コピーするには先にオフにしてください。"
+  deny-lists-only: "<red>公開リージョンは拒否リストのみです。"
+
+qol:
+  flight: "飛行の修復"
+  all-online: "オンライン全員"
+  flight-preview: "{taken}から飛行を外す。{recorded}にエリア飛行を記録。落下しうる人：{risk}。"
+  flight-confirm: "オンライン全員を修復するには /protect fixflight all-online confirm を実行。"
+  public-confirm: "対象ワールド：{worlds}。適用するには {command} を実行。"
+  disable: "このサーバーの全エリアと公開リージョンの保護を無効にしますか？"
+  requires-protection: "設定を保存しました。反映にはProtectを有効にしてください。"
+  hub: "ハブ（/vmenu）"
+  previous: "前のページ"
+  next: "次のページ"
+  search: "{list}を検索"
+  back: "戻る"
+  members: "メンバー"
+  list-moded: "クリックで項目を開く。Shiftクリックでリストモード切替。"
+
+access-expired: "期限切れ"
+access-summary: "一時アクセス：{grants}"
+grant-ended: "{area}：{group}経由のアクセスが期限切れになりました。"
+chat-muted: "ここでは受信チャットがミュートされています。"
+chat-resumed: "受信チャットが再び見えます。"
+target-unavailable: "{area}にテレポートできませんでした。"
+vanilla-spawn: "バニラはスポーン周囲{radius}ブロックも保護します。Protectで建築を管理するには server.properties の spawn-protection=0 にして再起動。"
+rule-denial: "{area}がこの操作をブロック：{action}。"
+border-position: "最寄りの端：X {x}、Y {y}、Z {z}（{distance}ブロック）。高さ：{height}。"
+legacy-flags: "Core {version}：他プラグインのフラグには Core 0.74.0 が必要です。"
+list-edit: "{area} / {list}：{change} {item}（{count}件）。"
+
+bypass-reminder-setting: "バイパス通知の間隔"
+bypass-reminder-description: "通知の間隔（秒）（0で無効）。"
+flight-log-setting: "原因不明の飛行を記録"
+flight-log-description: "参加時にエリア付与なしで飛べるプレイヤーを記録します。"
+flight-edge: "エリア飛行はこの境界の近くで終了します。"
+choose-building: "認可されたbuilderのみ許可するには名前の後に +build を付けます。名前のみならローカルの建築ルール。"
+location-example: "ここ、または world x y z"
+location-invalid: "この場所は保存できません。"
+
+limit-verified: "オフライン上限の最終確認：{time}"
+
+group-grant-input: "プレイヤーと任意の期間（例：Alex 2d、Alex forever）"
+batch-grant-input: "選択した全員の役割と期間（例：builder 2d、manager forever）"
+
+reload-accepted: "{file}を読み込みました。"
+reload-rejected: "{file}を拒否しました。"
+frozen-landscape: "無効化されたワールド変更：{flags}。"
+rename-permissions: "名前変更で次の権限ノードが変わります：{nodes}。"
+
+restore-priority: "種類の既定を使用（{priority}）"
+priority-right: "右クリックで{priority}に戻す。"

@@ -1,0 +1,1055 @@
+entry-sent: "<gray><white>{area}</white>의 입구로 이동했어요."
+access-left: "<gray><white>{area}</white> 접근 권한이 {time} 후 끝나요."
+protected: "<red>이 구역은 보호되고 있어요."
+entering: "<gray>입장: <white>{area}"
+entering-member: "<gray>입장: <white>{area}</white>, 여기서 건축할 수 있어요"
+leaving: "<gray>퇴장: <white>{area}"
+bypass-on: "<gold>우회 켜짐: 보호 구역에서 모든 것을 짓고 쓸 수 있어요. <gray>/protect bypass로 끌 수 있어요."
+bypass-off: "<green>우회 꺼짐: 보호 구역이 다시 적용돼요."
+bypass-reminder: "<gold>보호 우회가 켜져 있어요 <gray>(/protect bypass)"
+bypass-lost: "<red>권한이 회수되어 우회를 껐어요."
+no-permission: "<red>그건 할 수 없어요."
+players-only: "<red>플레이어만 할 수 있어요."
+feature-off: "<red>이 서버에서는 이 기능이 꺼져 있어요."
+unknown-area: "<red><white>{area}</white>라는 구역이 없어요."
+bad-name: "<red>구역 이름은 a~z, 0~9, _, -만 쓰고 최대 32자예요."
+exists: "<red><white>{area}</white> 구역은 이미 있어요."
+created: "<green>주변에 <white>{area}</white> 구역을 만들었어요. 반경 {radius}, 안전 구역 규칙."
+spawn-done: "<green>스폰을 보호해요: <white>{area}</white> 구역, {world}의 {x} {z} 중심 반경 {radius}."
+spawn-moved: "<green><white>{area}</white> 구역은 이제 {world}의 {x} {z} 중심 반경 {radius}예요. 플래그는 그대로예요."
+renamed: "<green><white>{area}</white> 구역의 이름이 <white>{name}</white>(으)로 바뀌었어요."
+menu-hint: "<gray>모든 기능은 메뉴에 있어요: <white>/protect</white>"
+console-help: "<gray>사용 가능한 콘솔 명령어예요. 꺾쇠는 필수, 대괄호는 선택 인자예요."
+number-range: "<red>{min}~{max} 사이의 정수를 쓰세요."
+config-broken: "<red>config.yml의 {where}에 YAML 오류가 있어요. 먼저 고치세요. 아무것도 쓰지 않았어요."
+switch-on: "<green>{switch} 켜짐."
+switch-off: "<yellow>{switch} 꺼짐."
+player-unknown: "<red><white>{player}</white> 플레이어는 이 서버에 접속한 적이 없어요."
+members-full: "<red>구역에는 최대 {max}명까지 넣을 수 있어요."
+member-added: "<green><white>{player}</white>은(는) 이제 <white>{area}</white>의 {role}예요."
+member-added-for: "<green><white>{player}</white>은(는) 이제 <white>{area}</white>의 {role}예요 ({time})."
+members-added: "<green>{count}명이 이제 <white>{area}</white>의 {role}예요."
+member-removed: "<yellow><white>{player}</white>을(를) <white>{area}</white>에서 뺐어요."
+member-not: "<red><white>{player}</white>은(는) <white>{area}</white>에 없어요."
+member-list: "<gold>{area}의 사람 ({count}):"
+member-list-empty: "<gray>{area}에 아직 아무도 없어요."
+member-line: "<white>{player}</white> <gray>{role}, {id}"
+member-usage: "<red>protect member AREA add PLAYER [builder|manager], protect member AREA remove PLAYER, protect member AREA list를 쓰세요"
+bad-role: "<red>역할은 builder 또는 manager예요."
+entry-denied: "<red><white>{area}</white>에 들어갈 수 없어요."
+exit-denied: "<red><white>{area}</white>에서 나갈 수 없어요."
+protected-move: "<red>이 구역에서는 허용되지 않아요."
+command-blocked: "<red><white>{command}</white> 명령어는 여기서 쓸 수 없어요."
+chat-denied: "<red>여기서는 채팅할 수 없어요."
+flag-set-for: "<green>{area}: {subject}의 {flag}은(는) {state}예요."
+bad-subject: "<red>-s members, -s non-members, -g GROUP, -p PLAYER 중 하나를 쓰세요."
+unknown-group: "<red><white>{group}</white>라는 그룹이 없어요."
+group-exists: "<red><white>{group}</white> 그룹은 이미 있어요."
+group-created: "<green><white>{group}</white> 그룹을 만들었어요. {node} 권한이 있는 플레이어가 속해요."
+group-deleted: "<yellow><white>{group}</white> 그룹을 삭제했어요."
+group-changed: "<green><white>{group}</white> 그룹을 바꿨어요."
+group-attached: "<green>{area}은(는) 이제 <white>{group}</white> 그룹을 써요."
+group-detached: "<yellow>{area}은(는) 더 이상 <white>{group}</white> 그룹을 쓰지 않아요."
+group-info: "<gold>{group}</gold> <gray>우선순위 {priority}, 권한 {node}, 메뉴 권한 {manage}, 플레이어: {players}, 권리: {rights}"
+group-usage: "<red>protect group NAME create|delete|priority|permission|add|remove|right|preset|manage|attach|detach|info를 쓰세요 (구역 전용 그룹은 AREA:NAME)"
+bad-group-preset: "<red>그룹 프리셋은 builder, visitor, manager예요."
+bad-node: "<red>권한 노드에는 글자, 숫자, 점, -, _를 쓸 수 있어요."
+unknown-rule: "<red>알 수 없는 값 플래그: {rule}"
+rule-long: "<red>{rule}: 최대 {allowed}자예요."
+rule-range: "<red>{rule}: {allowed}을(를) 쓰세요."
+rule-set: "<green>{area}: {rule}은(는) {value}예요."
+rule-cleared: "<green>{area}: {rule}은(는) 설정되지 않았어요."
+unknown-list: "<red>알 수 없는 목록: {list}"
+list-bad-item: "<red>{item}은(는) {list} 목록에 넣을 수 없어요."
+list-full: "<red>목록에는 최대 {max}개까지 넣을 수 있어요."
+list-changed: "<green>{area}: {list}은(는) 이제 {items}예요."
+list-mode-set: "<green>{area}: {list}은(는) {mode} 목록이에요."
+list-mode-usage: "<red>mode allow 또는 mode deny를 쓰세요 (block-place와 block-break만 모드가 있어요)."
+list-usage: "<red>protect lists AREA LIST add|remove ITEM, mode allow|deny, clear를 쓰세요."
+deleted: "<yellow><white>{area}</white> 구역을 삭제했어요."
+delete-confirm: "<yellow><white>{area}</white>을(를) 삭제하려면 입력: /protect delete {area} confirm"
+delete:
+  title: "구역 삭제"
+  question: "{area} 구역을 삭제할까요? 규칙이 바로 멈춰요."
+list-empty: "<gray>보호 구역이 아직 없어요. <white>/protect spawn</white>으로 스폰을 보호해요."
+list-header: "<gold>보호 구역 ({count}), 겹치면 먼저인 쪽이 이겨요:"
+list-line: "<white>{area}</white> <gray>{shape} r{radius}, {world}의 {x} {z}, 종류 {kind}, 우선순위 {priority}"
+info: "<gold>{area}</gold> <gray>{shape}, 반경 {radius}, 중심 {world}의 {x} {z}, 높이 {height}, 종류 {kind}, 우선순위 {priority}"
+info-flags: "<red>거부: <gray>{denied}<newline><green>허용: <gray>{allowed}"
+info-more: "<gray>내부에서 다른 플러그인에 맡김: {yield} · 난이도: {difficulty} · Core 리전: {id}"
+info-none: "<gray>보호 구역 안에 있지 않아요."
+height-none: "제한 없음"
+radius-set: "<green>{area}: 반경 {radius}."
+radius-range: "<red>반경은 0~{max}여야 해요."
+height-set: "<green>{area}: y {min}~y {max} 보호."
+height-off: "<green>{area}: 높이 제한 없음."
+height-usage: "<red>/protect height AREA MIN MAX 또는 /protect height AREA off를 쓰세요"
+center-set: "<green>{area}: 중심을 {x} {z}(으)로 옮겼어요."
+bad-shape: "<red>모양은 circle 또는 square예요."
+shape-set: "<green>{area}: 모양 {shape}."
+unknown-flag: "<red>알 수 없는 플래그: {flag}"
+bad-state: "<red>deny, allow, inherit 중 하나를 쓰세요."
+flag-set: "<green>{area}: {flag}은(는) {state}예요."
+unknown-preset: "<red>프리셋: {presets}"
+preset-set: "<green>{area}: {preset} 규칙을 설정했어요."
+bad-kind: "<red>종류는 spawn 또는 safe예요."
+kind-set: "<green>{area}: 종류 {kind}, 우선순위 {priority}."
+priority-set: "<green>{area}: 우선순위 {priority}."
+difficulty-set: "<green>{area}: 난이도 {value}."
+difficulty-off: "<green>{area}: 난이도가 설정되지 않았어요."
+difficulty-long: "<red>최대 48자예요."
+tp-done: "<gray>{area}의 중심으로 순간이동했어요."
+no-world: "<red>{world} 월드가 로드되지 않았어요."
+show-started: "<gray>{area}의 경계를 {seconds}초 동안 보여줘요."
+show-world: "<red>{area}은(는) {world} 월드에 있어요."
+reloaded: "<green>다시 불러왔어요: 구역 {count}개."
+reload-problems: "<red>areas.yml에 문제가 {count}개 있어요. 첫 번째: {first}. 고칠 때까지 아무것도 쓰지 않아요."
+fixflight-done: "<green>{count}명의 비행을 없앴어요: {players}. 공중에 있던 사람은 떨어져요."
+fixflight-recorded: "<yellow>{count}명이 비행을 주는 구역에 있어요: {players}. 거기서는 계속 날 수 있어요. 구역의 비행으로 처리되고 나가면 끝나요."
+fixflight-none: "<gray>고칠 게 없어요: 날 수 있는 사람은 모두 크리에이티브/관전 모드이거나 Vystorm Protect에서 받았어요."
+fixflight-offline: "<red>{player}은(는) 온라인이 아니에요."
+save-refused: "<red>저장하지 않았어요: {reason}"
+save-failed: "<red>저장에 실패했어요. 서버 로그를 확인하세요."
+not-a-number: "<red>정수가 아니에요."
+hint:
+  title: "아직 보호된 곳이 없어요"
+  text: "<gold>Vystorm Protect:</gold> <gray>아직 보호된 곳이 없어요."
+  spawn: "[스폰 보호, 반경 {radius}]"
+  spawn-hover: "월드 스폰 주변에 spawn 구역을 만들어요: 건축, PvP, 몬스터, 폭발 없음"
+  choose: "[반경 선택]"
+  choose-hover: "먼저 반경을 입력하세요"
+  later: "[나중에]"
+  later-hover: "다음 서버 시작까지 숨겨요"
+  open: "[/protect 열기]"
+  open-hover: "모든 구역을 만들고 관리하는 메뉴를 열어요"
+prompt:
+  spawn-title: "스폰 보호"
+  radius: "반경 (블록)"
+  group: "그룹 이름 (a-z, 0-9, _, -)"
+  new-name: "새 구역 이름 (a-z, 0-9, _, -) (r={radius})"
+  player: "플레이어 이름 또는 UUID"
+admin:
+  title: "보호 구역"
+  list: "구역 목록"
+  info: "구역 보기"
+  spawn: "스폰 보호"
+  bypass: "우회 켜기/끄기"
+  reload: "areas.yml 다시 불러오기"
+menu:
+  public:
+    row: "공개 리전"
+    deny-only: "거부 목록: 적힌 항목은 구역 밖에서 거부돼요."
+    badge-off: "꺼짐"
+    badge-ready: "꺼짐, {count}개 설정"
+    badge-on: "켜짐, {count}개 설정"
+    title: "공개 리전: {world}"
+    title-short: "공개 리전"
+    line: "이 월드의 모든 구역 밖에 적용돼요. 구역이 우선해요. 꺼져 있으면 아무것도 작동하지 않아요."
+    world: "월드"
+    switch: "스위치"
+    state-off: "꺼짐: 설정 없음, 구역 밖은 바닐라예요."
+    state-ready: "꺼짐: 설정 {count}개 준비됨, 아직 작동하지 않아요."
+    state-on: "켜짐: 설정 {count}개가 {world}의 모든 구역 밖에서 작동해요."
+    switch-on: "켜기"
+    on-desc: "아래 설정이 이 월드의 모든 구역 밖에서 작동하기 시작해요."
+    switch-off: "끄기"
+    off-desc: "구역 밖이 다시 바닐라가 돼요. 설정은 나중을 위해 남아요."
+    confirm-title: "공개 리전을 켤까요?"
+    confirm: "{world}의 모든 구역 밖에서 플레이어는 다음이 막혀요: {flags}. 관리자는 /protect bypass로 풀 수 있어요. 켤까요?"
+    blocks: "플레이어에게 막음: {flags}"
+    changed: "그사이 설정이 바뀌었어요. 다시 확인하고 한 번 더 켜세요."
+    copy: "모두에게 복사"
+    copy-desc: "공개 리전이 꺼진 다른 모든 월드에 플래그, 그룹, 목록을 복사해요. 켜진 월드는 건드리지 않아요."
+    copy-question: "{world}의 설정을 공개 리전이 꺼진 다른 모든 월드에 복사할까요? 켜진 월드는 그대로예요."
+    reset: "초기화"
+    reset-question: "{world}의 공개 리전을 초기화할까요? 꺼지고 모든 설정이 지워져요."
+    about: "작동 방식"
+    lists: "목록"
+    groups: "그룹"
+    subject-desc: "모두 또는 한 그룹 (그 권한이 있는 플레이어)."
+    unset: "설정 안 됨"
+    hidden: "여기서는 제공 안 함"
+    hidden-desc: "이 플래그는 경계가 필요해서 공개 리전에서는 제공되지 않아요: {flags}."
+    groups-desc: "그룹은 권한으로 작동해요. 노드가 있는 플레이어는 여기서 그룹의 플래그를 받아요. 사람, 관리자는 없어요."
+    group: "그룹 {group}"
+    group-permission-desc: "이 노드가 있는 플레이어가 그룹에 속해요 (기본값 vystormprotect.public.NAME)."
+    group-flags: "그룹의 플래그"
+    chest-group: "권한: {node}, 플래그 {count}개 설정"
+    click-group: "클릭: 플래그. 우클릭: 권한. Shift+우클릭: 삭제."
+    falls-through: "{world}의 공개 리전으로 넘어가요: {flags}"
+  radius-cap: "내 최대 반경: {max} ({source})"
+  overlaps: "겹침"
+  overlaps-none: "이 구역은 다른 구역과 겹치지 않아요."
+  overlap-wins: "{area}: 거기서는 이 구역이 이겨요 ({reason})"
+  overlap-loses: "거기서는 {area}이(가) 이겨요 ({reason})"
+  overlaps-rule: "구역이 겹치면 우선순위가 높은 쪽, 그다음 오래된 구역이 이겨요. 크기는 상관없어요."
+  overlaps-admin: "구역이 겹치면 우선순위가 높은 쪽, 그다음 오래된 구역이 이겨요. 위에서 우선순위를 바꾸면 달라져요."
+  title: "보호 구역"
+  entry: "스폰 및 구역 보호"
+  subtitle: "구역 {count}개"
+  areas: "구역"
+  none: "아직 구역이 없어요."
+  area-line: "{shape}, 반경 {radius}, {world}의 {x} {z}, 종류 {kind}"
+  area-title: "구역 {area}"
+  area-short: "{shape} r{radius}, {world}, {kind}"
+  here: "현재 위치"
+  tools: "새로 만들기"
+  hint-spawn: "스폰 보호, 반경 {radius}"
+  hint-choose: "반경 선택"
+  hint-later: "나중에"
+  reload: "다시 불러오기"
+  reload-desc: "config.yml과 areas.yml을 다시 읽어요 (직접 편집한 뒤 등)"
+  new: "여기에 새 구역"
+  new-desc: "내 위치 주변, 반경 {radius}, 안전 구역 규칙. 이름은 직접 정해요"
+  spawn: "스폰 보호"
+  pick: "왼쪽에서 구역을 고르세요."
+  pick-new: "왼쪽에서 구역을 고르거나 여기에 새 구역으로 만드세요."
+  plugin: "플러그인"
+  tab:
+    settings: "설정"
+    flags: "플래그"
+    people: "사람 ({count})"
+    more: "더 보기"
+    rules: "규칙"
+    hub: "허브"
+  rename: "이름"
+  people: "사람 ({count})"
+  people-none: "아직 아무도 없어요. builder는 건축할 수 있고 manager는 이 구역도 바꿀 수 있어요."
+  remove: "{player} 빼기"
+  remove-title: "사람 빼기"
+  remove-question: "{player}을(를) {area}에서 뺄까요?"
+  add: "플레이어 추가"
+  add-builder: "클릭: builder로 추가"
+  add-name: "이름 입력"
+  add-name-desc: "이 서버에 접속한 적이 있으면 오프라인 플레이어도 가능해요"
+  add-pick: "플레이어 추가"
+  add-pick-desc: "온라인, 근처, 최근에 본 플레이어에서 고르거나 이름을 검색하세요 (접속한 적이 있으면 오프라인도 가능)"
+  add-pick-title: "사람 추가"
+  add-pick-sub: "이 구역의 builder가 돼요"
+  add-pick-confirm: "추가"
+  click-member: "좌클릭: builder/manager, 우클릭: 빼기"
+  name-here: "{area} (현재 위치)"
+  add-quick: "이 구역에 플레이어 추가"
+  add-quick-label: "+"
+  flags-for: "플래그 대상"
+  subject: "대상"
+  subject-desc: "모두, 구역 구성원, 그 밖의 모두, 한 그룹 또는 한 플레이어"
+  filter: "플래그 찾기"
+  filter-hint: "이름 일부"
+  global-note: "전역 그룹은 그것을 쓰는 모든 구역에서 같은 권리를 가져요."
+  plugins-section: "플러그인: {plugin}"
+  plugins-locked: "다른 플러그인의 플래그는 여기서 바꿀 수 없어요."
+  plugins-tile: "다른 플러그인"
+  plugins-tile-none: "Protect 플래그"
+  click-cycle-plugin: "클릭: 다음 플러그인, 우클릭: 뒤로"
+  values: "값"
+  not-set: "설정 안 됨"
+  list-mode: "목록 종류"
+  list-allow: "건축이 거부되는 곳에서도 허용"
+  list-deny: "건축이 허용되는 곳에서도 거부"
+  list-remove: "{item} 삭제"
+  list-add: "항목 추가"
+  list-remove-prompt: "삭제할 항목"
+  list-add-hint:
+    material: "블록이나 아이템, 예: stone"
+    effect: "효과, 예: speed 또는 speed:2"
+    command: "슬래시 없는 명령어, 예: home"
+    entity: "몹 종류, 예: zombie"
+    reason: "스폰 이유, 예: natural"
+  groups-area: "그룹"
+  groups-global: "모든 구역용 그룹"
+  groups-global-desc: "구역의 사람 부분에서 써요. 그룹 권한이 있는 사람은 모두 속해요."
+  group: "그룹 {group} ({count}명)"
+  group-builtin: "{group} ({count}명)"
+  group-one: "그룹 {group} (1명)"
+  group-builtin-one: "{group} (1명)"
+  group-custom: "사용자 지정"
+  group-new: "새 그룹"
+  group-new-desc: "자체 플레이어, 권한, 권리가 있는 그룹"
+  group-priority: "우선순위"
+  group-priority-desc: "여러 그룹에 속하면 우선순위가 높은 쪽이 정해요. 같으면 거부가 이겨요"
+  group-permission: "권한"
+  group-permission-none: "없음: 여기서 추가한 플레이어만"
+  group-permission-desc: "이 권한이 있는 사람은 모두 그룹에 속해요 (권한 플러그인의 등급)"
+  group-preset: "권리 설정"
+  group-add: "플레이어 추가"
+  group-delete: "그룹 삭제"
+  group-delete-question: "{group} 그룹을 삭제할까요? 구성원은 그 권리를 잃어요."
+  attach: "{group} 그룹 사용"
+  attach-desc: "전역 그룹의 권리가 이 구역에 적용돼요"
+  global-priority: "{group}: 우선순위"
+  global-permission: "{group}: 권한"
+  global-preset: "{group}: 권리 설정"
+  global-add: "{group}: 플레이어 추가 ({count})"
+  global-remove: "{group}: {player} 빼기"
+  global-delete: "{group} 그룹 삭제"
+  chest-group: "{count}명, 권한 {node}, 우선순위 {priority}"
+  chest-global: "전역: {count}명, 권한 {node}, 우선순위 {priority}"
+  chest-group-one: "1명, 권한 {node}, 우선순위 {priority}"
+  chest-global-one: "전역: 1명, 권한 {node}, 우선순위 {priority}"
+  click-group: "좌: 플래그, 우: 플레이어 추가, Shift+우: 삭제"
+  click-group-fixed: "좌: 플래그, 우: 플레이어 추가"
+  click-cycle-subject: "좌클릭: 다음, 우클릭: 뒤로"
+  click-rule: "좌클릭: 값 입력, 우클릭: 지우기"
+  click-list: "좌클릭: 추가, 우클릭: 삭제"
+  click-list-moded: "좌클릭: 추가, 우클릭: 삭제, Shift+클릭: 허용/거부 목록"
+  new-name-hint: "a-z, 0-9, _, -"
+  bypass: "내 우회"
+  bypass-desc: "보호 구역에서 모든 것을 짓고 써요"
+  not-saved: "저장하지 않았어요. 채팅을 확인하세요."
+  close: "닫기"
+  is-on: "켜짐"
+  is-off: "꺼짐"
+  size: "모양과 크기"
+  shape: "모양"
+  radius: "반경"
+  radius-exact: "정확한 반경"
+  centre: "중심을 내 위치로"
+  centre-now: "지금 {world}의 {x} {z}"
+  height: "높이 제한"
+  height-desc: "두 높이 사이만 보호해요"
+  min-y: "최저 y"
+  max-y: "최고 y"
+  others: "다른 플러그인용"
+  kind: "리전 종류"
+  kind-desc: "다른 Vystorm 플러그인은 spawn과 safe 구역을 보호 구역으로 봐요"
+  priority: "우선순위"
+  priority-desc: "구역이 겹치면 우선순위가 높은 쪽, 그다음 작은 구역이 이겨요"
+  yield: "Estates 구획이 내부를 정해요"
+  yield-desc: "Vystorm Estates의 구획 안에서는 구획 규칙이 플레이어에게 적용돼요"
+  difficulty: "난이도 프로필"
+  difficulty-hint: "Vystorm Difficulty용, 예: peaceful-zone"
+  actions: "동작"
+  preset: "프리셋"
+  preset-apply: "프리셋 {preset} 적용"
+  preset-confirm-title: "프리셋 적용"
+  preset-confirm: "{area}의 모든 플래그를 {preset} 프리셋으로 바꿀까요?"
+  tp: "중심으로 순간이동"
+  show: "경계 표시 (파티클)"
+  delete: "구역 삭제"
+  click-open: "클릭: 열기"
+  click-switch: "클릭: 전환"
+  click-step: "좌클릭 +8, 우클릭 -8"
+  click-type: "클릭: 값 입력"
+  click-cycle: "좌클릭: 거부, 허용, 상속, 우클릭: 뒤로"
+  follows: "설정 안 됨: {parent}을(를) 따라요."
+  desc-follows: "{desc}. {follows}"
+  place-now: "{rule}: {place}"
+  place-here: "{rule}: 내 위치로 설정"
+  place-clear: "{rule}: 지우기"
+  click-place: "좌클릭: 내 위치로 설정, 우클릭: 지우기"
+  access: "{player}의 접근"
+  access-left: "{time} 후 끝남"
+  access-desc: "그 사람이 구역에 머무는 기간. 끝난 접근은 더 이상 세지 않아요"
+  click-access: "Shift+좌클릭: 제거할 때까지, 1시간, 1일, 7일"
+role:
+  builder: "builder"
+  manager: "manager"
+role-desc:
+  builder: "builder 기본 권리에는 건축, 상호작용, 구역 비행이 포함돼요. 월드 규칙은 계속 적용돼요."
+  manager: "builder이며, 이 구역과 사람도 바꿀 수 있어요"
+shape:
+  circle: "원"
+  square: "사각형"
+kind:
+  spawn: "spawn (우선순위 1000)"
+  safe: "safe (우선순위 950)"
+preset:
+  safe-growth: "자연 성장이 있는 안전 구역"
+  spawn: "spawn"
+  safe: "안전 구역"
+  market: "시장"
+  arena: "경기장"
+state:
+  deny: "거부"
+  allow: "허용"
+  inherit: "상속"
+group:
+  building: "건축"
+  interaction: "상호작용"
+  combat: "전투"
+  mobs: "몹"
+  environment: "환경"
+  movement: "이동"
+  messages: "메시지"
+  player: "플레이어"
+  items: "아이템"
+  creatures: "동물과 주민"
+  world: "월드와 자연"
+flag:
+  end-crystals: "엔드 수정"
+  build: "설치와 파괴"
+  crop-trample: "작물 밟기"
+  vehicles-break: "보트와 광산 수레 파괴"
+  interact-containers: "보관함 열기"
+  interact-doors: "문과 울타리 문 사용"
+  interact-buttons: "버튼과 압력판 사용"
+  interact-redstone: "레버와 레드스톤 사용"
+  use-items: "불, 뼛가루, 알, 거치대, 수정 사용"
+  frames-stands: "아이템 액자와 갑옷 거치대"
+  item-drop: "아이템 버리기"
+  item-pickup: "아이템 줍기"
+  pvp: "PvP"
+  damage: "플레이어 피해"
+  animals-hurt: "동물 공격"
+  hunger: "배고픔"
+  monster-spawn: "몬스터 생성"
+  entity-grief: "몹이 블록 변경"
+  explosions-blocks: "폭발이 블록 파괴"
+  fire: "불 번짐과 연소"
+  fluid-inflow: "물과 용암 유입"
+  pistons-cross: "피스톤이 경계를 넘어 밀기"
+  dispense-in: "발사기가 안쪽으로 발사"
+  hopper-out: "호퍼가 아이템을 밖으로 빼기"
+  portals-create: "포탈 생성"
+  leaf-decay: "잎 시들기"
+  winter: "겨울 눈 (Vystorm Winter)"
+  elytra: "겉날개로 날기"
+  pearls: "엔더 진주"
+  entry-messages: "입장 및 퇴장 메시지"
+  entry: "구역 입장"
+  exit: "구역 퇴장"
+  entry-vehicle: "탈것을 타고 입장"
+  exit-vehicle: "탈것을 타고 퇴장"
+  entry-teleport: "안으로 순간이동"
+  exit-teleport: "밖으로 순간이동"
+  chorus-fruit: "후렴과 순간이동"
+  flight: "비행"
+  riptide: "급류 삼지창"
+  vehicle-place: "보트와 광산 수레 놓기"
+  mount: "탈것과 동물 타기"
+  fall-damage: "낙하 피해"
+  invincible: "무적"
+  keep-inventory: "죽어도 인벤토리 유지"
+  keep-xp: "죽어도 레벨 유지"
+  chat-send: "채팅 보내기"
+  chat-receive: "채팅 읽기"
+  bucket-fill: "양동이 채우기"
+  bucket-empty: "양동이 비우기"
+  workstations: "작업 블록"
+  anvil: "모루"
+  enchanting-table: "마법 부여대"
+  crafting-table: "제작대"
+  brewing-stand: "양조기"
+  furnaces: "화로"
+  lectern-take: "독서대에서 책 가져가기"
+  respawn-anchor: "리스폰 정박기"
+  ender-chest: "엔더 상자"
+  bed: "침대"
+  spawn-eggs: "생성 알"
+  bone-meal: "뼛가루"
+  flint-and-steel: "부싯돌과 부시"
+  fire-charge: "화염구"
+  frame-rotate: "액자 속 아이템 돌리기"
+  armor-stand-use: "갑옷 거치대 입히기"
+  fireworks: "폭죽"
+  throw-items: "아이템 던지기"
+  fishing: "낚시"
+  villager-trading: "주민과 거래"
+  shearing: "털 깎기"
+  milking: "우유 짜기"
+  leash: "끈"
+  name-tag: "이름표"
+  hurt-villagers: "주민 공격"
+  hurt-monsters: "몬스터 공격"
+  hurt-golems: "골렘 공격"
+  phantom-spawn: "팬텀 생성"
+  patrol-spawn: "순찰대 생성"
+  animal-spawn: "동물 생성"
+  trader-spawn: "떠돌이 상인 등장"
+  raids: "습격"
+  creeper-blocks: "크리퍼가 블록 파괴"
+  enderman-pickup: "엔더맨이 블록 이동"
+  wither-blocks: "위더가 블록 파괴"
+  ghast-blocks: "가스트 화염구가 블록 파괴"
+  dragon-blocks: "드래곤이 블록 파괴"
+  ravager-blocks: "파괴수가 식물 파괴"
+  zombie-doors: "좀비가 문 파괴"
+  silverfish-blocks: "블록 속 좀벌레"
+  snow-golem-trail: "눈 골렘 흔적"
+  mob-pickup: "몹이 아이템 줍기"
+  villager-farming: "주민 농사"
+  sheep-eat-grass: "양이 풀 먹기"
+  tnt: "TNT"
+  lava-fire: "용암 점화"
+  lightning-fire: "번개 점화"
+  lightning: "번개 내리침"
+  portal-use: "포탈 이동"
+  falling-blocks-in: "낙하 블록 유입"
+  growth-in: "나무 성장 유입"
+  sponges-in: "스펀지 유입"
+  dragon-egg: "드래곤 알 이동"
+  ice-form: "얼음 생성"
+  ice-melt: "얼음 녹기"
+  snow-form: "눈 쌓임"
+  snow-melt: "눈 녹기"
+  frost-walker: "차가운 걸음"
+  grass-spread: "풀 번짐"
+  mycelium-spread: "균사체 번짐"
+  vine-spread: "덩굴 성장"
+  sculk-spread: "스컬크 번짐"
+  mushroom-spread: "버섯 번짐"
+  crop-growth: "식물 성장"
+  coral-death: "산호 죽음"
+  block-fade: "다른 블록 변화"
+flag-desc:
+  end-crystals: "엔드 수정 폭발: 여기서는 아무도 터뜨릴 수 없고, 폭발해도 블록이 부서지지 않아요"
+  build: "설치, 파괴, 양동이, 표지판, 그림, 아이템 액자"
+  crop-trample: "플레이어와 몹이 경작지와 알을 밟기"
+  vehicles-break: "플레이어가 보트와 광산 수레를 부수기"
+  interact-containers: "상자, 통, 화로, 호퍼, 화분, 독서대 등"
+  interact-doors: "문, 다락문, 울타리 문"
+  interact-buttons: "버튼과 압력판"
+  interact-redstone: "레버, 리피터, 비교기, 노트 블록"
+  use-items: "부싯돌과 부시, 화염구, 뼛가루, 생성 알, 갑옷 거치대, 엔드 수정"
+  frames-stands: "액자 속 아이템 돌리기/꺼내기, 갑옷 거치대 변경"
+  item-drop: "플레이어가 아이템을 버리기"
+  item-pickup: "플레이어가 아이템을 줍기"
+  pvp: "플레이어가 플레이어를 공격 (회복 물약은 작동)"
+  damage: "낙하, 몹 등 플레이어 피해 (PvP 제외)"
+  animals-hurt: "플레이어가 동물과 주민을 공격"
+  hunger: "배고픔 막대가 줄어듦"
+  monster-spawn: "적대적 몹 생성 (명령어 제외)"
+  entity-grief: "엔더맨, 위더, 문의 좀비 등 몹이 블록을 바꿈"
+  explosions-blocks: "안쪽 블록은 유지돼요. 바깥에서는 폭발이 여전히 블록을 부숴요"
+  fire: "불이 번지고 블록이 타고 불이 붙음"
+  fluid-inflow: "바깥의 물과 용암이 안으로 흐름"
+  pistons-cross: "바깥 피스톤이 안쪽 블록을 움직임 (또는 반대)"
+  dispense-in: "바깥 발사기가 안쪽을 향함"
+  hopper-out: "바깥 호퍼가 안쪽 아이템을 빼감"
+  portals-create: "네더 차원문이 안쪽에 생성됨"
+  leaf-decay: "잎이 시듦"
+  winter: "허용하면 Vystorm Winter가 여기에 눈을 쌓아요"
+  elytra: "활공 시작"
+  pearls: "여기에 떨어지거나 여기서 던진 엔더 진주"
+  entry-messages: "입장과 퇴장 때 액션바 문구"
+  entry: "거부하면 순간이동할 때도 경계 밖으로 되돌려요"
+  exit: "거부하면 순간이동할 때도 안으로 되돌려요"
+  entry-vehicle: "거부하면 경계에서 탈것에서 내리게 해요"
+  exit-vehicle: "거부하면 경계에서 탈것에서 내리게 해요"
+  entry-teleport: "거부하면 구역으로 가는 모든 순간이동을 막아요"
+  exit-teleport: "거부하면 구역에서 나가는 모든 순간이동을 막아요"
+  chorus-fruit: "거부하면 구역 안팎의 후렴과 순간이동을 막아요"
+  flight: "허용하면 여기서 날 수 있어요 (거부: 꺼짐, 바닐라처럼)"
+  riptide: "거부하면 급류 발사를 막아요"
+  vehicle-place: "보트와 광산 수레 놓기"
+  mount: "보트, 광산 수레, 말 등 탈것 타기"
+  fall-damage: "거부: 여기서는 낙하 피해 없음"
+  invincible: "허용: 여기서는 피해를 전혀 받지 않아요 (거부: 꺼짐)"
+  keep-inventory: "허용: 여기서 죽은 플레이어는 아이템을 유지해요 (거부: 꺼짐)"
+  keep-xp: "허용: 여기서 죽은 플레이어는 레벨을 유지해요 (거부: 꺼짐)"
+  chat-send: "거부: 여기서는 채팅을 쓸 수 없어요"
+  chat-receive: "거부: 여기서는 다른 사람의 채팅이 보이지 않아요"
+  bucket-fill: "양동이로 물, 용암, 가루눈 뜨기"
+  bucket-empty: "양동이에서 물이나 용암 붓기"
+  workstations: "모루, 마법 부여대, 제작대, 양조기, 화로, 숫돌, 석재 절단기, 베틀, 지도 제작대, 대장장이 작업대"
+  anvil: "모루 사용"
+  enchanting-table: "마법 부여대 사용"
+  crafting-table: "제작대 사용"
+  brewing-stand: "양조기 사용"
+  furnaces: "화로, 용광로, 훈연기 사용"
+  lectern-take: "독서대에서 책 가져가기. 읽는 건 보관함 열기로 쳐요"
+  respawn-anchor: "리스폰 정박기 충전과 사용"
+  ender-chest: "엔더 상자 열기 (spawn 프리셋에서는 허용)"
+  bed: "침대에서 자고 스폰 지점 설정 (허용)"
+  spawn-eggs: "생성 알 사용"
+  bone-meal: "블록에 뼛가루 사용"
+  flint-and-steel: "부싯돌과 부시로 불 붙이기"
+  fire-charge: "화염구 사용"
+  frame-rotate: "채워진 아이템 액자의 아이템 돌리기"
+  armor-stand-use: "갑옷 거치대에 물건 입히기/벗기기"
+  fireworks: "로켓 발사, 겉날개 가속 포함 (허용)"
+  throw-items: "눈덩이, 알, 물약, 삼지창, 경험치 병, 바람 충격구 던지기 (허용)"
+  fishing: "낚싯대 던지기와 몹 끌어당기기 (허용)"
+  villager-trading: "주민과 떠돌이 상인 거래 열기 (허용)"
+  shearing: "양, 무시룸 등 털 깎기"
+  milking: "양동이로 소와 염소 우유 짜기"
+  leash: "몹에게 끈 달기/풀기"
+  name-tag: "이름표로 몹 이름 짓기"
+  hurt-villagers: "플레이어가 주민과 떠돌이 상인을 공격"
+  hurt-monsters: "플레이어가 적대적 몹을 공격 (허용)"
+  hurt-golems: "플레이어가 철, 눈, 구리 골렘을 공격"
+  phantom-spawn: "잠자지 않은 플레이어 위에 팬텀 등장"
+  patrol-spawn: "약탈자 순찰대 등장"
+  animal-spawn: "동물이 저절로 생성 (허용)"
+  trader-spawn: "떠돌이 상인과 라마 등장"
+  raids: "여기서 습격 시작"
+  creeper-blocks: "크리퍼 폭발이 블록 파괴. explosions-blocks로도 막혀요"
+  enderman-pickup: "엔더맨이 블록을 가져가고 놓음"
+  wither-blocks: "위더와 그 해골이 블록 파괴"
+  ghast-blocks: "가스트 화염구가 블록 파괴"
+  dragon-blocks: "엔더 드래곤이 블록을 뚫고 날기"
+  ravager-blocks: "파괴수가 잎과 작물을 짓밟기"
+  zombie-doors: "좀비와 변호인이 문 파괴"
+  silverfish-blocks: "좀벌레가 블록에 숨었다 튀어나옴"
+  snow-golem-trail: "눈 골렘이 눈을 남김"
+  mob-pickup: "여우, 주민, 좀비, 피글린, 알레이가 아이템 줍기"
+  villager-farming: "농부 주민이 수확하고 심기"
+  sheep-eat-grass: "양이 풀을 흙으로 바꾸기"
+  tnt: "TNT와 TNT 광산 수레가 블록 파괴. 안쪽에서는 TNT에 불을 붙일 수 없어요"
+  lava-fire: "용암이 옆 블록에 불 붙이기"
+  lightning-fire: "번개 친 곳에 불"
+  lightning: "뇌우와 번개 삼지창의 번개. 명령어로는 여전히 쳐요"
+  portal-use: "여기서 네더/엔드 차원문 통과, 여기로 도착 (허용)"
+  falling-blocks-in: "바깥에서 떨어지기 시작한 모래, 자갈, 모루 등이 안에 착지"
+  growth-in: "바깥에서 자란 나무와 거대 버섯이 안에 블록을 놓음"
+  sponges-in: "바깥 스펀지가 안쪽 물을 흡수"
+  dragon-egg: "클릭하면 드래곤 알이 튀어 감"
+  ice-form: "추위에 물이 얼음"
+  ice-melt: "빛 근처에서 얼음이 녹음"
+  snow-form: "눈이 오는 동안 쌓임. Vystorm Winter는 자체 플래그 winter가 있어요"
+  snow-melt: "빛 근처에서 눈층이 녹음"
+  frost-walker: "차가운 걸음 장화가 물을 얼림"
+  grass-spread: "흙 위로 풀이 자람"
+  mycelium-spread: "흙 위로 균사체가 자람"
+  vine-spread: "덩굴, 동굴 덩굴, 늘어진/휘어진 덩굴, 발광 이끼 번짐"
+  sculk-spread: "스컬크 촉매가 스컬크를 퍼뜨림"
+  mushroom-spread: "작은 버섯 번짐"
+  crop-growth: "작물, 줄기, 사탕수수, 선인장, 열매, 켈프, 대나무 성장"
+  coral-death: "산호가 마르고 죽음"
+  block-fade: "경작지가 마르고, 블록 아래 풀과 균사체가 흙으로 변함"
+rule:
+  display-name: "표시 이름"
+  greeting: "환영 메시지"
+  farewell: "작별 메시지"
+  message-where: "환영/작별 표시 위치"
+  game-mode: "내부 게임 모드"
+  heal-amount: "회복: 양"
+  heal-every: "회복: 몇 초마다"
+  heal-min: "회복: 최소값"
+  heal-max: "회복: 최대값"
+  feed-amount: "배고픔 채우기: 양"
+  feed-every: "배고픔 채우기: 몇 초마다"
+  feed-min: "배고픔 채우기: 최소값"
+  feed-max: "배고픔 채우기: 최대값"
+  time-lock: "내부 플레이어의 시간"
+  weather-lock: "내부 플레이어의 날씨"
+  walk-speed: "걷는 속도"
+  respawn-location: "리스폰 지점"
+  entry-target: "입장 지점"
+rule-desc:
+  display-name: "플레이어가 경계를 넘을 때 보이는 이름"
+  greeting: "플레이어가 들어올 때 보이는 문구"
+  farewell: "플레이어가 나갈 때 보이는 문구"
+  message-where: "채팅, 액션바, 제목"
+  game-mode: "내부에서는 이 게임 모드, 밖에서는 원래 모드로 돌아와요"
+  heal-amount: "한 번에 체력 점수, 음수는 피해 (2 = 하트 1개)"
+  heal-every: "두 번 사이의 초 (1~3600)"
+  heal-min: "여기서 피해가 멈춰요 (0~20)"
+  heal-max: "여기서 회복이 멈춰요 (1~20)"
+  feed-amount: "한 번에 음식 점수, 음수는 배고파짐"
+  feed-every: "두 번 사이의 초 (1~3600)"
+  feed-min: "여기서 배고파짐이 멈춰요 (0~20)"
+  feed-max: "여기서 채우기가 멈춰요 (1~20)"
+  time-lock: "0~24000 (6000 정오, 18000 자정), 플레이어에게 보이는 것만"
+  weather-lock: "플레이어에게 보이는 것만"
+  walk-speed: "0~1, 바닐라는 0.2"
+  respawn-location: "내부에서 죽은 플레이어는 여기서 부활해요. 침대나 리스폰 정박기가 있으면 제외"
+  entry-target: "들어온 플레이어는 이 장소로 이동해요"
+choice:
+  chat: "채팅"
+  actionbar: "액션바"
+  title: "제목"
+  survival: "서바이벌"
+  creative: "크리에이티브"
+  adventure: "모험"
+  spectator: "관전"
+  clear: "맑음"
+  rain: "비"
+list:
+  block-place: "설치할 블록"
+  block-break: "파괴할 블록"
+  item-use: "쓸 수 없는 아이템"
+  effects: "내부 효과"
+  commands-blocked: "막힌 명령어"
+  commands-allowed: "이 명령어만"
+  spawn-types: "몹 종류"
+  spawn-reasons: "스폰 이유"
+list-desc:
+  block-place: "허용 목록은 건축이 거부되는 곳에서도 설치할 수 있게 하고, 거부 목록은 막아요"
+  block-break: "허용 목록은 건축이 거부되는 곳에서도 파괴할 수 있게 하고, 거부 목록은 막아요"
+  item-use: "이 아이템으로 우클릭해도 여기서는 아무 일도 없어요"
+  effects: "내부에 있는 동안 이 효과를 받아요"
+  commands-blocked: "이 명령어는 여기서 작동하지 않아요"
+  commands-allowed: "비어 있지 않으면 여기서는 이 명령어만 작동해요 (그리고 /protect)"
+  spawn-types: "거부 목록: 이 몹은 여기서 생성되지 않아요. 허용 목록: 생성 플래그가 거부여도 생성돼요"
+  spawn-reasons: "이유별로도 같아요, 예: natural, breeding, spawner. 명령어, 플러그인, 생성 알은 막지 않아요"
+subject:
+  everyone: "모두"
+  members: "구역 구성원"
+  non-members: "그 밖의 모두"
+  group: "그룹 {group}"
+  global: "전역 그룹 {group}"
+  player: "플레이어 {player}"
+group-preset:
+  build-only: "건축과 상호작용"
+  builder: "builder (모든 플레이어 플래그 허용)"
+  visitor: "visitor (문과 버튼)"
+  manager: "manager (builder이며 구역 변경 가능)"
+switches:
+  protection: "플러그인 전체: 구역은 플래그대로 거부해요"
+  messages: "액션바의 입장/퇴장 메시지"
+  border: "파티클 경계 미리보기"
+  first-run-hint: "구역이 없을 때 접속 후 관리자 힌트"
+  deny-message: "무언가 거부될 때 액션바 메시지"
+switch-names:
+  protection: "구역 보호"
+  messages: "입장 메시지"
+  border: "경계 미리보기"
+  first-run-hint: "첫 실행 힌트"
+  deny-message: "거부 메시지"
+placeholder:
+  area: "플레이어가 있는 보호 구역의 이름"
+  area_id: "그 구역의 Core 리전 ID"
+  pvp: "true 또는 false: 플레이어가 있는 곳의 PvP"
+  count: "보호 구역 수"
+commands:
+  protect:
+    description: "보호 구역: 스폰 보호 등"
+    aliases: []
+    sub:
+      public:
+        name: public
+        aliases: []
+        description: "월드의 공개 리전 (모든 구역 밖)"
+        args:
+          world: WORLD
+        sub:
+          "flag":
+            name: "flag"
+            aliases: []
+            description: "공개 리전의 플래그 설정"
+            args:
+              flag: FLAG
+              state: STATE
+              world: WORLD
+          "on":
+            name: "on"
+            aliases: []
+            description: "공개 리전 켜기"
+            args:
+              world: WORLD
+              confirm: confirm
+          "off":
+            name: "off"
+            aliases: []
+            description: "공개 리전 끄기"
+            args:
+              world: WORLD
+          "reset":
+            name: "reset"
+            aliases: []
+            description: "끄고 모든 설정 지우기"
+            args:
+              world: WORLD
+              confirm: confirm
+          "copy":
+            name: "copy"
+            aliases: []
+            description: "설정을 다른 모든 월드에 복사"
+            args:
+              world: WORLD
+              confirm: confirm
+          "lists":
+            name: "lists"
+            aliases: []
+            description: "공개 리전의 목록 변경"
+            args:
+              list: LIST
+              action: ACTION
+              first: VALUE
+              second: VALUE
+          "group":
+            name: "group"
+            aliases: []
+            description: "공개 리전의 그룹 (권한 기반)"
+            args:
+              group: GROUP
+              action: ACTION
+              first: VALUE
+              second: VALUE
+              third: VALUE
+      spawn:
+        name: spawn
+        aliases: []
+        description: "월드 스폰 보호"
+        args:
+          radius: RADIUS
+      create:
+        name: create
+        aliases: []
+        description: "주변에 구역 만들기"
+        args:
+          name: NAME
+          radius: RADIUS
+      list:
+        name: list
+        aliases: []
+        description: "구역 목록"
+      info:
+        name: info
+        aliases: []
+        description: "구역 보기 (또는 지금 있는 구역)"
+        args:
+          area: AREA
+      radius:
+        name: radius
+        aliases: []
+        description: "반경 설정"
+        args:
+          area: AREA
+          radius: RADIUS
+      height:
+        name: height
+        aliases: []
+        description: "높이 제한 설정 (또는 off)"
+        args:
+          area: AREA
+          min: MIN
+          max: MAX
+      center:
+        name: center
+        aliases: []
+        description: "중심을 내 위치로 옮기기"
+        args:
+          area: AREA
+      shape:
+        name: shape
+        aliases: []
+        description: "원 또는 사각형"
+        args:
+          area: AREA
+          shape: SHAPE
+      flag:
+        name: flag
+        aliases: []
+        description: "플래그를 deny, allow, inherit로 설정"
+        args:
+          area: AREA
+          flag: FLAG
+          state: STATE
+          for: FOR
+          who: WHO
+      preset:
+        name: preset
+        aliases: []
+        description: "프리셋으로 모든 플래그 설정"
+        args:
+          area: AREA
+          preset: PRESET
+      kind:
+        name: kind
+        aliases: []
+        description: "다른 플러그인용 리전 종류: spawn 또는 safe"
+        args:
+          area: AREA
+          kind: KIND
+      priority:
+        name: priority
+        aliases: []
+        description: "구역이 겹칠 때의 우선순위"
+        args:
+          area: AREA
+          priority: PRIORITY
+      difficulty:
+        name: difficulty
+        aliases: []
+        description: "Vystorm Difficulty용 난이도 프로필 (또는 off)"
+        args:
+          area: AREA
+          value: VALUE
+      tp:
+        name: tp
+        aliases: []
+        description: "중심으로 순간이동"
+        args:
+          area: AREA
+      delete:
+        name: delete
+        aliases: []
+        description: "구역 삭제"
+        args:
+          area: AREA
+          confirm: confirm
+      show:
+        name: show
+        aliases: []
+        description: "파티클로 경계 보기"
+        args:
+          area: AREA
+      rename:
+        name: rename
+        aliases: []
+        description: "구역 이름 바꾸기"
+        args:
+          area: AREA
+          new: NEW
+      member:
+        name: member
+        aliases: []
+        description: "구역의 사람 추가, 빼기, 목록"
+        args:
+          area: AREA
+          action: ACTION
+          player: PLAYER
+          role: ROLE
+          time: "TIME"
+      group:
+        name: group
+        aliases: []
+        description: "그룹: 만들기, 플레이어, 권한, 권리, 구역에 연결"
+        args:
+          group: GROUP
+          action: ACTION
+          first: VALUE
+          second: VALUE
+      value:
+        name: value
+        aliases: []
+        description: "구역의 값 플래그 설정 (환영, 회복, 게임 모드 ...)"
+        args:
+          area: AREA
+          rule: RULE
+          value: VALUE
+      lists:
+        name: lists
+        aliases: []
+        description: "구역의 목록 플래그 변경 (블록, 아이템, 효과, 명령어)"
+        args:
+          area: AREA
+          list: LIST
+          action: ACTION
+          item: ITEM
+      bypass:
+        name: bypass
+        aliases: []
+        description: "보호 구역에서 건축 (켜기/끄기)"
+      reload:
+        name: reload
+        aliases: []
+        description: "config.yml과 areas.yml 다시 불러오기"
+      fixflight:
+        name: fixflight
+        aliases: []
+        description: "어느 구역도 주지 않는 비행 없애기 (옛 버전의 잔재)"
+        args:
+          player: PLAYER
+          confirm: confirm
+access:
+  forever: "제거할 때까지"
+  hour: "1시간 동안"
+  day: "1일 동안"
+  week: "7일 동안"
+duration:
+  days: "{n}일"
+  hours: "{n}시간"
+  minutes: "{n}분"
+rights:
+  flag: "여기서 {flag} 플래그는 바꿀 수 없어요."
+  flag-child: "여기서 {flag}은(는) 바꿀 수 없어요: {child}이(가) 따르고, {child}은(는) 바꿀 권한이 없어요."
+  value: "여기서 {rule} 값은 바꿀 수 없어요."
+  list: "여기서 {list} 목록은 바꿀 수 없어요."
+  edit: "여기서 {what}은(는) 바꿀 수 없어요."
+  radius-cap: "manager는 구역 반경을 최대 {max}블록까지 만들 수 있어요."
+  node: "권한: {node}"
+  refused: "<red>{reason}"
+  refused-node: "<gray>권한: <white>{node}"
+  what:
+    public: "공개 리전"
+    shape: "모양"
+    radius: "반경"
+    radius-over-cap: "manager 한도를 넘는 반경"
+    height: "높이 범위"
+    centre: "중심"
+    world: "월드"
+    yield: "구획 설정"
+    difficulty: "난이도 힌트"
+    people: "사람"
+    groups: "그룹"
+overlap-info: "<gray><white>{area}</white>와(과) 겹쳐요: 거기서는 <white>{winner}</white>이(가) 이겨요 ({reason})."
+overlap-older: "<yellow>{area}이(가) 이제 {other}와(과) 겹쳐요: 만나는 곳에서는 {other}이(가) 이겨요 ({reason})."
+overlap:
+  older: "더 오래됨"
+  priority: "우선순위 {priority}"
+limits-help: "<gray>권한별 한도: vystormprotect.limit.radius.N (manager가 구역에 줄 수 있는 최대 반경. 노드 없음: limits.manager-max-radius, op는 제한 없음), vystormprotect.limit.areas.N (플레이어가 관리할 수 있는 구역 수. 노드 없음: 제한 없음). 제한 없음은 .unlimited를 쓰세요."
+limit:
+  from-node: "권한 {node}"
+  from-config: "config limits.manager-max-radius"
+  from-free: "제한 없음"
+  areas-full: "<red>{player}은(는) 최대 {max}개 구역까지 관리할 수 있어요 ({node}). 바뀐 것은 없어요."
+public:
+  falls-through: "<gray>{world}의 공개 리전으로 넘어가요: <white>{flags}"
+  info-off: "<gray>{world}의 공개 리전: 꺼짐, 설정 없음 (구역 밖은 바닐라)."
+  info-off-set: "<gray>{world}의 공개 리전: 꺼짐, 설정 {count}개 준비됨. 켤 때까지 작동하지 않아요."
+  info-on-empty: "<gray>{world}의 공개 리전: 켜짐, 하지만 설정 없음 (구역 밖은 바닐라)."
+  info-on: "<yellow>{world}의 공개 리전: 켜짐, 모든 구역 밖: <white>{flags}"
+  info-set: "<gray>모두를 위한 플래그: <white>{flags}"
+  info-group: "<gray>그룹 <white>{group}</white> (권한 {node}): {rights}"
+  info-list: "<gray>목록 {list} ({mode}): {items}"
+  info-hidden: "<gray>경계가 필요해 여기서 제공 안 함: {flags}"
+  hidden-flag: "<red>{flag}은(는) 경계가 필요해요. 공개 리전에서는 제공하지 않아요."
+  hidden-list: "<red>{list} 목록은 공개 리전에서 제공하지 않아요."
+  flag-set: "<green>{world}의 공개 리전: {flag}은(는) {state}예요."
+  still-off: "<yellow>{world}의 공개 리전이 꺼져 있어요: /protect public on {world} 전까지 작동하지 않아요."
+  already-on: "<gray>{world}의 공개 리전은 이미 켜져 있어요."
+  already-off: "<gray>{world}의 공개 리전은 이미 꺼져 있어요."
+  confirm-on: "<yellow>켜면 {world}의 모든 구역 밖에서 플레이어가 막혀요: <white>{flags}</white>. 계속하려면 입력: /protect public on {world} confirm"
+  switch-on: "<green>{world}의 공개 리전이 켜졌어요 (설정 {count}개)."
+  switch-off: "<yellow>{world}의 공개 리전이 꺼졌어요: 구역 밖은 바닐라."
+  reset: "<yellow>{world}의 공개 리전을 초기화했어요: 꺼짐, 설정 없음."
+  copied: "<green>{world}의 설정을 다른 월드 {count}개에 복사했어요. 각자 스위치는 그대로예요."
+  usage: "<red>protect public [WORLD], flag FLAG allow|deny|unset [WORLD], off [WORLD], on|reset|copy [WORLD] [confirm], lists LIST add|remove|mode|clear ... [WORLD], group NAME create|delete|permission|priority|right ... [WORLD]를 쓰세요"
+  group-changed: "<green>{world}의 공개 리전: {group} 그룹을 바꿨어요."
+  label: "{world}의 공개 리전"
+  copy-skipped: "<yellow>공개 리전이 켜져 있어 건너뜀: {worlds}. 복사하려면 먼저 끄세요."
+  deny-lists-only: "<red>공개 리전은 거부 목록만 가져요."
+
+qol:
+  flight: "비행 복구"
+  all-online: "온라인 플레이어 모두"
+  flight-preview: "{taken}의 비행을 없앰. {recorded}의 구역 비행을 기록. 떨어질 수 있는 플레이어: {risk}."
+  flight-confirm: "온라인 플레이어를 모두 복구하려면 /protect fixflight all-online confirm을 실행하세요."
+  public-confirm: "영향받는 월드: {worlds}. 적용하려면 {command}을(를) 실행하세요."
+  disable: "이 서버의 모든 구역과 공개 리전의 보호를 끌까요?"
+  requires-protection: "설정을 저장했어요. 적용하려면 보호를 켜세요."
+  hub: "허브 (/vmenu)"
+  previous: "이전 페이지"
+  next: "다음 페이지"
+  search: "{list} 검색"
+  back: "뒤로"
+  members: "구성원"
+  list-moded: "클릭하면 항목을 열어요. Shift+클릭으로 목록 모드를 바꿔요."
+
+access-expired: "만료됨"
+access-summary: "임시 접근: {grants}"
+grant-ended: "{area}: {group}을(를) 통한 접근이 만료됐어요."
+chat-muted: "여기서는 들어오는 채팅이 음소거돼요."
+chat-resumed: "들어오는 채팅이 다시 보여요."
+target-unavailable: "{area}에서 순간이동할 수 없었어요."
+vanilla-spawn: "바닐라도 스폰 주변 {radius}블록을 보호해요. Protect가 여기 건축을 관리하게 하려면 server.properties에서 spawn-protection=0으로 두고 서버를 재시작하세요."
+rule-denial: "{area}이(가) 이 동작을 막아요: {action}."
+border-position: "가장 가까운 가장자리: X {x}, Y {y}, Z {z} ({distance}블록). 높이: {height}."
+legacy-flags: "Core {version}: 다른 플러그인 플래그에는 Core 0.74.0이 필요해요."
+list-edit: "{area} / {list}: {change} {item} ({count}개)."
+
+bypass-reminder-setting: "우회 알림 간격"
+bypass-reminder-description: "알림 사이의 초 (0이면 끔)."
+flight-log-setting: "원인 불명 비행 기록"
+flight-log-description: "접속 시 구역 부여 없이 날 수 있는 플레이어를 기록해요."
+flight-edge: "구역 비행은 이 경계 근처에서 끝나요."
+choose-building: "승인된 builder만 허용하려면 이름 뒤에 +build를 붙이세요. 이름만 쓰면 지역 건축 규칙이 적용돼요."
+location-example: "여기, 또는 world x y z"
+location-invalid: "이 위치는 저장할 수 없어요."
+
+limit-verified: "오프라인 한도 마지막 확인: {time}"
+
+group-grant-input: "플레이어와 선택적 기간, 예: Alex 2d 또는 Alex forever"
+batch-grant-input: "선택한 모든 플레이어의 역할과 기간, 예: builder 2d 또는 manager forever"
+
+reload-accepted: "{file}을(를) 불러왔어요."
+reload-rejected: "{file}을(를) 거부했어요."
+frozen-landscape: "비활성화된 월드 변경: {flags}."
+rename-permissions: "이름을 바꾸면 이 권한 노드가 바뀌어요: {nodes}."
+
+restore-priority: "종류 기본값 사용 ({priority})"
+priority-right: "우클릭하면 {priority}(으)로 복원해요."

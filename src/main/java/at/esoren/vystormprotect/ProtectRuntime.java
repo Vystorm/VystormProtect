@@ -36,6 +36,9 @@ final class ProtectRuntime {
 
     ProtectRuntime(ProtectPlugin pp) { this.pp = pp; }
 
+    /** Which timed places were already warned about before their end. */
+    private final AccessWarnings accessWarnings = new AccessWarnings();
+
     // ---- from the part ProtectRuntime ----
     /** Reads config.yml; a file with a YAML error is left as it is and the last good settings stay. */
     void loadSettings() {
@@ -108,6 +111,7 @@ final class ProtectRuntime {
     void checkEnds() {
         long end = ProtectPlugin.nextEnd(pp);
         long now = System.currentTimeMillis() / 1000;
+        if (end > 0 && end - now <= AccessWarnings.BEFORE_SECONDS) warnBeforeEnd(now);
         if (end > 0 && now >= end) {
             Collection<Area> before = ProtectPlugin.areas(pp).values();
             pp.tasks().eachPlayer(p -> {
@@ -120,6 +124,16 @@ final class ProtectRuntime {
         }
     }
 
+    /** About ten minutes before a timed place ends: one line to the online member, once per end. */
+    private void warnBeforeEnd(long now) {
+        accessWarnings.prune(now);
+        Collection<Area> all = ProtectPlugin.areas(pp).values();
+        pp.tasks().eachPlayer(p -> {
+            for (AccessWarnings.Due d : accessWarnings.due(p.getUniqueId(), all, this::membershipGroups, now))
+                ProtectPlugin.lang(pp).send(p, "access-left", "area", d.area().name(), "time", pp.duration(p, d.until() - now));
+        });
+    }
+
     // ---- from the part ProtectRuntime ----
     List<Group> membershipGroups(Area a) {
         List<Group> result = new ArrayList<>(a.groups());
@@ -130,16 +144,26 @@ final class ProtectRuntime {
         return result;
     }
 
-    /** On join: how long the player's temporary places in areas still last. */
+    /**
+     * On join: how long the player's temporary places in areas still last. A place with less than ten minutes left
+     * that was not warned about yet gets the warning line instead, and the 5-second check does not repeat it.
+     */
     void tellAccess(Player p) {
         long now = System.currentTimeMillis() / 1000;
+        Collection<Area> all = ProtectPlugin.areas(pp).values();
+        List<AccessWarnings.Due> due = accessWarnings.due(p.getUniqueId(), all, this::membershipGroups, now);
+        Set<String> warned = new HashSet<>();
+        for (AccessWarnings.Due d : due) warned.add(d.area().name() + "|" + d.until());
         List<String> grants = new ArrayList<>();
-        for (Area a : ProtectPlugin.areas(pp).values())
+        for (Area a : all)
             for (Group g : membershipGroups(a)) {
                 long t = g.until(p.getUniqueId());
-                if (t > now && g.players().containsKey(p.getUniqueId())) grants.add(a.name() + " (" + pp.duration(p, t - now) + ")");
+                if (t > now && g.players().containsKey(p.getUniqueId()) && !warned.contains(a.name() + "|" + t))
+                    grants.add(a.name() + " (" + pp.duration(p, t - now) + ")");
             }
         if (!grants.isEmpty()) ProtectPlugin.lang(pp).send(p, "access-summary", "grants", String.join(", ", grants));
+        for (AccessWarnings.Due d : due)
+            ProtectPlugin.lang(pp).send(p, "access-left", "area", d.area().name(), "time", pp.duration(p, d.until() - now));
     }
 
     /** A length as the largest whole unit (days, hours or minutes) in the reader's language. */

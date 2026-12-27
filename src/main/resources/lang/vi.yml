@@ -1,0 +1,1055 @@
+entry-sent: "<gray>Bạn đã được đưa đến điểm vào của <white>{area}</white>."
+access-left: "<gray>Quyền truy cập của bạn vào <white>{area}</white> kết thúc sau {time}."
+protected: "<red>Khu vực này được bảo vệ."
+entering: "<gray>Đang vào <white>{area}"
+entering-member: "<gray>Đang vào <white>{area}</white>, bạn có thể xây ở đây"
+leaving: "<gray>Đang rời <white>{area}"
+bypass-on: "<gold>Bypass bật: bạn có thể xây và dùng mọi thứ trong khu vực được bảo vệ. <gray>/protect bypass sẽ tắt."
+bypass-off: "<green>Bypass tắt: khu vực được bảo vệ lại áp dụng cho bạn."
+bypass-reminder: "<gold>Bypass bảo vệ đang bật <gray>(/protect bypass)"
+bypass-lost: "<red>Bypass đã tắt vì quyền của bạn bị thu hồi."
+no-permission: "<red>Bạn không được làm vậy."
+players-only: "<red>Chỉ người chơi mới làm được việc đó."
+feature-off: "<red>Tính năng này đã tắt trên máy chủ này."
+unknown-area: "<red>Không có khu vực nào tên <white>{area}</white>."
+bad-name: "<red>Tên khu vực dùng a đến z, 0 đến 9, _ và -, tối đa 32 ký tự."
+exists: "<red>Khu vực <white>{area}</white> đã tồn tại."
+created: "<green>Đã tạo khu vực <white>{area}</white> quanh bạn, bán kính {radius}, với luật vùng an toàn."
+spawn-done: "<green>Điểm sinh được bảo vệ: khu vực <white>{area}</white>, bán kính {radius} quanh {x} {z} trong {world}."
+spawn-moved: "<green>Khu vực <white>{area}</white> giờ có bán kính {radius} quanh {x} {z} trong {world}; cờ vẫn giữ nguyên."
+renamed: "<green>Khu vực <white>{area}</white> giờ có tên <white>{name}</white>."
+menu-hint: "<gray>Mọi thứ đều có trong menu: <white>/protect</white>"
+console-help: "<gray>Các lệnh console có sẵn. Ngoặc nhọn là đối số bắt buộc, ngoặc vuông là đối số tùy chọn."
+number-range: "<red>Dùng số nguyên từ {min} đến {max}."
+config-broken: "<red>config.yml có lỗi YAML tại {where}; hãy sửa trước, chưa ghi gì cả."
+switch-on: "<green>{switch} đang bật."
+switch-off: "<yellow>{switch} đang tắt."
+player-unknown: "<red>Chưa có người chơi tên <white>{player}</white> trên máy chủ này."
+members-full: "<red>Một khu vực có tối đa {max} người."
+member-added: "<green><white>{player}</white> giờ là {role} trong <white>{area}</white>."
+member-added-for: "<green><white>{player}</white> giờ là {role} trong <white>{area}</white> {time}."
+members-added: "<green>{count} người chơi giờ là {role} trong <white>{area}</white>."
+member-removed: "<yellow><white>{player}</white> đã bị xóa khỏi <white>{area}</white>."
+member-not: "<red><white>{player}</white> không ở trong <white>{area}</white>."
+member-list: "<gold>Người trong {area} ({count}):"
+member-list-empty: "<gray>Chưa ai được thêm vào {area}."
+member-line: "<white>{player}</white> <gray>{role}, {id}"
+member-usage: "<red>Dùng protect member AREA add PLAYER [builder|manager], protect member AREA remove PLAYER hoặc protect member AREA list"
+bad-role: "<red>Vai trò là builder hoặc manager."
+entry-denied: "<red>Bạn không được vào <white>{area}</white>."
+exit-denied: "<red>Bạn không được rời <white>{area}</white>."
+protected-move: "<red>Không được phép trong khu vực này."
+command-blocked: "<red>Lệnh <white>{command}</white> không dùng được ở đây."
+chat-denied: "<red>Bạn không thể chat ở đây."
+flag-set-for: "<green>{area}: {flag} là {state} cho {subject}."
+bad-subject: "<red>Dùng -s members, -s non-members, -g GROUP hoặc -p PLAYER."
+unknown-group: "<red>Không có nhóm nào tên <white>{group}</white>."
+group-exists: "<red>Nhóm <white>{group}</white> đã tồn tại."
+group-created: "<green>Đã tạo nhóm <white>{group}</white>. Người chơi có quyền {node} thuộc nhóm này."
+group-deleted: "<yellow>Đã xóa nhóm <white>{group}</white>."
+group-changed: "<green>Đã đổi nhóm <white>{group}</white>."
+group-attached: "<green>{area} giờ dùng nhóm <white>{group}</white>."
+group-detached: "<yellow>{area} không còn dùng nhóm <white>{group}</white>."
+group-info: "<gold>{group}</gold> <gray>ưu tiên {priority}, quyền {node}, quyền menu {manage}, người chơi: {players}; quyền hạn: {rights}"
+group-usage: "<red>Dùng protect group NAME create|delete|priority|permission|add|remove|right|preset|manage|attach|detach|info (AREA:NAME cho nhóm riêng của khu vực)"
+bad-group-preset: "<red>Các mẫu nhóm là builder, visitor và manager."
+bad-node: "<red>Nút quyền dùng chữ cái, chữ số, dấu chấm, - và _."
+unknown-rule: "<red>Cờ giá trị không rõ: {rule}"
+rule-long: "<red>{rule}: tối đa {allowed} ký tự."
+rule-range: "<red>{rule}: dùng {allowed}."
+rule-set: "<green>{area}: {rule} là {value}."
+rule-cleared: "<green>{area}: {rule} chưa được đặt."
+unknown-list: "<red>Danh sách không rõ: {list}"
+list-bad-item: "<red>{item} không thể vào danh sách {list}."
+list-full: "<red>Một danh sách chứa tối đa {max} mục."
+list-changed: "<green>{area}: {list} giờ là {items}."
+list-mode-set: "<green>{area}: {list} là danh sách {mode}."
+list-mode-usage: "<red>Dùng mode allow hoặc mode deny (chỉ block-place và block-break có chế độ)."
+list-usage: "<red>Dùng protect lists AREA LIST add|remove ITEM, mode allow|deny hoặc clear."
+deleted: "<yellow>Đã xóa khu vực <white>{area}</white>."
+delete-confirm: "<yellow>Để xóa <white>{area}</white> hãy gõ: /protect delete {area} confirm"
+delete:
+  title: "Xóa khu vực"
+  question: "Xóa khu vực {area}? Luật của nó dừng ngay."
+list-empty: "<gray>Chưa có khu vực được bảo vệ. <white>/protect spawn</white> bảo vệ điểm sinh."
+list-header: "<gold>Khu vực được bảo vệ ({count}), khu vực đầu tiên thắng khi chồng lên nhau:"
+list-line: "<white>{area}</white> <gray>{shape} r{radius} tại {x} {z} trong {world}, loại {kind}, ưu tiên {priority}"
+info: "<gold>{area}</gold> <gray>{shape}, bán kính {radius}, tâm {x} {z} trong {world}, độ cao {height}, loại {kind}, ưu tiên {priority}"
+info-flags: "<red>Từ chối: <gray>{denied}<newline><green>Cho phép: <gray>{allowed}"
+info-more: "<gray>Nhường cho plugin khác bên trong: {yield} · độ khó: {difficulty} · vùng Core: {id}"
+info-none: "<gray>Bạn không ở trong khu vực được bảo vệ."
+height-none: "không giới hạn"
+radius-set: "<green>{area}: bán kính {radius}."
+radius-range: "<red>Bán kính phải từ 0 đến {max}."
+height-set: "<green>{area}: được bảo vệ từ y {min} đến y {max}."
+height-off: "<green>{area}: không giới hạn độ cao."
+height-usage: "<red>Dùng /protect height AREA MIN MAX hoặc /protect height AREA off"
+center-set: "<green>{area}: tâm đã chuyển đến {x} {z}."
+bad-shape: "<red>Hình dạng là circle hoặc square."
+shape-set: "<green>{area}: hình dạng {shape}."
+unknown-flag: "<red>Cờ không rõ: {flag}"
+bad-state: "<red>Dùng deny, allow hoặc inherit."
+flag-set: "<green>{area}: {flag} là {state}."
+unknown-preset: "<red>Mẫu: {presets}"
+preset-set: "<green>{area}: đã đặt luật {preset}."
+bad-kind: "<red>Loại là spawn hoặc safe."
+kind-set: "<green>{area}: loại {kind}, ưu tiên {priority}."
+priority-set: "<green>{area}: ưu tiên {priority}."
+difficulty-set: "<green>{area}: độ khó {value}."
+difficulty-off: "<green>{area}: chưa đặt độ khó."
+difficulty-long: "<red>Tối đa 48 ký tự."
+tp-done: "<gray>Đã dịch chuyển đến tâm của {area}."
+no-world: "<red>Thế giới {world} chưa được tải."
+show-started: "<gray>Đang hiển thị ranh giới của {area} trong {seconds} giây."
+show-world: "<red>{area} ở trong thế giới {world}."
+reloaded: "<green>Đã tải lại: {count} khu vực."
+reload-problems: "<red>areas.yml có {count} vấn đề, đầu tiên: {first}. Sẽ không ghi gì cho đến khi sửa xong."
+fixflight-done: "<green>Đã lấy khả năng bay của {count} người chơi: {players}. Người đang ở trên không sẽ rơi xuống."
+fixflight-recorded: "<yellow>{count} người chơi đứng trong khu vực cho họ bay: {players}. Họ vẫn bay ở đó; giờ tính là của khu vực và kết thúc khi họ rời đi."
+fixflight-none: "<gray>Không có gì để sửa: mọi người bay được đều ở chế độ sáng tạo hoặc khán giả, hoặc nhận từ Vystorm Protect."
+fixflight-offline: "<red>{player} không trực tuyến."
+save-refused: "<red>Chưa lưu: {reason}"
+save-failed: "<red>Lưu thất bại; xem nhật ký máy chủ."
+not-a-number: "<red>Đó không phải số nguyên."
+hint:
+  title: "Chưa có gì được bảo vệ"
+  text: "<gold>Vystorm Protect:</gold> <gray>chưa có gì được bảo vệ."
+  spawn: "[Bảo vệ điểm sinh, bán kính {radius}]"
+  spawn-hover: "Tạo khu vực spawn quanh điểm sinh thế giới: không xây, không PvP, không quái, không nổ"
+  choose: "[Chọn bán kính]"
+  choose-hover: "Hãy gõ bán kính trước"
+  later: "[Để sau]"
+  later-hover: "Ẩn mục này đến lần khởi động máy chủ sau"
+  open: "[Mở /protect]"
+  open-hover: "Mở menu nơi mọi khu vực được tạo và quản lý"
+prompt:
+  spawn-title: "Bảo vệ điểm sinh"
+  radius: "Bán kính tính bằng khối"
+  group: "Tên nhóm (a-z, 0-9, _ và -)"
+  new-name: "Tên khu vực mới (a-z, 0-9, _ và -) (r={radius})"
+  player: "Tên người chơi hoặc UUID"
+admin:
+  title: "Khu vực được bảo vệ"
+  list: "Liệt kê khu vực"
+  info: "Xem một khu vực"
+  spawn: "Bảo vệ điểm sinh"
+  bypass: "Bật hoặc tắt bypass"
+  reload: "Tải lại areas.yml"
+menu:
+  public:
+    row: "Vùng công cộng"
+    deny-only: "Danh sách từ chối: các mục được liệt kê bị từ chối bên ngoài khu vực."
+    badge-off: "tắt"
+    badge-ready: "tắt, đã đặt {count}"
+    badge-on: "bật, đã đặt {count}"
+    title: "Vùng công cộng: {world}"
+    title-short: "Vùng công cộng"
+    line: "Áp dụng bên ngoài mọi khu vực của thế giới này; khu vực nằm trên sẽ thắng. Không có gì hoạt động khi tắt."
+    world: "Thế giới"
+    switch: "Công tắc"
+    state-off: "Tắt: chưa đặt gì, thế giới ngoài khu vực là vanilla."
+    state-ready: "Tắt: đã chuẩn bị {count} thiết lập, chưa cái nào hoạt động."
+    state-on: "Bật: {count} thiết lập hoạt động bên ngoài mọi khu vực của {world}."
+    switch-on: "Bật"
+    on-desc: "Các thiết lập bên dưới bắt đầu hoạt động bên ngoài mọi khu vực của thế giới này."
+    switch-off: "Tắt"
+    off-desc: "Ngoài khu vực lại là vanilla; thiết lập được giữ lại cho sau này."
+    confirm-title: "Bật vùng công cộng?"
+    confirm: "Bên ngoài mọi khu vực của {world}, người chơi sẽ bị chặn: {flags}. Admin gỡ bằng /protect bypass. Bật chứ?"
+    blocks: "Chặn người chơi: {flags}"
+    changed: "Thiết lập đã thay đổi trong lúc đó; hãy xem lại rồi bật thêm lần nữa."
+    copy: "Sao chép hết"
+    copy-desc: "Sao chép cờ, nhóm và danh sách sang mọi thế giới khác có vùng công cộng đang tắt; thế giới đang bật được để yên."
+    copy-question: "Sao chép thiết lập của {world} sang mọi thế giới khác có vùng công cộng đang tắt? Thế giới đang bật giữ nguyên."
+    reset: "Đặt lại"
+    reset-question: "Đặt lại vùng công cộng của {world}? Nó bị tắt và mọi thiết lập bị xóa."
+    about: "Cách hoạt động"
+    lists: "Danh sách"
+    groups: "Nhóm"
+    subject-desc: "Mọi người, hoặc một nhóm (những người chơi có quyền của nhóm)."
+    unset: "chưa đặt"
+    hidden: "Không cung cấp ở đây"
+    hidden-desc: "Các cờ này cần ranh giới và không được cung cấp cho vùng công cộng: {flags}."
+    groups-desc: "Nhóm hoạt động theo quyền: người chơi có nút quyền nhận cờ của nhóm ở đây. Không có người, không có manager."
+    group: "Nhóm {group}"
+    group-permission-desc: "Người chơi có nút quyền này thuộc nhóm (mặc định vystormprotect.public.NAME)."
+    group-flags: "Cờ của nhóm"
+    chest-group: "Quyền: {node}, đã đặt {count} cờ"
+    click-group: "Nhấp: cờ của nhóm. Nhấp phải: quyền. Shift nhấp phải: xóa."
+    falls-through: "Chuyển sang vùng công cộng của {world}: {flags}"
+  radius-cap: "Bán kính lớn nhất cho bạn: {max} ({source})"
+  overlaps: "Chồng lấn"
+  overlaps-none: "Khu vực này không chồng lên khu vực nào khác."
+  overlap-wins: "{area}: khu vực này thắng ở đó ({reason})"
+  overlap-loses: "{area} thắng ở đó ({reason})"
+  overlaps-rule: "Nơi các khu vực chồng nhau, ưu tiên cao hơn thắng, sau đó là khu vực cũ hơn. Kích thước không tính."
+  overlaps-admin: "Nơi các khu vực chồng nhau, ưu tiên cao hơn thắng, sau đó là khu vực cũ hơn. Đổi ưu tiên ở trên để thay đổi."
+  title: "Khu vực được bảo vệ"
+  entry: "Bảo vệ điểm sinh và khu vực"
+  subtitle: "{count} khu vực"
+  areas: "Khu vực"
+  none: "Chưa có khu vực."
+  area-line: "{shape}, bán kính {radius}, tại {x} {z} trong {world}, loại {kind}"
+  area-title: "Khu vực {area}"
+  area-short: "{shape} r{radius}, {world}, {kind}"
+  here: "bạn ở đây"
+  tools: "Mới"
+  hint-spawn: "Bảo vệ điểm sinh, bán kính {radius}"
+  hint-choose: "Chọn bán kính"
+  hint-later: "Để sau"
+  reload: "Tải lại"
+  reload-desc: "Đọc lại config.yml và areas.yml, ví dụ sau khi sửa tay"
+  new: "Khu vực mới ở đây"
+  new-desc: "Quanh vị trí của bạn, bán kính {radius}, luật vùng an toàn; bạn chọn tên"
+  spawn: "Bảo vệ điểm sinh"
+  pick: "Chọn một khu vực ở bên trái."
+  pick-new: "Chọn một khu vực ở bên trái, hoặc tạo bằng Khu vực mới ở đây."
+  plugin: "Plugin"
+  tab:
+    settings: "Thiết lập"
+    flags: "Cờ"
+    people: "Người ({count})"
+    more: "Thêm"
+    rules: "Luật"
+    hub: "Hub"
+  rename: "Tên"
+  people: "Người ({count})"
+  people-none: "Chưa ai được thêm. Builder được xây ở đây, manager còn được đổi khu vực này."
+  remove: "Xóa {player}"
+  remove-title: "Xóa một người"
+  remove-question: "Xóa {player} khỏi {area}?"
+  add: "Thêm người chơi"
+  add-builder: "Nhấp: thêm làm builder"
+  add-name: "Gõ một tên"
+  add-name-desc: "Cả người chơi ngoại tuyến, nếu họ từng vào máy chủ này"
+  add-pick: "Thêm người"
+  add-pick-desc: "Chọn từ người chơi trực tuyến, ở gần hoặc mới thấy, hoặc tìm tên (cả người chơi ngoại tuyến nếu từng vào máy chủ này)"
+  add-pick-title: "Thêm người"
+  add-pick-sub: "Họ trở thành builder của khu vực này"
+  add-pick-confirm: "Thêm"
+  click-member: "Nhấp trái: builder hoặc manager; nhấp phải: xóa"
+  name-here: "{area} (bạn ở đây)"
+  add-quick: "Thêm người chơi vào khu vực này"
+  add-quick-label: "+"
+  flags-for: "Cờ cho"
+  subject: "Cho ai"
+  subject-desc: "Mọi người, thành viên khu vực, tất cả người khác, một nhóm hoặc một người chơi"
+  filter: "Tìm một cờ"
+  filter-hint: "một phần của tên"
+  global-note: "Nhóm toàn cục có cùng quyền hạn ở mọi khu vực dùng nó."
+  plugins-section: "Plugin: {plugin}"
+  plugins-locked: "Bạn không được đổi cờ của plugin khác ở đây."
+  plugins-tile: "Plugin khác"
+  plugins-tile-none: "Cờ của Protect"
+  click-cycle-plugin: "Nhấp: plugin tiếp theo, nhấp phải: quay lại"
+  values: "Giá trị"
+  not-set: "chưa đặt"
+  list-mode: "Loại danh sách"
+  list-allow: "cho phép cả nơi xây bị từ chối"
+  list-deny: "từ chối cả nơi xây được cho phép"
+  list-remove: "Xóa {item}"
+  list-add: "Thêm một mục"
+  list-remove-prompt: "Mục cần xóa"
+  list-add-hint:
+    material: "một khối hoặc vật phẩm, ví dụ stone"
+    effect: "một hiệu ứng, ví dụ speed hoặc speed:2"
+    command: "một lệnh không có dấu gạch chéo, ví dụ home"
+    entity: "một loại sinh vật, ví dụ zombie"
+    reason: "một lý do sinh ra, ví dụ natural"
+  groups-area: "Nhóm"
+  groups-global: "Nhóm cho mọi khu vực"
+  groups-global-desc: "Khu vực dùng chúng ở phần Người. Ai có quyền của nhóm đều thuộc nhóm."
+  group: "Nhóm {group} ({count} người chơi)"
+  group-builtin: "{group} ({count} người chơi)"
+  group-one: "Nhóm {group} (1 người chơi)"
+  group-builtin-one: "{group} (1 người chơi)"
+  group-custom: "tùy chỉnh"
+  group-new: "Nhóm mới"
+  group-new-desc: "Một nhóm có người chơi, quyền và quyền hạn riêng"
+  group-priority: "Ưu tiên"
+  group-priority-desc: "Nếu người chơi ở nhiều nhóm, ưu tiên cao hơn quyết định; cùng ưu tiên thì từ chối thắng"
+  group-permission: "Quyền"
+  group-permission-none: "không có: chỉ những người chơi được thêm ở đây"
+  group-permission-desc: "Ai có quyền này đều thuộc nhóm (cấp bậc của plugin quyền)"
+  group-preset: "Đặt quyền hạn thành"
+  group-add: "Thêm người chơi"
+  group-delete: "Xóa nhóm"
+  group-delete-question: "Xóa nhóm {group}? Người chơi của nhóm mất quyền hạn của nó."
+  attach: "Dùng nhóm {group}"
+  attach-desc: "Quyền hạn của nhóm toàn cục áp dụng trong khu vực này"
+  global-priority: "{group}: ưu tiên"
+  global-permission: "{group}: quyền"
+  global-preset: "{group}: đặt quyền hạn thành"
+  global-add: "{group}: thêm người chơi ({count})"
+  global-remove: "{group}: xóa {player}"
+  global-delete: "Xóa nhóm {group}"
+  chest-group: "{count} người chơi, quyền {node}, ưu tiên {priority}"
+  chest-global: "Toàn cục: {count} người chơi, quyền {node}, ưu tiên {priority}"
+  chest-group-one: "1 người chơi, quyền {node}, ưu tiên {priority}"
+  chest-global-one: "Toàn cục: 1 người chơi, quyền {node}, ưu tiên {priority}"
+  click-group: "Trái: cờ của nhóm; phải: thêm người chơi; shift phải: xóa"
+  click-group-fixed: "Trái: cờ của nhóm; phải: thêm người chơi"
+  click-cycle-subject: "Nhấp trái: tiếp; nhấp phải: quay lại"
+  click-rule: "Nhấp trái: gõ giá trị; nhấp phải: xóa"
+  click-list: "Nhấp trái: thêm; nhấp phải: xóa"
+  click-list-moded: "Nhấp trái: thêm; nhấp phải: xóa; shift nhấp: danh sách cho phép hoặc từ chối"
+  new-name-hint: "a-z, 0-9, _ và -"
+  bypass: "Bypass cho tôi"
+  bypass-desc: "Xây và dùng mọi thứ trong khu vực được bảo vệ"
+  not-saved: "Chưa lưu, xem chat."
+  close: "Đóng"
+  is-on: "Bật"
+  is-off: "Tắt"
+  size: "Hình dạng và kích thước"
+  shape: "Hình dạng"
+  radius: "Bán kính"
+  radius-exact: "Bán kính chính xác"
+  centre: "Đặt tâm tại vị trí của tôi"
+  centre-now: "Hiện tại {x} {z} trong {world}"
+  height: "Giới hạn độ cao"
+  height-desc: "Chỉ bảo vệ giữa hai độ cao"
+  min-y: "y thấp nhất"
+  max-y: "y cao nhất"
+  others: "Cho plugin khác"
+  kind: "Loại vùng"
+  kind-desc: "Các plugin Vystorm khác coi khu vực spawn và safe là được bảo vệ"
+  priority: "Ưu tiên"
+  priority-desc: "Nơi các khu vực chồng nhau, ưu tiên cao hơn thắng, sau đó là khu vực nhỏ hơn"
+  yield: "Lô Estates quyết định bên trong"
+  yield-desc: "Bên trong một lô của Vystorm Estates, luật của lô áp dụng cho người chơi"
+  difficulty: "Hồ sơ độ khó"
+  difficulty-hint: "Cho Vystorm Difficulty, ví dụ peaceful-zone"
+  actions: "Hành động"
+  preset: "Mẫu"
+  preset-apply: "Áp dụng mẫu {preset}"
+  preset-confirm-title: "Áp dụng mẫu"
+  preset-confirm: "Thay mọi cờ của {area} bằng mẫu {preset}?"
+  tp: "Dịch chuyển đến tâm"
+  show: "Hiển thị ranh giới (hạt)"
+  delete: "Xóa khu vực"
+  click-open: "Nhấp: mở"
+  click-switch: "Nhấp: chuyển đổi"
+  click-step: "Nhấp trái +8, nhấp phải -8"
+  click-type: "Nhấp: gõ giá trị"
+  click-cycle: "Nhấp trái: từ chối, cho phép, kế thừa; nhấp phải: quay lại"
+  follows: "Chưa đặt: theo {parent}."
+  desc-follows: "{desc}. {follows}"
+  place-now: "{rule}: {place}"
+  place-here: "{rule}: đặt tại vị trí của tôi"
+  place-clear: "{rule}: xóa"
+  click-place: "Nhấp trái: đặt tại vị trí của bạn; nhấp phải: xóa"
+  access: "Quyền truy cập của {player}"
+  access-left: "kết thúc sau {time}"
+  access-desc: "Người đó ở lại khu vực bao lâu; quyền truy cập đã hết không còn được tính"
+  click-access: "Shift và nhấp trái: đến khi bị xóa, 1 giờ, 1 ngày, 7 ngày"
+role:
+  builder: "builder"
+  manager: "manager"
+role-desc:
+  builder: "Quyền builder mặc định gồm xây, tương tác và bay trong khu vực. Luật thế giới vẫn áp dụng."
+  manager: "Builder, và được đổi khu vực này cùng người trong đó"
+shape:
+  circle: "hình tròn"
+  square: "hình vuông"
+kind:
+  spawn: "spawn (ưu tiên 1000)"
+  safe: "safe (ưu tiên 950)"
+preset:
+  safe-growth: "Vùng an toàn với cây cối tự nhiên phát triển"
+  spawn: "spawn"
+  safe: "vùng an toàn"
+  market: "chợ"
+  arena: "đấu trường"
+state:
+  deny: "TỪ CHỐI"
+  allow: "CHO PHÉP"
+  inherit: "KẾ THỪA"
+group:
+  building: "Xây dựng"
+  interaction: "Tương tác"
+  combat: "Chiến đấu"
+  mobs: "Sinh vật"
+  environment: "Môi trường"
+  movement: "Di chuyển"
+  messages: "Tin nhắn"
+  player: "Người chơi"
+  items: "Vật phẩm"
+  creatures: "Động vật và dân làng"
+  world: "Thế giới và thiên nhiên"
+flag:
+  end-crystals: "Pha lê End"
+  build: "Xây và phá"
+  crop-trample: "Giẫm nát cây trồng"
+  vehicles-break: "Phá thuyền và xe mỏ"
+  interact-containers: "Mở vật chứa"
+  interact-doors: "Dùng cửa và cổng rào"
+  interact-buttons: "Dùng nút và bàn đạp"
+  interact-redstone: "Dùng cần gạt và đá đỏ"
+  use-items: "Dùng lửa, bột xương, trứng, giá, pha lê"
+  frames-stands: "Khung vật phẩm và giá giáp"
+  item-drop: "Thả vật phẩm"
+  item-pickup: "Nhặt vật phẩm"
+  pvp: "PvP"
+  damage: "Sát thương lên người chơi"
+  animals-hurt: "Làm hại động vật"
+  hunger: "Đói"
+  monster-spawn: "Quái sinh ra"
+  entity-grief: "Sinh vật thay đổi khối"
+  explosions-blocks: "Vụ nổ phá khối"
+  fire: "Lửa lan và cháy"
+  fluid-inflow: "Nước và dung nham chảy vào"
+  pistons-cross: "Piston đẩy qua ranh giới"
+  dispense-in: "Máy phát bắn vào trong"
+  hopper-out: "Phễu lấy vật phẩm ra ngoài"
+  portals-create: "Cổng được tạo"
+  leaf-decay: "Lá rụng"
+  winter: "Tuyết mùa đông (Vystorm Winter)"
+  elytra: "Bay bằng cánh cứng"
+  pearls: "Ngọc ender"
+  entry-messages: "Tin nhắn vào và ra"
+  entry: "Vào khu vực"
+  exit: "Rời khu vực"
+  entry-vehicle: "Vào bằng phương tiện"
+  exit-vehicle: "Rời bằng phương tiện"
+  entry-teleport: "Dịch chuyển vào trong"
+  exit-teleport: "Dịch chuyển ra ngoài"
+  chorus-fruit: "Quả chorus dịch chuyển"
+  flight: "Bay"
+  riptide: "Đinh ba xé sóng"
+  vehicle-place: "Đặt thuyền và xe mỏ"
+  mount: "Lên phương tiện và động vật"
+  fall-damage: "Sát thương rơi"
+  invincible: "Bất tử"
+  keep-inventory: "Giữ túi đồ khi chết"
+  keep-xp: "Giữ cấp độ khi chết"
+  chat-send: "Gửi chat"
+  chat-receive: "Đọc chat"
+  bucket-fill: "Đổ đầy xô"
+  bucket-empty: "Đổ xô"
+  workstations: "Khối làm việc"
+  anvil: "Đe"
+  enchanting-table: "Bàn phù phép"
+  crafting-table: "Bàn chế tạo"
+  brewing-stand: "Bệ nấu thuốc"
+  furnaces: "Lò nung"
+  lectern-take: "Lấy sách khỏi bục để sách"
+  respawn-anchor: "Neo hồi sinh"
+  ender-chest: "Rương ender"
+  bed: "Giường"
+  spawn-eggs: "Trứng sinh"
+  bone-meal: "Bột xương"
+  flint-and-steel: "Dụng cụ đánh lửa"
+  fire-charge: "Quả cầu lửa"
+  frame-rotate: "Xoay vật phẩm trong khung"
+  armor-stand-use: "Mặc đồ cho giá giáp"
+  fireworks: "Pháo hoa"
+  throw-items: "Ném vật phẩm"
+  fishing: "Câu cá"
+  villager-trading: "Giao dịch với dân làng"
+  shearing: "Cắt lông"
+  milking: "Vắt sữa"
+  leash: "Dây dắt"
+  name-tag: "Nhãn ghi tên"
+  hurt-villagers: "Làm hại dân làng"
+  hurt-monsters: "Làm hại quái"
+  hurt-golems: "Làm hại golem"
+  phantom-spawn: "Phantom sinh ra"
+  patrol-spawn: "Đội tuần tra sinh ra"
+  animal-spawn: "Động vật sinh ra"
+  trader-spawn: "Thương nhân lang thang đến"
+  raids: "Đột kích"
+  creeper-blocks: "Creeper phá khối"
+  enderman-pickup: "Enderman di chuyển khối"
+  wither-blocks: "Wither phá khối"
+  ghast-blocks: "Cầu lửa Ghast phá khối"
+  dragon-blocks: "Rồng phá khối"
+  ravager-blocks: "Ravager phá cây"
+  zombie-doors: "Zombie phá cửa"
+  silverfish-blocks: "Con nhậy bạc trong khối"
+  snow-golem-trail: "Vệt golem tuyết"
+  mob-pickup: "Sinh vật nhặt vật phẩm"
+  villager-farming: "Dân làng làm nông"
+  sheep-eat-grass: "Cừu ăn cỏ"
+  tnt: "TNT"
+  lava-fire: "Dung nham gây cháy"
+  lightning-fire: "Sét gây cháy"
+  lightning: "Sét đánh"
+  portal-use: "Đi qua cổng"
+  falling-blocks-in: "Khối đang rơi vào trong"
+  growth-in: "Cây mọc vào trong"
+  sponges-in: "Bọt biển hút vào trong"
+  dragon-egg: "Trứng rồng nhảy"
+  ice-form: "Băng hình thành"
+  ice-melt: "Băng tan"
+  snow-form: "Tuyết đọng lại"
+  snow-melt: "Tuyết tan"
+  frost-walker: "Chân lạnh"
+  grass-spread: "Cỏ lan"
+  mycelium-spread: "Khuẩn ty thể lan"
+  vine-spread: "Dây leo mọc"
+  sculk-spread: "Sculk lan"
+  mushroom-spread: "Nấm lan"
+  crop-growth: "Cây trồng lớn lên"
+  coral-death: "San hô chết"
+  block-fade: "Các khối khác tàn phai"
+flag-desc:
+  end-crystals: "Pha lê End phát nổ: không ai kích nổ được ở đây, và vụ nổ không phá khối"
+  build: "Đặt, phá, xô, biển báo, tranh và khung vật phẩm"
+  crop-trample: "Người chơi và sinh vật giẫm nát đất canh tác và trứng"
+  vehicles-break: "Người chơi phá thuyền và xe mỏ"
+  interact-containers: "Rương, thùng, lò, phễu, chậu, bục để sách và hơn thế nữa"
+  interact-doors: "Cửa, cửa sập và cổng rào"
+  interact-buttons: "Nút và bàn đạp"
+  interact-redstone: "Cần gạt, bộ lặp, bộ so sánh, khối nốt nhạc"
+  use-items: "Dụng cụ đánh lửa, quả cầu lửa, bột xương, trứng sinh, giá giáp, pha lê End"
+  frames-stands: "Xoay hoặc lấy vật phẩm từ khung, thay đổi giá giáp"
+  item-drop: "Người chơi thả vật phẩm"
+  item-pickup: "Người chơi nhặt vật phẩm"
+  pvp: "Người chơi làm hại người chơi (thuốc hồi máu vẫn dùng được)"
+  damage: "Sát thương rơi, từ sinh vật và khác lên người chơi (không phải PvP)"
+  animals-hurt: "Người chơi làm hại động vật và dân làng"
+  hunger: "Thanh đói giảm"
+  monster-spawn: "Sinh vật thù địch sinh ra (không bằng lệnh)"
+  entity-grief: "Enderman, wither, zombie ở cửa và sinh vật khác thay đổi khối"
+  explosions-blocks: "Khối bên trong được giữ; bên ngoài vụ nổ vẫn phá khối"
+  fire: "Lửa lan, khối cháy và bắt lửa"
+  fluid-inflow: "Nước và dung nham từ ngoài chảy vào"
+  pistons-cross: "Piston bên ngoài đẩy khối bên trong, hoặc ngược lại"
+  dispense-in: "Máy phát bên ngoài hướng vào trong"
+  hopper-out: "Phễu bên ngoài hút vật phẩm từ bên trong"
+  portals-create: "Cổng Nether hình thành bên trong"
+  leaf-decay: "Lá rụng"
+  winter: "Cho phép để Vystorm Winter rải tuyết ở đây"
+  elytra: "Bắt đầu lượn"
+  pearls: "Ngọc ender rơi xuống hoặc được ném từ đây"
+  entry-messages: "Chữ trên thanh hành động khi vào và ra"
+  entry: "Từ chối sẽ đẩy người chơi trở lại qua ranh giới, cả khi họ dịch chuyển"
+  exit: "Từ chối sẽ đẩy người chơi trở lại vào trong, cả khi họ dịch chuyển"
+  entry-vehicle: "Từ chối sẽ đưa người chơi xuống khỏi phương tiện tại ranh giới"
+  exit-vehicle: "Từ chối sẽ đưa người chơi xuống khỏi phương tiện tại ranh giới"
+  entry-teleport: "Từ chối sẽ chặn mọi lần dịch chuyển vào khu vực"
+  exit-teleport: "Từ chối sẽ chặn mọi lần dịch chuyển ra khỏi khu vực"
+  chorus-fruit: "Từ chối sẽ chặn dịch chuyển bằng quả chorus từ hoặc vào khu vực"
+  flight: "Cho phép để người chơi bay ở đây (từ chối: tắt, như vanilla)"
+  riptide: "Từ chối sẽ chặn cú phóng xé sóng"
+  vehicle-place: "Đặt thuyền và xe mỏ"
+  mount: "Lên thuyền, xe mỏ, ngựa và vật cưỡi khác"
+  fall-damage: "Từ chối: không có sát thương rơi ở đây"
+  invincible: "Cho phép: người chơi hoàn toàn không nhận sát thương ở đây (từ chối: tắt)"
+  keep-inventory: "Cho phép: người chơi chết ở đây giữ vật phẩm (từ chối: tắt)"
+  keep-xp: "Cho phép: người chơi chết ở đây giữ cấp độ (từ chối: tắt)"
+  chat-send: "Từ chối: người chơi ở đây không viết được trong chat"
+  chat-receive: "Từ chối: người chơi ở đây không thấy chat của người khác"
+  bucket-fill: "Múc nước, dung nham hoặc bột tuyết bằng xô"
+  bucket-empty: "Đổ nước hoặc dung nham từ xô"
+  workstations: "Đe, bàn phù phép và chế tạo, bệ nấu thuốc, lò nung, đá mài, máy cắt đá, khung dệt, bàn vẽ bản đồ và bàn rèn"
+  anvil: "Dùng đe"
+  enchanting-table: "Dùng bàn phù phép"
+  crafting-table: "Dùng bàn chế tạo"
+  brewing-stand: "Dùng bệ nấu thuốc"
+  furnaces: "Dùng lò nung, lò cao và lò hun"
+  lectern-take: "Lấy sách khỏi bục để sách; đọc được tính là mở vật chứa"
+  respawn-anchor: "Nạp và dùng neo hồi sinh"
+  ender-chest: "Mở rương ender (được phép trong mẫu spawn)"
+  bed: "Ngủ và đặt điểm hồi sinh trên giường (được phép)"
+  spawn-eggs: "Dùng trứng sinh"
+  bone-meal: "Dùng bột xương lên khối"
+  flint-and-steel: "Đốt lửa bằng dụng cụ đánh lửa"
+  fire-charge: "Dùng quả cầu lửa"
+  frame-rotate: "Xoay vật phẩm trong khung vật phẩm đã có đồ"
+  armor-stand-use: "Đặt đồ lên giá giáp hoặc lấy ra"
+  fireworks: "Bắn pháo hoa, cả để tăng tốc bằng cánh cứng (được phép)"
+  throw-items: "Ném cầu tuyết, trứng, thuốc, đinh ba, chai phù phép và quả cầu gió (được phép)"
+  fishing: "Quăng cần câu cá và kéo sinh vật bằng nó (được phép)"
+  villager-trading: "Mở giao dịch của dân làng và thương nhân lang thang (được phép)"
+  shearing: "Cắt lông cừu, mooshroom và sinh vật khác"
+  milking: "Vắt sữa bò và dê bằng xô"
+  leash: "Buộc và tháo dây dắt cho sinh vật"
+  name-tag: "Đặt tên sinh vật bằng nhãn ghi tên"
+  hurt-villagers: "Người chơi làm hại dân làng và thương nhân lang thang"
+  hurt-monsters: "Người chơi làm hại sinh vật thù địch (được phép)"
+  hurt-golems: "Người chơi làm hại golem sắt, tuyết và đồng"
+  phantom-spawn: "Phantom xuất hiện trên đầu người chơi không ngủ"
+  patrol-spawn: "Đội tuần tra pillager xuất hiện"
+  animal-spawn: "Động vật tự sinh ra (được phép)"
+  trader-spawn: "Thương nhân lang thang và lạc đà không bướu của họ xuất hiện"
+  raids: "Đột kích bắt đầu ở đây"
+  creeper-blocks: "Vụ nổ creeper phá khối; explosions-blocks cũng chặn chúng"
+  enderman-pickup: "Enderman lấy và đặt khối"
+  wither-blocks: "Wither và đầu lâu của nó phá khối"
+  ghast-blocks: "Cầu lửa Ghast phá khối"
+  dragon-blocks: "Rồng Ender bay xuyên qua khối"
+  ravager-blocks: "Ravager giẫm nát lá và cây trồng"
+  zombie-doors: "Zombie và vindicator phá cửa"
+  silverfish-blocks: "Con nhậy bạc trốn trong khối rồi bung ra"
+  snow-golem-trail: "Golem tuyết để lại tuyết phía sau"
+  mob-pickup: "Cáo, dân làng, zombie, piglin và allay nhặt vật phẩm"
+  villager-farming: "Dân làng nông dân thu hoạch và gieo trồng"
+  sheep-eat-grass: "Cừu biến cỏ thành đất"
+  tnt: "TNT và xe mỏ TNT phá khối; không thể châm TNT bên trong"
+  lava-fire: "Dung nham đốt cháy khối bên cạnh"
+  lightning-fire: "Lửa ở nơi sét đánh"
+  lightning: "Sét từ bão và đinh ba dẫn sét; lệnh vẫn đánh được"
+  portal-use: "Đi qua cổng Nether và End ở đây, cả khi đến đây (được phép)"
+  falling-blocks-in: "Cát, sỏi, đe và tương tự rơi vào trong sau khi bắt đầu rơi ở ngoài"
+  growth-in: "Cây và nấm khổng lồ mọc bên ngoài đặt khối vào bên trong"
+  sponges-in: "Bọt biển bên ngoài hút nước bên trong"
+  dragon-egg: "Trứng rồng nhảy đi khi được nhấp"
+  ice-form: "Nước đóng băng khi lạnh"
+  ice-melt: "Băng tan gần ánh sáng"
+  snow-form: "Tuyết đọng khi đang có tuyết; Vystorm Winter có cờ riêng winter"
+  snow-melt: "Các lớp tuyết tan gần ánh sáng"
+  frost-walker: "Chân lạnh làm nước đóng băng"
+  grass-spread: "Cỏ mọc lên trên đất"
+  mycelium-spread: "Khuẩn ty thể mọc lên trên đất"
+  vine-spread: "Dây leo, dây leo hang động, dây leo khóc, dây leo xoắn và địa y phát sáng lan ra"
+  sculk-spread: "Chất xúc tác sculk làm sculk lan"
+  mushroom-spread: "Nấm nhỏ lan ra"
+  crop-growth: "Cây trồng, thân, mía, xương rồng, quả mọng, tảo bẹ và tre lớn lên"
+  coral-death: "San hô khô và chết"
+  block-fade: "Đất canh tác khô, cỏ và khuẩn ty thể biến thành đất dưới các khối"
+rule:
+  display-name: "Tên hiển thị"
+  greeting: "Lời chào"
+  farewell: "Lời tạm biệt"
+  message-where: "Nơi hiển thị lời chào và tạm biệt"
+  game-mode: "Chế độ chơi bên trong"
+  heal-amount: "Hồi máu: lượng"
+  heal-every: "Hồi máu: mỗi bao nhiêu giây"
+  heal-min: "Hồi máu: không bao giờ dưới"
+  heal-max: "Hồi máu: tối đa đến"
+  feed-amount: "Cho ăn: lượng"
+  feed-every: "Cho ăn: mỗi bao nhiêu giây"
+  feed-min: "Cho ăn: không bao giờ dưới"
+  feed-max: "Cho ăn: tối đa đến"
+  time-lock: "Thời gian trong ngày cho người chơi bên trong"
+  weather-lock: "Thời tiết cho người chơi bên trong"
+  walk-speed: "Tốc độ đi bộ"
+  respawn-location: "Điểm hồi sinh"
+  entry-target: "Điểm vào"
+rule-desc:
+  display-name: "Tên hiển thị khi người chơi qua ranh giới"
+  greeting: "Văn bản hiển thị khi người chơi vào"
+  farewell: "Văn bản hiển thị khi người chơi rời đi"
+  message-where: "Chat, thanh hành động hoặc tiêu đề"
+  game-mode: "Người chơi nhận chế độ chơi này bên trong và chế độ của họ khi ra ngoài"
+  heal-amount: "Điểm máu mỗi bước, số âm gây hại (2 = một trái tim)"
+  heal-every: "Số giây giữa hai bước (1 đến 3600)"
+  heal-min: "Gây hại dừng ở đây (0 đến 20)"
+  heal-max: "Hồi máu dừng ở đây (1 đến 20)"
+  feed-amount: "Điểm đồ ăn mỗi bước, số âm gây đói"
+  feed-every: "Số giây giữa hai bước (1 đến 3600)"
+  feed-min: "Đói dừng ở đây (0 đến 20)"
+  feed-max: "Cho ăn dừng ở đây (1 đến 20)"
+  time-lock: "0 đến 24000 (6000 giữa trưa, 18000 nửa đêm), chỉ những gì người chơi thấy"
+  weather-lock: "Chỉ những gì người chơi thấy"
+  walk-speed: "0 đến 1, vanilla là 0,2"
+  respawn-location: "Người chơi chết bên trong sống lại ở đây, trừ khi có giường hoặc neo hồi sinh"
+  entry-target: "Người chơi vào sẽ được đưa đến nơi này"
+choice:
+  chat: "chat"
+  actionbar: "thanh hành động"
+  title: "tiêu đề"
+  survival: "sinh tồn"
+  creative: "sáng tạo"
+  adventure: "phiêu lưu"
+  spectator: "khán giả"
+  clear: "trời quang"
+  rain: "mưa"
+list:
+  block-place: "Khối được phép đặt"
+  block-break: "Khối được phép phá"
+  item-use: "Vật phẩm không dùng được"
+  effects: "Hiệu ứng bên trong"
+  commands-blocked: "Lệnh bị chặn"
+  commands-allowed: "Chỉ các lệnh này"
+  spawn-types: "Loại sinh vật"
+  spawn-reasons: "Lý do sinh ra"
+list-desc:
+  block-place: "Danh sách cho phép cho đặt chúng ở nơi xây bị từ chối; danh sách từ chối chặn chúng"
+  block-break: "Danh sách cho phép cho phá chúng ở nơi xây bị từ chối; danh sách từ chối chặn chúng"
+  item-use: "Nhấp phải bằng các vật phẩm này không làm gì ở đây"
+  effects: "Người chơi nhận các hiệu ứng này khi ở bên trong"
+  commands-blocked: "Các lệnh này không dùng được ở đây"
+  commands-allowed: "Khi không trống, ở đây chỉ các lệnh này dùng được (và /protect)"
+  spawn-types: "Danh sách từ chối: các sinh vật này không bao giờ sinh ra ở đây. Danh sách cho phép: chúng vẫn sinh ra kể cả khi cờ sinh ra từ chối"
+  spawn-reasons: "Tương tự theo lý do, ví dụ natural, breeding, spawner; lệnh, plugin và trứng sinh không bao giờ bị chặn"
+subject:
+  everyone: "mọi người"
+  members: "thành viên khu vực"
+  non-members: "tất cả người khác"
+  group: "nhóm {group}"
+  global: "nhóm toàn cục {group}"
+  player: "người chơi {player}"
+group-preset:
+  build-only: "Xây và tương tác"
+  builder: "builder (cho phép mọi cờ người chơi)"
+  visitor: "visitor (cửa và nút)"
+  manager: "manager (builder và được đổi khu vực)"
+switches:
+  protection: "Toàn bộ plugin: khu vực từ chối theo những gì cờ của chúng nói"
+  messages: "Tin nhắn vào và ra trên thanh hành động"
+  border: "Xem trước ranh giới bằng hạt"
+  first-run-hint: "Gợi ý cho admin sau khi vào khi chưa có khu vực nào"
+  deny-message: "Tin nhắn trên thanh hành động khi có gì đó bị từ chối"
+switch-names:
+  protection: "Bảo vệ khu vực"
+  messages: "Tin nhắn khi vào"
+  border: "Xem trước ranh giới"
+  first-run-hint: "Gợi ý lần đầu"
+  deny-message: "Tin nhắn từ chối"
+placeholder:
+  area: "Tên khu vực được bảo vệ mà người chơi đang ở trong"
+  area_id: "ID vùng Core của khu vực đó"
+  pvp: "true hoặc false: PvP nơi người chơi đang ở"
+  count: "Số khu vực được bảo vệ"
+commands:
+  protect:
+    description: "Khu vực được bảo vệ: bảo vệ điểm sinh và hơn thế nữa"
+    aliases: []
+    sub:
+      public:
+        name: public
+        aliases: []
+        description: "Vùng công cộng của một thế giới (bên ngoài mọi khu vực)"
+        args:
+          world: WORLD
+        sub:
+          "flag":
+            name: "flag"
+            aliases: []
+            description: "Đặt một cờ của vùng công cộng"
+            args:
+              flag: FLAG
+              state: STATE
+              world: WORLD
+          "on":
+            name: "on"
+            aliases: []
+            description: "Bật vùng công cộng"
+            args:
+              world: WORLD
+              confirm: confirm
+          "off":
+            name: "off"
+            aliases: []
+            description: "Tắt vùng công cộng"
+            args:
+              world: WORLD
+          "reset":
+            name: "reset"
+            aliases: []
+            description: "Tắt và xóa mọi thiết lập"
+            args:
+              world: WORLD
+              confirm: confirm
+          "copy":
+            name: "copy"
+            aliases: []
+            description: "Sao chép thiết lập sang mọi thế giới khác"
+            args:
+              world: WORLD
+              confirm: confirm
+          "lists":
+            name: "lists"
+            aliases: []
+            description: "Đổi một danh sách của vùng công cộng"
+            args:
+              list: LIST
+              action: ACTION
+              first: VALUE
+              second: VALUE
+          "group":
+            name: "group"
+            aliases: []
+            description: "Nhóm của vùng công cộng (theo quyền)"
+            args:
+              group: GROUP
+              action: ACTION
+              first: VALUE
+              second: VALUE
+              third: VALUE
+      spawn:
+        name: spawn
+        aliases: []
+        description: "Bảo vệ điểm sinh thế giới"
+        args:
+          radius: RADIUS
+      create:
+        name: create
+        aliases: []
+        description: "Tạo khu vực quanh bạn"
+        args:
+          name: NAME
+          radius: RADIUS
+      list:
+        name: list
+        aliases: []
+        description: "Liệt kê các khu vực"
+      info:
+        name: info
+        aliases: []
+        description: "Xem một khu vực (hoặc khu vực bạn đang ở)"
+        args:
+          area: AREA
+      radius:
+        name: radius
+        aliases: []
+        description: "Đặt bán kính"
+        args:
+          area: AREA
+          radius: RADIUS
+      height:
+        name: height
+        aliases: []
+        description: "Đặt giới hạn độ cao (hoặc off)"
+        args:
+          area: AREA
+          min: MIN
+          max: MAX
+      center:
+        name: center
+        aliases: []
+        description: "Chuyển tâm đến vị trí của bạn"
+        args:
+          area: AREA
+      shape:
+        name: shape
+        aliases: []
+        description: "Hình tròn hoặc hình vuông"
+        args:
+          area: AREA
+          shape: SHAPE
+      flag:
+        name: flag
+        aliases: []
+        description: "Đặt cờ thành deny, allow hoặc inherit"
+        args:
+          area: AREA
+          flag: FLAG
+          state: STATE
+          for: FOR
+          who: WHO
+      preset:
+        name: preset
+        aliases: []
+        description: "Đặt mọi cờ từ một mẫu"
+        args:
+          area: AREA
+          preset: PRESET
+      kind:
+        name: kind
+        aliases: []
+        description: "Loại vùng cho plugin khác: spawn hoặc safe"
+        args:
+          area: AREA
+          kind: KIND
+      priority:
+        name: priority
+        aliases: []
+        description: "Ưu tiên khi các khu vực chồng nhau"
+        args:
+          area: AREA
+          priority: PRIORITY
+      difficulty:
+        name: difficulty
+        aliases: []
+        description: "Hồ sơ độ khó cho Vystorm Difficulty (hoặc off)"
+        args:
+          area: AREA
+          value: VALUE
+      tp:
+        name: tp
+        aliases: []
+        description: "Dịch chuyển đến tâm"
+        args:
+          area: AREA
+      delete:
+        name: delete
+        aliases: []
+        description: "Xóa một khu vực"
+        args:
+          area: AREA
+          confirm: confirm
+      show:
+        name: show
+        aliases: []
+        description: "Hiển thị ranh giới bằng hạt"
+        args:
+          area: AREA
+      rename:
+        name: rename
+        aliases: []
+        description: "Đổi tên một khu vực"
+        args:
+          area: AREA
+          new: NEW
+      member:
+        name: member
+        aliases: []
+        description: "Thêm, xóa hoặc liệt kê người của một khu vực"
+        args:
+          area: AREA
+          action: ACTION
+          player: PLAYER
+          role: ROLE
+          time: "TIME"
+      group:
+        name: group
+        aliases: []
+        description: "Nhóm: tạo, người chơi, quyền, quyền hạn, gắn vào khu vực"
+        args:
+          group: GROUP
+          action: ACTION
+          first: VALUE
+          second: VALUE
+      value:
+        name: value
+        aliases: []
+        description: "Đặt một cờ giá trị của khu vực (lời chào, hồi máu, chế độ chơi ...)"
+        args:
+          area: AREA
+          rule: RULE
+          value: VALUE
+      lists:
+        name: lists
+        aliases: []
+        description: "Đổi một cờ danh sách của khu vực (khối, vật phẩm, hiệu ứng, lệnh)"
+        args:
+          area: AREA
+          list: LIST
+          action: ACTION
+          item: ITEM
+      bypass:
+        name: bypass
+        aliases: []
+        description: "Xây trong khu vực được bảo vệ (bật hoặc tắt)"
+      reload:
+        name: reload
+        aliases: []
+        description: "Tải lại config.yml và areas.yml"
+      fixflight:
+        name: fixflight
+        aliases: []
+        description: "Lấy lại khả năng bay mà không khu vực nào cấp (còn sót từ bản cũ)"
+        args:
+          player: PLAYER
+          confirm: confirm
+access:
+  forever: "đến khi bị xóa"
+  hour: "trong 1 giờ"
+  day: "trong 1 ngày"
+  week: "trong 7 ngày"
+duration:
+  days: "{n} ngày"
+  hours: "{n} giờ"
+  minutes: "{n} phút"
+rights:
+  flag: "Bạn không được đổi cờ {flag} ở đây."
+  flag-child: "{flag} không thể đổi ở đây: {child} theo nó, và bạn không được đổi {child}."
+  value: "Bạn không được đổi giá trị {rule} ở đây."
+  list: "Bạn không được đổi danh sách {list} ở đây."
+  edit: "Bạn không được đổi {what} ở đây."
+  radius-cap: "Manager chỉ được đặt bán kính khu vực tối đa {max} khối."
+  node: "Quyền: {node}"
+  refused: "<red>{reason}"
+  refused-node: "<gray>Quyền: <white>{node}"
+  what:
+    public: "vùng công cộng"
+    shape: "hình dạng"
+    radius: "bán kính"
+    radius-over-cap: "bán kính vượt giới hạn manager"
+    height: "khoảng độ cao"
+    centre: "tâm"
+    world: "thế giới"
+    yield: "thiết lập lô"
+    difficulty: "gợi ý độ khó"
+    people: "người"
+    groups: "nhóm"
+overlap-info: "<gray>Chồng lên <white>{area}</white>: <white>{winner}</white> thắng ở đó ({reason})."
+overlap-older: "<yellow>{area} giờ chồng lên {other}: nơi gặp nhau, {other} thắng ({reason})."
+overlap:
+  older: "cũ hơn"
+  priority: "ưu tiên {priority}"
+limits-help: "<gray>Giới hạn theo quyền: vystormprotect.limit.radius.N (bán kính lớn nhất manager được đặt cho khu vực; không có nút: limits.manager-max-radius, op không giới hạn), vystormprotect.limit.areas.N (số khu vực người chơi được quản lý; không có nút: không giới hạn). Dùng .unlimited để không giới hạn."
+limit:
+  from-node: "quyền {node}"
+  from-config: "config limits.manager-max-radius"
+  from-free: "không giới hạn cho bạn"
+  areas-full: "<red>{player} được quản lý tối đa {max} khu vực ({node}); không có gì thay đổi."
+public:
+  falls-through: "<gray>Chuyển sang vùng công cộng của {world}: <white>{flags}"
+  info-off: "<gray>Vùng công cộng của {world}: tắt, chưa đặt gì (ngoài khu vực là vanilla)."
+  info-off-set: "<gray>Vùng công cộng của {world}: tắt, đã chuẩn bị {count} thiết lập; không có gì hoạt động cho đến khi bật."
+  info-on-empty: "<gray>Vùng công cộng của {world}: bật, nhưng chưa đặt gì (ngoài khu vực là vanilla)."
+  info-on: "<yellow>Vùng công cộng của {world}: bật, bên ngoài mọi khu vực: <white>{flags}"
+  info-set: "<gray>Cờ cho mọi người: <white>{flags}"
+  info-group: "<gray>Nhóm <white>{group}</white> (quyền {node}): {rights}"
+  info-list: "<gray>Danh sách {list} ({mode}): {items}"
+  info-hidden: "<gray>Cần ranh giới, không cung cấp ở đây: {flags}"
+  hidden-flag: "<red>{flag} cần ranh giới; vùng công cộng không cung cấp."
+  hidden-list: "<red>Danh sách {list} không được cung cấp cho vùng công cộng."
+  flag-set: "<green>Vùng công cộng của {world}: {flag} là {state}."
+  still-off: "<yellow>Vùng công cộng của {world} đang tắt: không có gì hoạt động cho đến khi /protect public on {world}."
+  already-on: "<gray>Vùng công cộng của {world} đã bật rồi."
+  already-off: "<gray>Vùng công cộng của {world} đã tắt rồi."
+  confirm-on: "<yellow>Bật sẽ chặn người chơi ở mọi nơi bên ngoài khu vực của {world}: <white>{flags}</white>. Để tiếp tục hãy gõ: /protect public on {world} confirm"
+  switch-on: "<green>Vùng công cộng của {world} đã bật ({count} thiết lập)."
+  switch-off: "<yellow>Vùng công cộng của {world} đã tắt: ngoài khu vực là vanilla."
+  reset: "<yellow>Vùng công cộng của {world} đã đặt lại: tắt và chưa đặt gì."
+  copied: "<green>Thiết lập của {world} đã được sao chép sang {count} thế giới khác; mỗi nơi giữ công tắc riêng."
+  usage: "<red>Dùng protect public [WORLD], flag FLAG allow|deny|unset [WORLD], off [WORLD], on|reset|copy [WORLD] [confirm], lists LIST add|remove|mode|clear ... [WORLD], group NAME create|delete|permission|priority|right ... [WORLD]"
+  group-changed: "<green>Vùng công cộng của {world}: đã đổi nhóm {group}."
+  label: "vùng công cộng của {world}"
+  copy-skipped: "<yellow>Bỏ qua vì vùng công cộng của chúng đang bật: {worlds}. Hãy tắt chúng trước để sao chép vào."
+  deny-lists-only: "<red>Vùng công cộng chỉ giữ danh sách từ chối."
+
+qol:
+  flight: "Sửa khả năng bay"
+  all-online: "Mọi người chơi trực tuyến"
+  flight-preview: "Lấy khả năng bay của {taken}. Ghi nhận bay theo khu vực cho {recorded}. Người chơi có thể rơi: {risk}."
+  flight-confirm: "Để sửa mọi người chơi trực tuyến, chạy /protect fixflight all-online confirm."
+  public-confirm: "Thế giới bị ảnh hưởng: {worlds}. Để áp dụng, chạy {command}."
+  disable: "Tắt bảo vệ trên mọi khu vực và vùng công cộng của máy chủ này?"
+  requires-protection: "Đã lưu thiết lập. Bật Bảo vệ để nó có hiệu lực."
+  hub: "Hub (/vmenu)"
+  previous: "Trang trước"
+  next: "Trang sau"
+  search: "Tìm {list}"
+  back: "Quay lại"
+  members: "Thành viên"
+  list-moded: "Nhấp để mở các mục. Shift nhấp để đổi chế độ danh sách."
+
+access-expired: "Đã hết hạn"
+access-summary: "Quyền truy cập tạm thời: {grants}"
+grant-ended: "{area}: quyền truy cập của bạn qua {group} đã hết hạn."
+chat-muted: "Chat đến bị tắt tiếng ở đây."
+chat-resumed: "Bạn lại thấy chat đến."
+target-unavailable: "Không thể dịch chuyển bạn trong {area}."
+vanilla-spawn: "Vanilla cũng bảo vệ {radius} khối quanh điểm sinh. Để Protect kiểm soát việc xây ở đây, hãy đặt spawn-protection=0 trong server.properties và khởi động lại máy chủ."
+rule-denial: "{area} chặn hành động này: {action}."
+border-position: "Cạnh gần nhất: X {x}, Y {y}, Z {z} ({distance} khối). Độ cao: {height}."
+legacy-flags: "Core {version}: cờ của plugin khác cần Core 0.74.0."
+list-edit: "{area} / {list}: {change} {item} ({count} mục)."
+
+bypass-reminder-setting: "Khoảng cách nhắc bypass"
+bypass-reminder-description: "Số giây giữa các lần nhắc (0 là tắt)."
+flight-log-setting: "Ghi nhật ký bay không rõ nguyên nhân"
+flight-log-description: "Ghi lại người chơi bay được mà không có quyền cấp từ khu vực khi vào."
+flight-edge: "Bay trong khu vực kết thúc gần ranh giới này."
+choose-building: "Thêm +build sau tên để chỉ cho phép builder được ủy quyền. Chỉ có tên thì luật xây cục bộ áp dụng."
+location-example: "ở đây, hoặc world x y z"
+location-invalid: "Không thể lưu vị trí này."
+
+limit-verified: "Giới hạn ngoại tuyến xác minh lần cuối: {time}"
+
+group-grant-input: "Người chơi và thời hạn tùy chọn, ví dụ Alex 2d hoặc Alex forever"
+batch-grant-input: "Vai trò và thời hạn cho mọi người chơi đã chọn, ví dụ builder 2d hoặc manager forever"
+
+reload-accepted: "Đã tải {file}."
+reload-rejected: "Đã từ chối {file}."
+frozen-landscape: "Thay đổi thế giới bị tắt: {flags}."
+rename-permissions: "Đổi tên sẽ thay đổi các nút quyền sau: {nodes}."
+
+restore-priority: "Dùng mặc định theo loại ({priority})"
+priority-right: "Nhấp phải để khôi phục {priority}."

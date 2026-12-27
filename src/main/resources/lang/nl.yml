@@ -1,0 +1,1055 @@
+entry-sent: "<gray>Je bent naar het ingangspunt van <white>{area}</white> gebracht."
+access-left: "<gray>Je toegang tot <white>{area}</white> eindigt over {time}."
+protected: "<red>Dit gebied is beschermd."
+entering: "<gray>Je betreedt <white>{area}"
+entering-member: "<gray>Je betreedt <white>{area}</white>, je mag hier bouwen"
+leaving: "<gray>Je verlaat <white>{area}"
+bypass-on: "<gold>Bypass aan: je kunt alles bouwen en gebruiken in beschermde gebieden. <gray>/protect bypass zet het uit."
+bypass-off: "<green>Bypass uit: beschermde gebieden gelden weer voor je."
+bypass-reminder: "<gold>Beschermingsbypass staat aan <gray>(/protect bypass)"
+bypass-lost: "<red>Bypass uitgezet omdat je permissie is ingetrokken."
+no-permission: "<red>Dat mag je niet doen."
+players-only: "<red>Alleen een speler kan dat doen."
+feature-off: "<red>Deze functie staat uit op deze server."
+unknown-area: "<red>Er is geen gebied met de naam <white>{area}</white>."
+bad-name: "<red>Gebiedsnamen gebruiken a tot z, 0 tot 9, _ en -, maximaal 32 tekens."
+exists: "<red>Het gebied <white>{area}</white> bestaat al."
+created: "<green>Gebied <white>{area}</white> rondom jou gemaakt, straal {radius}, met de regels van de veilige zone."
+spawn-done: "<green>De spawn is beschermd: gebied <white>{area}</white>, straal {radius} rond {x} {z} in {world}."
+spawn-moved: "<green>Gebied <white>{area}</white> heeft nu straal {radius} rond {x} {z} in {world}; de vlaggen bleven behouden."
+renamed: "<green>Gebied <white>{area}</white> heet nu <white>{name}</white>."
+menu-hint: "<gray>Alles zit in het menu: <white>/protect</white>"
+console-help: "<gray>Beschikbare consolecommando's. Punthaken geven verplichte argumenten aan en blokhaken optionele argumenten."
+number-range: "<red>Gebruik een geheel getal van {min} tot {max}."
+config-broken: "<red>config.yml heeft een YAML-fout bij {where}; los die eerst op, er is niets geschreven."
+switch-on: "<green>{switch} staat aan."
+switch-off: "<yellow>{switch} staat uit."
+player-unknown: "<red>Er is geen speler met de naam <white>{player}</white> op deze server geweest."
+members-full: "<red>Een gebied kan maximaal {max} mensen hebben."
+member-added: "<green><white>{player}</white> is nu {role} in <white>{area}</white>."
+member-added-for: "<green><white>{player}</white> is nu {role} in <white>{area}</white> {time}."
+members-added: "<green>{count} spelers zijn nu {role} in <white>{area}</white>."
+member-removed: "<yellow><white>{player}</white> is verwijderd uit <white>{area}</white>."
+member-not: "<red><white>{player}</white> zit niet in <white>{area}</white>."
+member-list: "<gold>Mensen van {area} ({count}):"
+member-list-empty: "<gray>Er is nog niemand toegevoegd aan {area}."
+member-line: "<white>{player}</white> <gray>{role}, {id}"
+member-usage: "<red>Gebruik protect member AREA add PLAYER [builder|manager], protect member AREA remove PLAYER of protect member AREA list"
+bad-role: "<red>De rol is builder of manager."
+entry-denied: "<red>Je mag <white>{area}</white> niet betreden."
+exit-denied: "<red>Je mag <white>{area}</white> niet verlaten."
+protected-move: "<red>Niet toegestaan in dit gebied."
+command-blocked: "<red>Het commando <white>{command}</white> werkt hier niet."
+chat-denied: "<red>Je kunt hier niet chatten."
+flag-set-for: "<green>{area}: {flag} is {state} voor {subject}."
+bad-subject: "<red>Gebruik -s members, -s non-members, -g GROUP of -p PLAYER."
+unknown-group: "<red>Er is geen groep met de naam <white>{group}</white>."
+group-exists: "<red>De groep <white>{group}</white> bestaat al."
+group-created: "<green>Groep <white>{group}</white> gemaakt. Spelers met de permissie {node} zitten erin."
+group-deleted: "<yellow>Groep <white>{group}</white> verwijderd."
+group-changed: "<green>Groep <white>{group}</white> gewijzigd."
+group-attached: "<green>{area} gebruikt nu de groep <white>{group}</white>."
+group-detached: "<yellow>{area} gebruikt de groep <white>{group}</white> niet meer."
+group-info: "<gold>{group}</gold> <gray>prioriteit {priority}, permissie {node}, menurecht {manage}, spelers: {players}; rechten: {rights}"
+group-usage: "<red>Gebruik protect group NAME create|delete|priority|permission|add|remove|right|preset|manage|attach|detach|info (AREA:NAME voor de eigen groep van een gebied)"
+bad-group-preset: "<red>De groepsvoorinstellingen zijn builder, visitor en manager."
+bad-node: "<red>Een permissieknooppunt gebruikt letters, cijfers, punten, - en _."
+unknown-rule: "<red>Onbekende waardevlag: {rule}"
+rule-long: "<red>{rule}: maximaal {allowed} tekens."
+rule-range: "<red>{rule}: gebruik {allowed}."
+rule-set: "<green>{area}: {rule} is {value}."
+rule-cleared: "<green>{area}: {rule} is niet ingesteld."
+unknown-list: "<red>Onbekende lijst: {list}"
+list-bad-item: "<red>{item} kan niet in de lijst {list}."
+list-full: "<red>Een lijst bevat maximaal {max} items."
+list-changed: "<green>{area}: {list} is nu {items}."
+list-mode-set: "<green>{area}: {list} is een {mode}-lijst."
+list-mode-usage: "<red>Gebruik mode allow of mode deny (alleen block-place en block-break hebben een modus)."
+list-usage: "<red>Gebruik protect lists AREA LIST add|remove ITEM, mode allow|deny of clear."
+deleted: "<yellow>Gebied <white>{area}</white> verwijderd."
+delete-confirm: "<yellow>Typ om <white>{area}</white> te verwijderen: /protect delete {area} confirm"
+delete:
+  title: "Gebied verwijderen"
+  question: "Het gebied {area} verwijderen? De regels stoppen meteen."
+list-empty: "<gray>Nog geen beschermde gebieden. <white>/protect spawn</white> beschermt de spawn."
+list-header: "<gold>Beschermde gebieden ({count}), de eerste wint waar ze overlappen:"
+list-line: "<white>{area}</white> <gray>{shape} r{radius} op {x} {z} in {world}, soort {kind}, prioriteit {priority}"
+info: "<gold>{area}</gold> <gray>{shape}, straal {radius}, midden {x} {z} in {world}, hoogte {height}, soort {kind}, prioriteit {priority}"
+info-flags: "<red>Geweigerd: <gray>{denied}<newline><green>Toegestaan: <gray>{allowed}"
+info-more: "<gray>Aan andere plugins overgelaten binnenin: {yield} · moeilijkheid: {difficulty} · Core-regio: {id}"
+info-none: "<gray>Je bent niet in een beschermd gebied."
+height-none: "geen limiet"
+radius-set: "<green>{area}: straal {radius}."
+radius-range: "<red>De straal moet 0 tot {max} zijn."
+height-set: "<green>{area}: beschermd van y {min} tot y {max}."
+height-off: "<green>{area}: geen hoogtelimiet."
+height-usage: "<red>Gebruik /protect height AREA MIN MAX of /protect height AREA off"
+center-set: "<green>{area}: midden verplaatst naar {x} {z}."
+bad-shape: "<red>De vorm is circle of square."
+shape-set: "<green>{area}: vorm {shape}."
+unknown-flag: "<red>Onbekende vlag: {flag}"
+bad-state: "<red>Gebruik deny, allow of inherit."
+flag-set: "<green>{area}: {flag} is {state}."
+unknown-preset: "<red>Voorinstellingen: {presets}"
+preset-set: "<green>{area}: de regels van {preset} zijn ingesteld."
+bad-kind: "<red>De soort is spawn of safe."
+kind-set: "<green>{area}: soort {kind}, prioriteit {priority}."
+priority-set: "<green>{area}: prioriteit {priority}."
+difficulty-set: "<green>{area}: moeilijkheid {value}."
+difficulty-off: "<green>{area}: geen moeilijkheid ingesteld."
+difficulty-long: "<red>Maximaal 48 tekens."
+tp-done: "<gray>Geteleporteerd naar het midden van {area}."
+no-world: "<red>De wereld {world} is niet geladen."
+show-started: "<gray>De rand van {area} wordt {seconds} seconden getoond."
+show-world: "<red>{area} ligt in de wereld {world}."
+reloaded: "<green>Herladen: {count} gebieden."
+reload-problems: "<red>areas.yml heeft {count} problemen, eerste: {first}. Er wordt niets geschreven tot het is opgelost."
+fixflight-done: "<green>Vliegen afgenomen van {count} spelers: {players}. Spelers die in de lucht waren, vallen naar beneden."
+fixflight-recorded: "<yellow>{count} spelers staan in een gebied dat hun vliegen geeft: {players}. Ze blijven daar vliegen; het telt nu als dat van het gebied en eindigt als ze vertrekken."
+fixflight-none: "<gray>Niets te herstellen: iedereen die kan vliegen zit in creatieve modus of spectatormodus of kreeg het van Vystorm Protect."
+fixflight-offline: "<red>{player} is niet online."
+save-refused: "<red>Niet opgeslagen: {reason}"
+save-failed: "<red>Opslaan mislukt; zie het serverlogboek."
+not-a-number: "<red>Dat is geen geheel getal."
+hint:
+  title: "Nog niets is beschermd"
+  text: "<gold>Vystorm Protect:</gold> <gray>nog niets is beschermd."
+  spawn: "[Spawn beschermen, straal {radius}]"
+  spawn-hover: "Maakt het gebied spawn rond de wereldspawn: niet bouwen, geen PvP, geen monsters, geen explosies"
+  choose: "[Straal kiezen]"
+  choose-hover: "Typ eerst de straal"
+  later: "[Nu niet]"
+  later-hover: "Verbergt dit tot de volgende serverstart"
+  open: "[/protect openen]"
+  open-hover: "Opent het menu waar elk gebied wordt gemaakt en beheerd"
+prompt:
+  spawn-title: "Spawn beschermen"
+  radius: "Straal in blokken"
+  group: "Naam van de groep (a-z, 0-9, _ en -)"
+  new-name: "Naam van het nieuwe gebied (a-z, 0-9, _ en -) (r={radius})"
+  player: "Spelernaam of UUID"
+admin:
+  title: "Beschermde gebieden"
+  list: "Gebieden tonen"
+  info: "Een gebied tonen"
+  spawn: "De spawn beschermen"
+  bypass: "Bypass aan of uit"
+  reload: "areas.yml herladen"
+menu:
+  public:
+    row: "Openbare regio"
+    deny-only: "Weigerlijst: de vermelde items worden buiten de gebieden geweigerd."
+    badge-off: "uit"
+    badge-ready: "uit, {count} ingesteld"
+    badge-on: "aan, {count} ingesteld"
+    title: "Openbare regio: {world}"
+    title-short: "Openbare regio"
+    line: "Geldt buiten alle gebieden van deze wereld; gebieden erbovenop winnen. Er gebeurt niets zolang het uit staat."
+    world: "Wereld"
+    switch: "Schakelaar"
+    state-off: "Uit: niets ingesteld, de wereld buiten de gebieden is vanilla."
+    state-ready: "Uit: {count} instellingen voorbereid, nog geen werkt."
+    state-on: "Aan: {count} instellingen werken buiten alle gebieden van {world}."
+    switch-on: "Aanzetten"
+    on-desc: "De onderstaande instellingen werken buiten alle gebieden van deze wereld."
+    switch-off: "Uitzetten"
+    off-desc: "Weer vanilla buiten de gebieden; de instellingen blijven voor later."
+    confirm-title: "De openbare regio aanzetten?"
+    confirm: "Buiten alle gebieden van {world} worden spelers geblokkeerd bij: {flags}. Admins heffen het op met /protect bypass. Aanzetten?"
+    blocks: "Blokkeert voor spelers: {flags}"
+    changed: "De instellingen zijn intussen veranderd; kijk opnieuw en zet nog een keer aan."
+    copy: "Naar allen"
+    copy-desc: "Kopieert vlaggen, groepen en lijsten naar elke andere wereld waarvan de openbare regio uit staat; werelden die aan staan blijven ongemoeid."
+    copy-question: "De instellingen van {world} kopiëren naar alle andere werelden waarvan de openbare regio uit staat? Werelden die aan staan blijven zoals ze zijn."
+    reset: "Resetten"
+    reset-question: "De openbare regio van {world} resetten? Hij wordt uitgezet en elke instelling wordt verwijderd."
+    about: "Hoe het werkt"
+    lists: "Lijsten"
+    groups: "Groepen"
+    subject-desc: "Iedereen, of één groep (de spelers met de bijbehorende permissie)."
+    unset: "niet ingesteld"
+    hidden: "Hier niet beschikbaar"
+    hidden-desc: "Deze vlaggen hebben een rand nodig en worden niet aangeboden voor de openbare regio: {flags}."
+    groups-desc: "Groepen werken via permissies: spelers met het knooppunt krijgen hier de vlaggen van de groep. Geen mensen, geen managers."
+    group: "Groep {group}"
+    group-permission-desc: "Spelers met dit knooppunt zitten in de groep (standaard vystormprotect.public.NAME)."
+    group-flags: "Zijn vlaggen"
+    chest-group: "Permissie: {node}, {count} vlaggen ingesteld"
+    click-group: "Klik: zijn vlaggen. Rechtsklik: permissie. Shift-rechtsklik: verwijderen."
+    falls-through: "Valt door naar de openbare regio van {world}: {flags}"
+  radius-cap: "Grootste straal voor jou: {max} ({source})"
+  overlaps: "Overlappingen"
+  overlaps-none: "Dit gebied overlapt geen ander gebied."
+  overlap-wins: "{area}: dit gebied wint daar ({reason})"
+  overlap-loses: "{area} wint daar ({reason})"
+  overlaps-rule: "Waar gebieden overlappen, wint de hogere prioriteit, daarna het oudere gebied. Grootte telt niet."
+  overlaps-admin: "Waar gebieden overlappen, wint de hogere prioriteit, daarna het oudere gebied. Wijzig hierboven de prioriteit om dat te veranderen."
+  title: "Beschermde gebieden"
+  entry: "Spawn- en gebiedsbescherming"
+  subtitle: "{count} gebieden"
+  areas: "Gebieden"
+  none: "Nog geen gebieden."
+  area-line: "{shape}, straal {radius}, op {x} {z} in {world}, soort {kind}"
+  area-title: "Gebied {area}"
+  area-short: "{shape} r{radius}, {world}, {kind}"
+  here: "je bent hier"
+  tools: "Nieuw"
+  hint-spawn: "Spawn beschermen, straal {radius}"
+  hint-choose: "Straal kiezen"
+  hint-later: "Nu niet"
+  reload: "Herladen"
+  reload-desc: "Leest config.yml en areas.yml opnieuw, bijv. na handmatig bewerken"
+  new: "Nieuw gebied hier"
+  new-desc: "Rond jouw plek, straal {radius}, regels van de veilige zone; jij kiest de naam"
+  spawn: "De spawn beschermen"
+  pick: "Kies links een gebied."
+  pick-new: "Kies links een gebied, of maak er een met Nieuw gebied hier."
+  plugin: "Plugin"
+  tab:
+    settings: "Instellingen"
+    flags: "Vlaggen"
+    people: "Mensen ({count})"
+    more: "Meer"
+    rules: "Regels"
+    hub: "Hub"
+  rename: "Naam"
+  people: "Mensen ({count})"
+  people-none: "Nog niemand toegevoegd. Builders mogen hier bouwen, managers mogen ook dit gebied wijzigen."
+  remove: "{player} verwijderen"
+  remove-title: "Een persoon verwijderen"
+  remove-question: "{player} uit {area} verwijderen?"
+  add: "Een speler toevoegen"
+  add-builder: "Klik: als builder toevoegen"
+  add-name: "Typ een naam"
+  add-name-desc: "Ook spelers die offline zijn, als ze op deze server zijn geweest"
+  add-pick: "Speler erbij"
+  add-pick-desc: "Kies uit spelers die online, dichtbij of onlangs gezien zijn, of zoek een naam (ook spelers die offline zijn, als ze op deze server zijn geweest)"
+  add-pick-title: "Mensen toevoegen"
+  add-pick-sub: "Ze worden builders van dit gebied"
+  add-pick-confirm: "Toevoegen"
+  click-member: "Linksklik: builder of manager; rechtsklik: verwijderen"
+  name-here: "{area} (je bent hier)"
+  add-quick: "Een speler aan dit gebied toevoegen"
+  add-quick-label: "+"
+  flags-for: "Vlaggen voor"
+  subject: "Voor wie"
+  subject-desc: "Iedereen, leden van het gebied, alle anderen, één groep of één speler"
+  filter: "Een vlag zoeken"
+  filter-hint: "deel van de naam"
+  global-note: "Een globale groep heeft in elk gebied dat hem gebruikt dezelfde rechten."
+  plugins-section: "Plugin: {plugin}"
+  plugins-locked: "Je mag de vlaggen van andere plugins hier niet wijzigen."
+  plugins-tile: "Andere plugins"
+  plugins-tile-none: "Vlaggen van Protect"
+  click-cycle-plugin: "Klik: volgende plugin, rechtsklik: terug"
+  values: "Waarden"
+  not-set: "niet ingesteld"
+  list-mode: "Soort lijst"
+  list-allow: "toegestaan, ook waar bouwen geweigerd is"
+  list-deny: "geweigerd, ook waar bouwen is toegestaan"
+  list-remove: "{item} verwijderen"
+  list-add: "Een item toevoegen"
+  list-remove-prompt: "Item om te verwijderen"
+  list-add-hint:
+    material: "een blok of voorwerp, bijv. stone"
+    effect: "een effect, bijv. speed of speed:2"
+    command: "een commando zonder slash, bijv. home"
+    entity: "een mobtype, bijv. zombie"
+    reason: "een spawnreden, bijv. natural"
+  groups-area: "Groepen"
+  groups-global: "Groepen voor alle gebieden"
+  groups-global-desc: "Gebieden gebruiken ze in hun deel Mensen. Iedereen met de permissie van een groep zit erin."
+  group: "Groep {group} ({count} spelers)"
+  group-builtin: "{group} ({count} spelers)"
+  group-one: "Groep {group} (1 speler)"
+  group-builtin-one: "{group} (1 speler)"
+  group-custom: "eigen"
+  group-new: "Nieuwe groep"
+  group-new-desc: "Een groep met eigen spelers, permissie en rechten"
+  group-priority: "Prioriteit"
+  group-priority-desc: "Als een speler in meerdere groepen zit, beslist de hogere prioriteit; bij gelijke prioriteit wint weigeren"
+  group-permission: "Permissie"
+  group-permission-none: "geen: alleen de hier toegevoegde spelers"
+  group-permission-desc: "Iedereen met deze permissie zit in de groep (rangen van een permissieplugin)"
+  group-preset: "Rechten instellen op"
+  group-add: "Een speler toevoegen"
+  group-delete: "De groep verwijderen"
+  group-delete-question: "De groep {group} verwijderen? Zijn spelers verliezen de rechten ervan."
+  attach: "De groep {group} gebruiken"
+  attach-desc: "De rechten van de globale groep gelden in dit gebied"
+  global-priority: "{group}: prioriteit"
+  global-permission: "{group}: permissie"
+  global-preset: "{group}: rechten instellen op"
+  global-add: "{group}: een speler toevoegen ({count})"
+  global-remove: "{group}: {player} verwijderen"
+  global-delete: "De groep {group} verwijderen"
+  chest-group: "{count} spelers, permissie {node}, prioriteit {priority}"
+  chest-global: "Globaal: {count} spelers, permissie {node}, prioriteit {priority}"
+  chest-group-one: "1 speler, permissie {node}, prioriteit {priority}"
+  chest-global-one: "Globaal: 1 speler, permissie {node}, prioriteit {priority}"
+  click-group: "Links: zijn vlaggen; rechts: een speler toevoegen; shift-rechts: verwijderen"
+  click-group-fixed: "Links: zijn vlaggen; rechts: een speler toevoegen"
+  click-cycle-subject: "Linksklik: volgende; rechtsklik: terug"
+  click-rule: "Linksklik: de waarde typen; rechtsklik: wissen"
+  click-list: "Linksklik: toevoegen; rechtsklik: verwijderen"
+  click-list-moded: "Linksklik: toevoegen; rechtsklik: verwijderen; shift-klik: toestaan- of weigerlijst"
+  new-name-hint: "a-z, 0-9, _ en -"
+  bypass: "Bypass voor mij"
+  bypass-desc: "Alles bouwen en gebruiken in beschermde gebieden"
+  not-saved: "Niet opgeslagen, zie de chat."
+  close: "Sluiten"
+  is-on: "Aan"
+  is-off: "Uit"
+  size: "Vorm en grootte"
+  shape: "Vorm"
+  radius: "Straal"
+  radius-exact: "Exacte straal"
+  centre: "Midden op mijn plek zetten"
+  centre-now: "Nu {x} {z} in {world}"
+  height: "Hoogtelimiet"
+  height-desc: "Alleen tussen twee hoogtes beschermen"
+  min-y: "Laagste y"
+  max-y: "Hoogste y"
+  others: "Voor andere plugins"
+  kind: "Regiosoort"
+  kind-desc: "Andere Vystorm-plugins behandelen spawn- en veilige gebieden als beschermd"
+  priority: "Prioriteit"
+  priority-desc: "Waar gebieden overlappen, wint de hogere prioriteit, daarna het kleinere gebied"
+  yield: "Estates-percelen beslissen binnenin"
+  yield-desc: "Binnen een perceel van Vystorm Estates gelden de perceelregels voor spelers"
+  difficulty: "Moeilijkheidsprofiel"
+  difficulty-hint: "Voor Vystorm Difficulty, bijv. peaceful-zone"
+  actions: "Acties"
+  preset: "Voorinstelling"
+  preset-apply: "Voorinstelling {preset} toepassen"
+  preset-confirm-title: "Voorinstelling toepassen"
+  preset-confirm: "Elke vlag van {area} vervangen door de voorinstelling {preset}?"
+  tp: "Naar het midden teleporteren"
+  show: "De rand tonen (deeltjes)"
+  delete: "Gebied verwijderen"
+  click-open: "Klik: openen"
+  click-switch: "Klik: omschakelen"
+  click-step: "Linksklik +8, rechtsklik -8"
+  click-type: "Klik: de waarde typen"
+  click-cycle: "Linksklik: weigeren, toestaan, erven; rechtsklik: terug"
+  follows: "Niet ingesteld: volgt {parent}."
+  desc-follows: "{desc}. {follows}"
+  place-now: "{rule}: {place}"
+  place-here: "{rule}: op mijn positie zetten"
+  place-clear: "{rule}: wissen"
+  click-place: "Linksklik: op jouw positie zetten; rechtsklik: wissen"
+  access: "Toegang van {player}"
+  access-left: "eindigt over {time}"
+  access-desc: "Hoe lang de persoon in het gebied blijft; verlopen toegang telt niet meer mee"
+  click-access: "Shift en linksklik: tot verwijdering, 1 uur, 1 dag, 7 dagen"
+role:
+  builder: "builder"
+  manager: "manager"
+role-desc:
+  builder: "De standaardrechten van een builder omvatten bouwen, interactie en gebiedsvlucht. Wereldregels gelden nog steeds."
+  manager: "Builder, en mag dit gebied en zijn mensen wijzigen"
+shape:
+  circle: "cirkel"
+  square: "vierkant"
+kind:
+  spawn: "spawn (prioriteit 1000)"
+  safe: "veilig (prioriteit 950)"
+preset:
+  safe-growth: "Veilige zone met natuurlijke groei"
+  spawn: "spawn"
+  safe: "veilige zone"
+  market: "markt"
+  arena: "arena"
+state:
+  deny: "WEIGEREN"
+  allow: "TOESTAAN"
+  inherit: "ERVEN"
+group:
+  building: "Bouwen"
+  interaction: "Interactie"
+  combat: "Gevecht"
+  mobs: "Mobs"
+  environment: "Omgeving"
+  movement: "Beweging"
+  messages: "Berichten"
+  player: "Speler"
+  items: "Voorwerpen"
+  creatures: "Dieren en dorpelingen"
+  world: "Wereld en natuur"
+flag:
+  end-crystals: "Ender-kristallen"
+  build: "Bouwen en breken"
+  crop-trample: "Gewassen vertrappen"
+  vehicles-break: "Boten en mijnkarren breken"
+  interact-containers: "Containers openen"
+  interact-doors: "Deuren en hekken gebruiken"
+  interact-buttons: "Knoppen en drukplaten gebruiken"
+  interact-redstone: "Hendels en redstone gebruiken"
+  use-items: "Vuur, beendermeel, eieren, standaarden, kristallen gebruiken"
+  frames-stands: "Voorwerplijsten en harnasstandaarden"
+  item-drop: "Voorwerpen laten vallen"
+  item-pickup: "Voorwerpen oprapen"
+  pvp: "PvP"
+  damage: "Schade aan spelers"
+  animals-hurt: "Dieren pijn doen"
+  hunger: "Honger"
+  monster-spawn: "Monsters spawnen"
+  entity-grief: "Mobs veranderen blokken"
+  explosions-blocks: "Explosies breken blokken"
+  fire: "Vuur verspreidt en brandt"
+  fluid-inflow: "Water en lava stromen binnen"
+  pistons-cross: "Zuigers duwen over de rand"
+  dispense-in: "Dispensers schieten naar binnen"
+  hopper-out: "Trechters nemen voorwerpen mee naar buiten"
+  portals-create: "Portalen verschijnen"
+  leaf-decay: "Bladeren vergaan"
+  winter: "Wintersneeuw (Vystorm Winter)"
+  elytra: "Met dekschild vliegen"
+  pearls: "Enderparels"
+  entry-messages: "Bericht bij binnenkomen en vertrekken"
+  entry: "Het gebied betreden"
+  exit: "Het gebied verlaten"
+  entry-vehicle: "Betreden in een voertuig"
+  exit-vehicle: "Verlaten in een voertuig"
+  entry-teleport: "Naar binnen teleporteren"
+  exit-teleport: "Naar buiten teleporteren"
+  chorus-fruit: "Chorusfruit teleporteert"
+  flight: "Vliegen"
+  riptide: "Riptide-drietand"
+  vehicle-place: "Boten en mijnkarren plaatsen"
+  mount: "Op voertuigen en dieren stappen"
+  fall-damage: "Valschade"
+  invincible: "Onkwetsbaar"
+  keep-inventory: "Inventaris behouden bij dood"
+  keep-xp: "Levels behouden bij dood"
+  chat-send: "Chat versturen"
+  chat-receive: "Chat lezen"
+  bucket-fill: "Emmers vullen"
+  bucket-empty: "Emmers legen"
+  workstations: "Werkblokken"
+  anvil: "Aambeelden"
+  enchanting-table: "Betoveringstafels"
+  crafting-table: "Werkbanken"
+  brewing-stand: "Brouwstandaarden"
+  furnaces: "Ovens"
+  lectern-take: "Boeken van lessenaars nemen"
+  respawn-anchor: "Respawn-ankers"
+  ender-chest: "Endertruhen"
+  bed: "Bedden"
+  spawn-eggs: "Spawn-eieren"
+  bone-meal: "Beendermeel"
+  flint-and-steel: "Vuursteen en staal"
+  fire-charge: "Vuurkogels"
+  frame-rotate: "Voorwerpen in lijsten draaien"
+  armor-stand-use: "Harnasstandaarden aankleden"
+  fireworks: "Vuurwerk"
+  throw-items: "Voorwerpen gooien"
+  fishing: "Vissen"
+  villager-trading: "Handelen met dorpelingen"
+  shearing: "Scheren"
+  milking: "Melken"
+  leash: "Leibanden"
+  name-tag: "Naamlabels"
+  hurt-villagers: "Dorpelingen pijn doen"
+  hurt-monsters: "Monsters pijn doen"
+  hurt-golems: "Golems pijn doen"
+  phantom-spawn: "Phantoms spawnen"
+  patrol-spawn: "Patrouilles spawnen"
+  animal-spawn: "Dieren spawnen"
+  trader-spawn: "Rondtrekkende handelaren komen"
+  raids: "Overvallen"
+  creeper-blocks: "Creepers breken blokken"
+  enderman-pickup: "Endermen verplaatsen blokken"
+  wither-blocks: "Withers breken blokken"
+  ghast-blocks: "Ghast-vuurballen breken blokken"
+  dragon-blocks: "De draak breekt blokken"
+  ravager-blocks: "Ravagers breken planten"
+  zombie-doors: "Zombies breken deuren"
+  silverfish-blocks: "Zilvervisjes in blokken"
+  snow-golem-trail: "Sneeuwgolem-sporen"
+  mob-pickup: "Mobs rapen voorwerpen op"
+  villager-farming: "Dorpelingen boeren"
+  sheep-eat-grass: "Schapen eten gras"
+  tnt: "TNT"
+  lava-fire: "Lava steekt vuur aan"
+  lightning-fire: "Bliksem steekt vuur aan"
+  lightning: "Bliksem slaat in"
+  portal-use: "Reizen via portaal"
+  falling-blocks-in: "Vallende blokken komen binnen"
+  growth-in: "Bomen groeien naar binnen"
+  sponges-in: "Sponzen reiken naar binnen"
+  dragon-egg: "Drakenei springt"
+  ice-form: "IJs vormt zich"
+  ice-melt: "IJs smelt"
+  snow-form: "Sneeuw blijft liggen"
+  snow-melt: "Sneeuw smelt"
+  frost-walker: "Frost walker"
+  grass-spread: "Gras verspreidt zich"
+  mycelium-spread: "Zwamvlok verspreidt zich"
+  vine-spread: "Ranken groeien"
+  sculk-spread: "Sculk verspreidt zich"
+  mushroom-spread: "Paddenstoelen verspreiden zich"
+  crop-growth: "Planten groeien"
+  coral-death: "Koraal sterft"
+  block-fade: "Andere blokken vergaan"
+flag-desc:
+  end-crystals: "Ender-kristallen die exploderen: niemand kan er hier een laten afgaan, en hun explosies breken geen blokken"
+  build: "Plaatsen, breken, emmers, borden, schilderijen en voorwerplijsten"
+  crop-trample: "Spelers en mobs die akkerland en eieren vertrappen"
+  vehicles-break: "Spelers die boten en mijnkarren breken"
+  interact-containers: "Kisten, vaten, ovens, trechters, potten, lessenaars en meer"
+  interact-doors: "Deuren, luiken en hekpoortjes"
+  interact-buttons: "Knoppen en drukplaten"
+  interact-redstone: "Hendels, repeaters, comparators, nootblokken"
+  use-items: "Vuursteen en staal, vuurkogels, beendermeel, spawn-eieren, harnasstandaarden, ender-kristallen"
+  frames-stands: "Voorwerpen in lijsten draaien of eruit halen, harnasstandaarden veranderen"
+  item-drop: "Spelers die voorwerpen laten vallen"
+  item-pickup: "Spelers die voorwerpen oprapen"
+  pvp: "Spelers die spelers pijn doen (helende drankjes werken nog)"
+  damage: "Val-, mob- en andere schade aan spelers (geen PvP)"
+  animals-hurt: "Spelers die dieren en dorpelingen pijn doen"
+  hunger: "De hongerbalk die daalt"
+  monster-spawn: "Vijandige mobs die spawnen (niet via commando)"
+  entity-grief: "Endermen, withers, zombies bij deuren en andere mobs die blokken veranderen"
+  explosions-blocks: "Blokken binnenin blijven behouden; buiten breekt een explosie nog steeds blokken"
+  fire: "Vuur dat zich verspreidt, blokken die branden en aansteken"
+  fluid-inflow: "Water en lava van buiten die naar binnen stromen"
+  pistons-cross: "Zuigers buiten die blokken naar binnen duwen, of andersom"
+  dispense-in: "Dispensers buiten die naar binnen gericht zijn"
+  hopper-out: "Trechters buiten die voorwerpen van binnen trekken"
+  portals-create: "Netherportalen die zich binnenin vormen"
+  leaf-decay: "Bladeren die vergaan"
+  winter: "Toestaan laat Vystorm Winter hier sneeuw leggen"
+  elytra: "Beginnen met glijden"
+  pearls: "Enderparels die hier landen of vanaf hier worden gegooid"
+  entry-messages: "Actiebalktekst bij binnenkomen en vertrekken"
+  entry: "Weigeren duwt spelers terug over de rand, ook als ze teleporteren"
+  exit: "Weigeren duwt spelers terug naar binnen, ook als ze teleporteren"
+  entry-vehicle: "Weigeren haalt spelers bij de rand uit het voertuig"
+  exit-vehicle: "Weigeren haalt spelers bij de rand uit het voertuig"
+  entry-teleport: "Weigeren weigert elke teleport naar het gebied"
+  exit-teleport: "Weigeren weigert elke teleport uit het gebied"
+  chorus-fruit: "Weigeren weigert chorusfruit-teleports van of naar het gebied"
+  flight: "Toestaan laat spelers hier vliegen (weigeren: uit, zoals in vanilla)"
+  riptide: "Weigeren stopt de riptide-lancering"
+  vehicle-place: "Boten en mijnkarren plaatsen"
+  mount: "Op boten, mijnkarren, paarden en andere rijdieren stappen"
+  fall-damage: "Weigeren: hier geen valschade"
+  invincible: "Toestaan: spelers krijgen hier helemaal geen schade (weigeren: uit)"
+  keep-inventory: "Toestaan: spelers die hier sterven, behouden hun voorwerpen (weigeren: uit)"
+  keep-xp: "Toestaan: spelers die hier sterven, behouden hun levels (weigeren: uit)"
+  chat-send: "Weigeren: spelers hier kunnen niet in de chat schrijven"
+  chat-receive: "Weigeren: spelers hier zien geen chat van anderen"
+  bucket-fill: "Water, lava of poedersneeuw opscheppen met een emmer"
+  bucket-empty: "Water of lava uit een emmer gieten"
+  workstations: "Aambeelden, betoveringstafels en werkbanken, brouwstandaarden, ovens, slijpstenen, steenzagen, weefgetouwen, cartografietafels en smeedtafels"
+  anvil: "Aambeelden gebruiken"
+  enchanting-table: "Betoveringstafels gebruiken"
+  crafting-table: "Werkbanken gebruiken"
+  brewing-stand: "Brouwstandaarden gebruiken"
+  furnaces: "Ovens, hoogovens en rokers gebruiken"
+  lectern-take: "Het boek van een lessenaar nemen; lezen telt als containers openen"
+  respawn-anchor: "Respawn-ankers opladen en gebruiken"
+  ender-chest: "Endertruhen openen (toegestaan in de spawn-voorinstelling)"
+  bed: "In een bed slapen en het spawnpunt instellen (toegestaan)"
+  spawn-eggs: "Spawn-eieren gebruiken"
+  bone-meal: "Beendermeel op blokken gebruiken"
+  flint-and-steel: "Vuur aansteken met vuursteen en staal"
+  fire-charge: "Vuurkogels gebruiken"
+  frame-rotate: "Het voorwerp in een gevulde voorwerplijst draaien"
+  armor-stand-use: "Dingen op harnasstandaarden zetten of eraf halen"
+  fireworks: "Raketten afvuren, ook om te versnellen met dekschild (toegestaan)"
+  throw-items: "Sneeuwballen, eieren, drankjes, drietanden, flessen met bekoring en windladingen gooien (toegestaan)"
+  fishing: "Een vishengel uitwerpen en er mobs mee trekken (toegestaan)"
+  villager-trading: "De handel van dorpelingen en rondtrekkende handelaren openen (toegestaan)"
+  shearing: "Schapen, mooshrooms en andere mobs scheren"
+  milking: "Koeien en geiten melken met een emmer"
+  leash: "Mobs aan een leidtouw doen en eraf halen"
+  name-tag: "Mobs een naam geven met een naamkaartje"
+  hurt-villagers: "Spelers die dorpelingen en rondtrekkende handelaren pijn doen"
+  hurt-monsters: "Spelers die vijandige mobs pijn doen (toegestaan)"
+  hurt-golems: "Spelers die ijzeren-, sneeuw- en koperen golems pijn doen"
+  phantom-spawn: "Phantoms die verschijnen boven spelers die niet geslapen hebben"
+  patrol-spawn: "Plunderaarspatrouilles die verschijnen"
+  animal-spawn: "Dieren die uit zichzelf spawnen (toegestaan)"
+  trader-spawn: "De rondreizende handelaar en zijn lama's die verschijnen"
+  raids: "Overvallen die hier beginnen"
+  creeper-blocks: "Creeperexplosies die blokken breken; explosions-blocks stopt ze ook"
+  enderman-pickup: "Endermen die blokken pakken en plaatsen"
+  wither-blocks: "De wither en zijn schedels die blokken breken"
+  ghast-blocks: "Ghast-vuurballen die blokken breken"
+  dragon-blocks: "De enderdraak die door blokken vliegt"
+  ravager-blocks: "Ravagers die bladeren en gewassen vertrappen"
+  zombie-doors: "Zombies en vindicators die deuren breken"
+  silverfish-blocks: "Zilvervisjes die zich in blokken verstoppen en eruit barsten"
+  snow-golem-trail: "Sneeuwgolems die sneeuw achterlaten"
+  mob-pickup: "Vossen, dorpelingen, zombies, piglins en allays die voorwerpen oprapen"
+  villager-farming: "Boer-dorpelingen die oogsten en planten"
+  sheep-eat-grass: "Schapen die gras in aarde veranderen"
+  tnt: "TNT en TNT-mijnkarren die blokken breken; TNT kan binnenin niet worden aangestoken"
+  lava-fire: "Lava die aangrenzende blokken in brand steekt"
+  lightning-fire: "Vuur waar bliksem inslaat"
+  lightning: "Bliksem van onweer en channeling-drietanden; commando's slaan nog steeds in"
+  portal-use: "Hier door nether- en endportalen gaan, ook hier aankomen (toegestaan)"
+  falling-blocks-in: "Zand, grind, aambeelden en dergelijke die binnen landen nadat ze buiten begonnen te vallen"
+  growth-in: "Bomen en enorme paddenstoelen die buiten groeien en blokken binnen plaatsen"
+  sponges-in: "Sponzen buiten die water binnen opzuigen"
+  dragon-egg: "Het drakenei dat wegspringt als erop geklikt wordt"
+  ice-form: "Water dat bevriest in de kou"
+  ice-melt: "IJs dat smelt naast licht"
+  snow-form: "Sneeuw die blijft liggen terwijl het sneeuwt; Vystorm Winter heeft een eigen vlag winter"
+  snow-melt: "Sneeuwlagen die smelten naast licht"
+  frost-walker: "Vorstloper-laarzen die water bevriezen"
+  grass-spread: "Gras dat op aarde groeit"
+  mycelium-spread: "Zwamvlok dat op aarde groeit"
+  vine-spread: "Ranken, grottenlianen, treurende en verwikkelde klimop en gloeiend korstmos die zich verspreiden"
+  sculk-spread: "Sculk-katalysatoren die sculk verspreiden"
+  mushroom-spread: "Kleine paddenstoelen die zich verspreiden"
+  crop-growth: "Gewassen, stengels, suikerriet, cactus, bessen, kelp en bamboe die groeien"
+  coral-death: "Koraal dat uitdroogt en sterft"
+  block-fade: "Akkerland die uitdroogt, gras en zwamvlok die onder blokken in aarde veranderen"
+rule:
+  display-name: "Weergavenaam"
+  greeting: "Begroeting"
+  farewell: "Afscheid"
+  message-where: "Waar begroeting en afscheid worden getoond"
+  game-mode: "Spelmodus binnenin"
+  heal-amount: "Genezen: hoeveelheid"
+  heal-every: "Genezen: elke zoveel seconden"
+  heal-min: "Genezen: nooit onder"
+  heal-max: "Genezen: tot"
+  feed-amount: "Voeden: hoeveelheid"
+  feed-every: "Voeden: elke zoveel seconden"
+  feed-min: "Voeden: nooit onder"
+  feed-max: "Voeden: tot"
+  time-lock: "Tijdstip voor de spelers binnenin"
+  weather-lock: "Weer voor de spelers binnenin"
+  walk-speed: "Loopsnelheid"
+  respawn-location: "Respawnpunt"
+  entry-target: "Ingangspunt"
+rule-desc:
+  display-name: "Naam die wordt getoond als spelers de rand oversteken"
+  greeting: "Tekst die wordt getoond als een speler binnenkomt"
+  farewell: "Tekst die wordt getoond als een speler vertrekt"
+  message-where: "Chat, actiebalk of titel"
+  game-mode: "Spelers krijgen binnenin deze spelmodus en buiten hun eigen terug"
+  heal-amount: "Gezondheidspunten per stap, negatief doet pijn (2 = één hartje)"
+  heal-every: "Seconden tussen twee stappen (1 tot 3600)"
+  heal-min: "Hier stopt het pijn doen (0 tot 20)"
+  heal-max: "Hier stopt het genezen (1 tot 20)"
+  feed-amount: "Voedselpunten per stap, negatief maakt hongerig"
+  feed-every: "Seconden tussen twee stappen (1 tot 3600)"
+  feed-min: "Hier stopt de honger (0 tot 20)"
+  feed-max: "Hier stopt het voeden (1 tot 20)"
+  time-lock: "0 tot 24000 (6000 middag, 18000 middernacht), alleen wat de speler ziet"
+  weather-lock: "Alleen wat de speler ziet"
+  walk-speed: "0 tot 1, vanilla is 0,2"
+  respawn-location: "Spelers die binnenin sterven, komen hier weer tot leven, tenzij ze een bed of respawnanker hebben"
+  entry-target: "Spelers die binnenkomen, worden naar deze plek gebracht"
+choice:
+  chat: "chat"
+  actionbar: "actiebalk"
+  title: "titel"
+  survival: "overleven"
+  creative: "creatief"
+  adventure: "avontuur"
+  spectator: "toeschouwer"
+  clear: "helder"
+  rain: "regen"
+list:
+  block-place: "Te plaatsen blokken"
+  block-break: "Te breken blokken"
+  item-use: "Voorwerpen die niet gebruikt kunnen worden"
+  effects: "Effecten binnenin"
+  commands-blocked: "Geblokkeerde commando's"
+  commands-allowed: "Alleen deze commando's"
+  spawn-types: "Mobtypes"
+  spawn-reasons: "Spawnredenen"
+list-desc:
+  block-place: "Een toestaanlijst laat deze plaatsen waar bouwen geweigerd is; een weigerlijst weigert ze"
+  block-break: "Een toestaanlijst laat deze breken waar bouwen geweigerd is; een weigerlijst weigert ze"
+  item-use: "Rechtsklikken met deze voorwerpen doet hier niets"
+  effects: "Spelers krijgen deze effecten zolang ze binnen zijn"
+  commands-blocked: "Deze commando's werken hier niet"
+  commands-allowed: "Als dit niet leeg is, werken hier alleen deze commando's (en /protect)"
+  spawn-types: "Een weigerlijst: deze mobs spawnen hier nooit. Een toestaanlijst: deze spawnen ook waar de spawnvlaggen weigeren"
+  spawn-reasons: "Hetzelfde per reden, bijv. natural, breeding, spawner; commando's, plugins en spawn-eieren worden nooit gestopt"
+subject:
+  everyone: "iedereen"
+  members: "leden van het gebied"
+  non-members: "alle anderen"
+  group: "groep {group}"
+  global: "globale groep {group}"
+  player: "speler {player}"
+group-preset:
+  build-only: "Bouwen en interactie"
+  builder: "builder (alle spelervlaggen toegestaan)"
+  visitor: "visitor (deuren en knoppen)"
+  manager: "manager (builder en mag het gebied wijzigen)"
+switches:
+  protection: "De hele plugin: gebieden weigeren wat hun vlaggen zeggen"
+  messages: "Bericht bij binnenkomen en vertrekken in de actiebalk"
+  border: "Randvoorbeeld met deeltjes"
+  first-run-hint: "Admin-tip na het joinen zolang er geen gebied bestaat"
+  deny-message: "Actiebalkbericht als iets geweigerd wordt"
+switch-names:
+  protection: "Gebiedsbescherming"
+  messages: "Berichten bij binnenkomen"
+  border: "Randvoorbeeld"
+  first-run-hint: "Tip bij eerste gebruik"
+  deny-message: "Weigerbericht"
+placeholder:
+  area: "Naam van het beschermde gebied waarin de speler zich bevindt"
+  area_id: "Core-regio-id van dat gebied"
+  pvp: "true of false: PvP waar de speler is"
+  count: "Aantal beschermde gebieden"
+commands:
+  protect:
+    description: "Beschermde gebieden: spawnbescherming en meer"
+    aliases: []
+    sub:
+      public:
+        name: public
+        aliases: []
+        description: "De openbare regio van een wereld (buiten alle gebieden)"
+        args:
+          world: WORLD
+        sub:
+          "flag":
+            name: "flag"
+            aliases: []
+            description: "Een vlag van de openbare regio instellen"
+            args:
+              flag: FLAG
+              state: STATE
+              world: WORLD
+          "on":
+            name: "on"
+            aliases: []
+            description: "De openbare regio aanzetten"
+            args:
+              world: WORLD
+              confirm: confirm
+          "off":
+            name: "off"
+            aliases: []
+            description: "De openbare regio uitzetten"
+            args:
+              world: WORLD
+          "reset":
+            name: "reset"
+            aliases: []
+            description: "Uitzetten en elke instelling verwijderen"
+            args:
+              world: WORLD
+              confirm: confirm
+          "copy":
+            name: "copy"
+            aliases: []
+            description: "De instellingen naar alle andere werelden kopiëren"
+            args:
+              world: WORLD
+              confirm: confirm
+          "lists":
+            name: "lists"
+            aliases: []
+            description: "Een lijst van de openbare regio wijzigen"
+            args:
+              list: LIST
+              action: ACTION
+              first: VALUE
+              second: VALUE
+          "group":
+            name: "group"
+            aliases: []
+            description: "Groepen van de openbare regio (via permissie)"
+            args:
+              group: GROUP
+              action: ACTION
+              first: VALUE
+              second: VALUE
+              third: VALUE
+      spawn:
+        name: spawn
+        aliases: []
+        description: "De wereldspawn beschermen"
+        args:
+          radius: RADIUS
+      create:
+        name: create
+        aliases: []
+        description: "Een gebied rond jou maken"
+        args:
+          name: NAME
+          radius: RADIUS
+      list:
+        name: list
+        aliases: []
+        description: "De gebieden tonen"
+      info:
+        name: info
+        aliases: []
+        description: "Een gebied tonen (of het gebied waar je in bent)"
+        args:
+          area: AREA
+      radius:
+        name: radius
+        aliases: []
+        description: "De straal instellen"
+        args:
+          area: AREA
+          radius: RADIUS
+      height:
+        name: height
+        aliases: []
+        description: "Een hoogtelimiet instellen (of off)"
+        args:
+          area: AREA
+          min: MIN
+          max: MAX
+      center:
+        name: center
+        aliases: []
+        description: "Het midden naar jouw plek verplaatsen"
+        args:
+          area: AREA
+      shape:
+        name: shape
+        aliases: []
+        description: "Cirkel of vierkant"
+        args:
+          area: AREA
+          shape: SHAPE
+      flag:
+        name: flag
+        aliases: []
+        description: "Een vlag op deny, allow of inherit zetten"
+        args:
+          area: AREA
+          flag: FLAG
+          state: STATE
+          for: FOR
+          who: WHO
+      preset:
+        name: preset
+        aliases: []
+        description: "Alle vlaggen instellen vanuit een voorinstelling"
+        args:
+          area: AREA
+          preset: PRESET
+      kind:
+        name: kind
+        aliases: []
+        description: "Regiosoort voor andere plugins: spawn of safe"
+        args:
+          area: AREA
+          kind: KIND
+      priority:
+        name: priority
+        aliases: []
+        description: "Prioriteit waar gebieden overlappen"
+        args:
+          area: AREA
+          priority: PRIORITY
+      difficulty:
+        name: difficulty
+        aliases: []
+        description: "Moeilijkheidsprofiel voor Vystorm Difficulty (of off)"
+        args:
+          area: AREA
+          value: VALUE
+      tp:
+        name: tp
+        aliases: []
+        description: "Teleporteren naar het midden"
+        args:
+          area: AREA
+      delete:
+        name: delete
+        aliases: []
+        description: "Een gebied verwijderen"
+        args:
+          area: AREA
+          confirm: confirm
+      show:
+        name: show
+        aliases: []
+        description: "De rand met deeltjes tonen"
+        args:
+          area: AREA
+      rename:
+        name: rename
+        aliases: []
+        description: "Een gebied een andere naam geven"
+        args:
+          area: AREA
+          new: NEW
+      member:
+        name: member
+        aliases: []
+        description: "De mensen van een gebied toevoegen, verwijderen of tonen"
+        args:
+          area: AREA
+          action: ACTION
+          player: PLAYER
+          role: ROLE
+          time: "TIME"
+      group:
+        name: group
+        aliases: []
+        description: "Groepen: maken, spelers, permissie, rechten, aan gebieden koppelen"
+        args:
+          group: GROUP
+          action: ACTION
+          first: VALUE
+          second: VALUE
+      value:
+        name: value
+        aliases: []
+        description: "Een waardevlag van een gebied instellen (begroeting, genezen, spelmodus ...)"
+        args:
+          area: AREA
+          rule: RULE
+          value: VALUE
+      lists:
+        name: lists
+        aliases: []
+        description: "Een lijstvlag van een gebied wijzigen (blokken, voorwerpen, effecten, commando's)"
+        args:
+          area: AREA
+          list: LIST
+          action: ACTION
+          item: ITEM
+      bypass:
+        name: bypass
+        aliases: []
+        description: "Bouwen in beschermde gebieden (aan of uit)"
+      reload:
+        name: reload
+        aliases: []
+        description: "config.yml en areas.yml herladen"
+      fixflight:
+        name: fixflight
+        aliases: []
+        description: "Vliegen afnemen dat geen gebied toekent (overgebleven uit oudere versies)"
+        args:
+          player: PLAYER
+          confirm: confirm
+access:
+  forever: "tot verwijdering"
+  hour: "voor 1 uur"
+  day: "voor 1 dag"
+  week: "voor 7 dagen"
+duration:
+  days: "{n} dagen"
+  hours: "{n} uur"
+  minutes: "{n} minuten"
+rights:
+  flag: "Je mag de vlag {flag} hier niet wijzigen."
+  flag-child: "{flag} kan hier niet worden gewijzigd: {child} volgt hem, en je mag {child} niet wijzigen."
+  value: "Je mag de waarde {rule} hier niet wijzigen."
+  list: "Je mag de lijst {list} hier niet wijzigen."
+  edit: "Je mag {what} hier niet wijzigen."
+  radius-cap: "Managers mogen een gebied maximaal {max} blokken straal geven."
+  node: "Permissie: {node}"
+  refused: "<red>{reason}"
+  refused-node: "<gray>Permissie: <white>{node}"
+  what:
+    public: "de openbare regio"
+    shape: "de vorm"
+    radius: "de straal"
+    radius-over-cap: "de straal boven de managerlimiet"
+    height: "het hoogtebereik"
+    centre: "het midden"
+    world: "de wereld"
+    yield: "de perceelinstelling"
+    difficulty: "de moeilijkheidstip"
+    people: "de mensen"
+    groups: "de groepen"
+overlap-info: "<gray>Overlapt <white>{area}</white>: <white>{winner}</white> wint daar ({reason})."
+overlap-older: "<yellow>{area} overlapt nu {other}: waar ze samenkomen, wint {other} ({reason})."
+overlap:
+  older: "ouder"
+  priority: "prioriteit {priority}"
+limits-help: "<gray>Limieten via permissie: vystormprotect.limit.radius.N (grootste straal die een manager aan een gebied mag geven; geen knooppunt: limits.manager-max-radius, ops geen limiet), vystormprotect.limit.areas.N (hoeveel gebieden een speler mag beheren; geen knooppunt: geen limiet). Gebruik .unlimited voor geen limiet."
+limit:
+  from-node: "permissie {node}"
+  from-config: "config limits.manager-max-radius"
+  from-free: "geen limiet voor jou"
+  areas-full: "<red>{player} mag maximaal {max} gebieden beheren ({node}); er is niets gewijzigd."
+public:
+  falls-through: "<gray>Valt door naar de openbare regio van {world}: <white>{flags}"
+  info-off: "<gray>Openbare regio van {world}: uit, niets ingesteld (vanilla buiten de gebieden)."
+  info-off-set: "<gray>Openbare regio van {world}: uit, {count} instellingen voorbereid; niets werkt tot het wordt aangezet."
+  info-on-empty: "<gray>Openbare regio van {world}: aan, maar niets is ingesteld (vanilla buiten de gebieden)."
+  info-on: "<yellow>Openbare regio van {world}: aan, buiten alle gebieden: <white>{flags}"
+  info-set: "<gray>Vlaggen voor iedereen: <white>{flags}"
+  info-group: "<gray>Groep <white>{group}</white> (permissie {node}): {rights}"
+  info-list: "<gray>Lijst {list} ({mode}): {items}"
+  info-hidden: "<gray>Hebben een rand nodig, hier niet aangeboden: {flags}"
+  hidden-flag: "<red>{flag} heeft een rand nodig; de openbare regio biedt hem niet aan."
+  hidden-list: "<red>De lijst {list} wordt niet aangeboden voor de openbare regio."
+  flag-set: "<green>Openbare regio van {world}: {flag} is {state}."
+  still-off: "<yellow>De openbare regio van {world} staat uit: niets werkt tot /protect public on {world}."
+  already-on: "<gray>De openbare regio van {world} staat al aan."
+  already-off: "<gray>De openbare regio van {world} staat al uit."
+  confirm-on: "<yellow>Aanzetten blokkeert voor spelers overal buiten de gebieden van {world}: <white>{flags}</white>. Typ om door te gaan: /protect public on {world} confirm"
+  switch-on: "<green>Openbare regio van {world} staat aan ({count} instellingen)."
+  switch-off: "<yellow>Openbare regio van {world} staat uit: vanilla buiten de gebieden."
+  reset: "<yellow>Openbare regio van {world} gereset: uit en niets ingesteld."
+  copied: "<green>De instellingen van {world} zijn gekopieerd naar {count} andere werelden; elk behield zijn eigen schakelaar."
+  usage: "<red>Gebruik protect public [WORLD], flag FLAG allow|deny|unset [WORLD], off [WORLD], on|reset|copy [WORLD] [confirm], lists LIST add|remove|mode|clear ... [WORLD], group NAME create|delete|permission|priority|right ... [WORLD]"
+  group-changed: "<green>Openbare regio van {world}: groep {group} gewijzigd."
+  label: "openbare regio van {world}"
+  copy-skipped: "<yellow>Met rust gelaten omdat hun openbare regio aan staat: {worlds}. Zet ze eerst uit om erin te kopiëren."
+  deny-lists-only: "<red>De openbare regio bevat alleen weigerlijsten."
+
+qol:
+  flight: "Vliegherstel"
+  all-online: "Alle online spelers"
+  flight-preview: "Vliegen afnemen van {taken}. Gebiedsvlucht vastleggen voor {recorded}. Spelers die kunnen vallen: {risk}."
+  flight-confirm: "Om alle online spelers te herstellen, voer /protect fixflight all-online confirm uit."
+  public-confirm: "Betrokken werelden: {worlds}. Voer {command} uit om toe te passen."
+  disable: "Bescherming uitzetten voor elk gebied en elke openbare regio op deze server?"
+  requires-protection: "Instelling opgeslagen. Zet Bescherming aan om hem actief te maken."
+  hub: "Hub (/vmenu)"
+  previous: "Vorige pagina"
+  next: "Volgende pagina"
+  search: "{list} doorzoeken"
+  back: "Terug"
+  members: "Leden"
+  list-moded: "Klik om items te openen. Shift-klik om de lijstmodus om te schakelen."
+
+access-expired: "Verlopen"
+access-summary: "Tijdelijke toegang: {grants}"
+grant-ended: "{area}: je toegang via {group} is verlopen."
+chat-muted: "Binnenkomende chat is hier gedempt."
+chat-resumed: "Je ziet binnenkomende chat weer."
+target-unavailable: "Kon je niet naar {area} teleporteren."
+vanilla-spawn: "Vanilla beschermt ook {radius} blokken rond de spawn. Zet spawn-protection=0 in server.properties en herstart de server, zodat Protect het bouwen hier beheert."
+rule-denial: "{area} blokkeert deze actie: {action}."
+border-position: "Dichtstbijzijnde rand: X {x}, Y {y}, Z {z} ({distance} blokken). Hoogte: {height}."
+legacy-flags: "Core {version}: vlaggen van andere plugins vereisen Core 0.74.0."
+list-edit: "{area} / {list}: {change} {item} ({count} items)."
+
+bypass-reminder-setting: "Interval van bypass-herinnering"
+bypass-reminder-description: "Seconden tussen herinneringen (0 zet ze uit)."
+flight-log-setting: "Onverklaard vliegen loggen"
+flight-log-description: "Spelers loggen die bij het joinen kunnen vliegen zonder gebiedstoekenning."
+flight-edge: "Gebiedsvlucht eindigt bij deze rand."
+choose-building: "Voeg +build toe na de naam om alleen geautoriseerde builders toe te staan. Met alleen de naam gelden lokale bouwregels."
+location-example: "hier, of world x y z"
+location-invalid: "Deze locatie kan niet worden opgeslagen."
+
+limit-verified: "Offlinelimiet laatst gecontroleerd: {time}"
+
+group-grant-input: "Speler en optionele duur, bijv. Alex 2d of Alex forever"
+batch-grant-input: "Rol en duur voor alle geselecteerde spelers, bijv. builder 2d of manager forever"
+
+reload-accepted: "{file} geladen."
+reload-rejected: "{file} geweigerd."
+frozen-landscape: "Uitgeschakelde wereldveranderingen: {flags}."
+rename-permissions: "Hernoemen wijzigt deze permissieknooppunten: {nodes}."
+
+restore-priority: "Standaard van de soort gebruiken ({priority})"
+priority-right: "Rechtsklik om {priority} te herstellen."

@@ -10,7 +10,7 @@ Everything is done in one menu: type `/protect`.
 - **People and groups:** add players to an area as builders or managers, for good or for an hour, a day or a week, make groups with their own rights, or let a permission decide who is in a group (that is how the ranks of a permission plugin come in). A flag can be set for everyone, for the members of an area, for everybody else, for one group or for one player.
 - **Values and lists:** greeting and farewell texts, game mode, healing and feeding, time and weather per player, walking speed, effects, block and item lists, blocked or allowed commands.
 - **Works with the other Vystorm plugins:** every area is published as a Core region (kind `spawn` or `safe`, id `vprotect.<name>`), so Vystorm Winter lays no snow inside, BlockIntegrations traps and towers stay off, CustomTrees leaves it alone, and plugins that read region flags (`build`, `pvp`, `explosions` ...) see the same rules.
-- **Languages:** 7 languages through the Vystorm Core language system.
+- **Languages:** 16 languages (English, German, French, Spanish, Italian, Brazilian Portuguese, Russian, Simplified Chinese, Dutch, Polish, Indonesian, Japanese, Korean, Turkish, Vietnamese and Greek) through the Vystorm Core language system.
 
 A fresh install protects nothing. Admins get one line in the chat after joining: [Open /protect] [Protect spawn, radius 32].
 
